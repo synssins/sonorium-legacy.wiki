@@ -98,14 +98,23 @@ Track fades in and out based on the Presence slider. Unlike Sparse mode, the tra
 
 ## Exclusive
 
-**What it does:** When this track plays, it temporarily silences other tracks (except those also marked as exclusive).
+**What it does:** Prevents this track from playing at the same time as any other track also marked as exclusive. Only one exclusive track can play at a time—others wait their turn.
+
+**How it works:**
+- When an exclusive track starts playing, all other exclusive tracks output silence
+- Once the playing track finishes, another exclusive track can begin
+- Non-exclusive tracks (background ambience) continue playing normally
+- Each exclusive track has its own randomized timer, so they don't always play in the same order
 
 **When to use it:**
-- Feature tracks that should stand alone (a musical phrase, a voice)
-- Dramatic moments (a loud thunder crack that should be heard clearly)
-- Any sound that would clash with the background
+- Multiple distinct sounds that would clash if played together (different lute songs, different voice lines)
+- Sounds that need space to be heard clearly without competing
+- Musical elements that should never overlap
 
-**Example:** In a tavern theme, you might mark "lute_song.mp3" as exclusive so when the bard plays, the background chatter fades out.
+**Example:** In a tavern theme with three different lute melodies, mark all three as exclusive. Only one lute song plays at a time—when it finishes, another might start after a randomized delay. The background pub chatter continues throughout.
+
+**Why randomized timers matter:**
+Sparse mode adds ±30% variation to the silence interval between plays. This randomization means exclusive tracks naturally stagger themselves—you won't hear "lute_song_1" followed by "lute_song_2" followed by "lute_song_3" in the same order every time. The mix feels organic and unpredictable.
 
 ---
 
