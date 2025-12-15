@@ -11,9 +11,14 @@
 - [Track Settings](Track-Settings)
 - [Presets](Presets)
 
-### Reference
-- [API Reference](API-Reference)
+### Help
 - [Troubleshooting](Troubleshooting)
+
+---
+
+### Developer Reference
+- [API Reference](API-Reference)
+- [Plugin Development](Plugin-Development)
 
 ---
 
