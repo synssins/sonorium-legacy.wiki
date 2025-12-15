@@ -28,7 +28,22 @@ Sonorium lets you create immersive ambient audio environments throughout your ho
 1. **Themes** contain audio files that blend together (rain + thunder + wind)
 2. **Channels** stream a theme to one or more speakers
 3. **Track Settings** let you customize how each audio file plays in the mix
-4. **Presets** save your customizations for quick recall
+4. **Presets** save your track configurations for quick recall
+
+### About Presets
+
+Presets are saved snapshots of a theme's track settings. Each preset stores:
+- Which tracks are enabled or muted
+- Volume and presence levels for each track
+- Playback modes (continuous, sparse, etc.)
+- Exclusive and seamless loop flags
+
+This lets you create multiple versions of the same theme. For example, a "Thunderstorm" theme might have:
+- **Light Rain** preset: Thunder muted, rain at 50% presence
+- **Heavy Storm** preset: All tracks enabled, thunder at high presence
+- **Sleep Mode** preset: Only soft rain, everything else muted
+
+Switch between presets instantly from the channel card or theme editor—no need to manually adjust each track every time.
 
 ## Getting Help
 
