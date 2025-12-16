@@ -33,10 +33,14 @@ When you first start Sonorium, two starter themes are automatically installed:
 ### Playing Your First Theme
 
 1. Open Sonorium from your Home Assistant sidebar
-2. You'll see the **Channels** view with an empty channel
-3. Click **Select Theme** and choose "Tavern" or "Sleigh Ride"
-4. Click **Select Speakers** and pick one or more speakers
-5. Click the **Play** button
+2. Click **Settings** on the left. 
+3. Select **Speakers** on the left.
+4. Choose the speakers you want visible to Sonorium. 
+5. Click **Channels** on the top left.
+6. You'll see the **Channels** view with an empty channel
+7. Click **Select Theme** and choose "Tavern" or "Sleigh Ride"
+8. Click **Select Speakers** and pick one or more speakers
+9. Click the **Play** button
 
 You should hear ambient audio playing through your selected speakers!
 
