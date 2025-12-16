@@ -6,24 +6,27 @@ A theme is a collection of audio files that play together to create an ambient s
 
 ### What is a Theme?
 
-A theme is simply a folder containing audio files. When you play a theme:
-- All audio files in the folder blend together
+A theme is a collection of audio files that blend together. When you play a theme:
+- All audio files play simultaneously
 - Each file loops (with crossfade or sparse playback)
 - You hear a layered soundscape, not individual tracks
 
 ### Creating a Theme
 
-1. Create a folder in `/media/sonorium/`
-2. Add audio files (MP3, WAV, FLAC, OGG)
-3. Refresh themes in Sonorium
+1. Go to the **Themes** page
+2. Click **New Theme**
+3. Enter a name (e.g., "Rainy Day")
+4. Optionally add a description, icon, and categories
+5. Click **Create**
 
-**Example:**
-```
-/media/sonorium/Rainy Day/
-├── rain_on_window.mp3
-├── distant_traffic.mp3
-└── indoor_ambience.mp3
-```
+Your new theme appears in the list ready for you to add audio.
+
+### Adding Audio Files
+
+1. Click **Edit** on your theme (pencil icon)
+2. In the Track Mixer section, click **Upload Tracks**
+3. Select audio files from your computer (MP3, WAV, FLAC, OGG)
+4. Files upload automatically and appear in the track list
 
 ### Single-File Themes
 
@@ -161,17 +164,17 @@ A good theme typically has:
 ## Troubleshooting
 
 ### Theme Not Appearing
-- Check that the folder is in `/media/sonorium/`
+- If created via UI, verify it appears in the Themes list and refresh the page
+- If created via file system, ensure the folder is in `/media/sonorium/` and click **Refresh**
 - Verify files are supported formats (MP3, WAV, FLAC, OGG)
-- Click Refresh on the Themes page
 - Check addon logs for errors
 
 ### Theme Has No Tracks
-- The folder exists but contains no playable audio files
-- Verify file extensions are correct
-- Check file permissions
+- Upload audio files using the **Upload Tracks** button in the theme editor
+- If using file system, verify the folder contains playable audio files
+- Check file extensions are correct
 
 ### Settings Not Saving
-- Settings save to `metadata.json` in the theme folder
-- Ensure the folder is writable
+- Settings save automatically when you make changes in the UI
+- Ensure the addon has write access to the media folder
 - Check addon logs for permission errors

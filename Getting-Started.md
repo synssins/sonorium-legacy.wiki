@@ -46,15 +46,28 @@ You should hear ambient audio playing through your selected speakers!
 
 ## Adding Your Own Audio
 
-Sonorium looks for audio files in `/media/sonorium/`. Each subfolder is a theme.
+### Creating a Theme in the UI
 
-### Creating a Theme
+1. Go to the **Themes** page
+2. Click **New Theme**
+3. Enter a name for your theme (e.g., "Rain Storm")
+4. Optionally add a description, icon, and categories
+5. Click **Create**
+6. Your new theme appears in the list—click **Edit** to add tracks
 
-1. Create a folder in `/media/sonorium/` (e.g., `/media/sonorium/Rain Storm/`)
-2. Add audio files to the folder (MP3, WAV, FLAC, or OGG)
-3. In Sonorium, click **Refresh** on the Themes page
+### Adding Audio Files to a Theme
 
-### Example Structure
+1. Edit the theme (click the pencil icon)
+2. In the Track Mixer section, click **Upload Tracks**
+3. Select one or more audio files (MP3, WAV, FLAC, or OGG)
+4. Files upload and appear in the track list
+5. Adjust track settings as desired
+
+All files in a theme play together, blending into a single soundscape.
+
+### Alternative: File System Access
+
+You can also add themes directly via the file system at `/media/sonorium/`:
 
 ```
 /media/sonorium/
@@ -62,16 +75,12 @@ Sonorium looks for audio files in `/media/sonorium/`. Each subfolder is a theme.
 │   ├── rain_heavy.mp3
 │   ├── thunder_distant.mp3
 │   └── wind_howling.mp3
-├── Forest/
-│   ├── birds_morning.mp3
-│   ├── stream.mp3
-│   └── leaves_rustling.mp3
-└── Ocean/
-    ├── waves.mp3
-    └── seagulls.mp3
+└── Forest/
+    ├── birds_morning.mp3
+    └── stream.mp3
 ```
 
-All files in a theme folder play together, blending into a single soundscape.
+After adding folders manually, click **Refresh** on the Themes page to detect them.
 
 ## Configuration
 

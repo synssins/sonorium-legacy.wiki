@@ -54,29 +54,35 @@ Solutions to common Sonorium issues.
 
 ## Themes Not Loading
 
-### Theme Folder Not Appearing
+### Theme Not Appearing
 
-**Check:**
-1. Folder is in `/media/sonorium/` (not a subfolder of another theme)
-2. Folder contains at least one audio file
-3. Audio files are supported formats: `.mp3`, `.wav`, `.flac`, `.ogg`
+**If you created the theme in the UI:**
+1. Refresh the Themes page
+2. Check the addon logs for errors during theme creation
+
+**If you added a folder via file system:**
+1. Verify the folder is in `/media/sonorium/` (not a subfolder of another theme)
+2. Ensure the folder contains at least one audio file
+3. Verify files are supported formats: `.mp3`, `.wav`, `.flac`, `.ogg`
 4. Click **Refresh** on the Themes page
 
 ### Theme Shows "0 tracks"
 
-**Cause:** Folder exists but contains no playable audio files.
+**Cause:** Theme exists but contains no playable audio files.
 
 **Fix:**
-- Verify file extensions are correct (case-sensitive on some systems)
+- Use the **Upload Tracks** button in the theme editor to add audio files
+- If using file system, verify file extensions are correct (case-sensitive on some systems)
 - Check files aren't corrupted (try playing in another app)
 - Look at addon logs for decoding errors
 
 ### Settings Not Saving
 
 **Check:**
-- Theme folder is writable
+- Settings save automatically when changed in the UI
+- Ensure the addon has write permissions to the media folder
 - Disk isn't full
-- Addon logs for permission errors
+- Check addon logs for permission errors
 
 ---
 
