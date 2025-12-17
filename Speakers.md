@@ -40,13 +40,13 @@ Create reusable speaker combinations:
 
 1. Go to **Settings** → **Speaker Groups**
 2. Click **New Group**
-3. Name your group (e.g., "Downstairs", "Party Mode")
+3. Name your group (e.g., "Downstairs", "Party Mode", "Whole House")
 4. Select the speakers to include
 5. Save
 
 ### Using Groups
 When selecting speakers for a channel:
-1. Click **Groups** tab
+1. Click the **Groups** tab
 2. Select a saved group
 3. All speakers in that group are selected
 
@@ -70,9 +70,9 @@ Add or remove speakers from a playing channel without stopping playback:
 ### Removing Speakers
 1. Edit the channel
 2. Deselect speakers
-3. Save—removed speakers stop, others continue
+3. Save—removed speakers stop, others continue uninterrupted
 
-All speakers on the same channel hear identical audio (broadcast model).
+All speakers on the same channel hear identical audio. This is a broadcast model—speakers join the stream in progress rather than starting their own independent playback.
 
 ---
 
@@ -89,10 +89,10 @@ Disabled speakers:
 - Won't be included in area/floor selections
 - Can be re-enabled anytime
 
-Use this to hide:
-- TV media players
-- Devices that don't support HTTP streams
-- Speakers reserved for other purposes
+**Common reasons to disable:**
+- TV media players (you probably don't want ambient sound on your TV)
+- Devices that don't support HTTP audio streams
+- Speakers reserved for other purposes (doorbell announcements, etc.)
 
 ---
 
@@ -105,15 +105,15 @@ http://YOUR_HA_IP:8008/stream/channel1
 
 ### Common Issue: Speakers Can't Connect
 
-Many speakers (Google Cast, Sonos) cannot resolve `homeassistant.local`.
+Many speakers (Google Cast, Sonos, Echo) cannot resolve `homeassistant.local`.
 
 **Fix:**
-1. Go to **Settings** → **Add-ons** → **Sonorium** → **Configuration**
+1. Go to Home Assistant **Settings** → **Add-ons** → **Sonorium** → **Configuration**
 2. Change `sonorium__stream_url` to use your HA's IP address
 3. Example: `http://192.168.1.100:8008`
-4. Restart Sonorium
+4. Save and restart Sonorium
 
-### Finding Your HA IP
+### Finding Your HA IP Address
 - Check your router's device list
 - In Home Assistant: **Settings** → **System** → **Network**
 - Use a static IP or DHCP reservation for reliability
@@ -129,35 +129,38 @@ Sonorium works with any media player that supports HTTP audio streams:
 - Sonos speakers
 - Amazon Echo (via HA integration)
 - VLC media player
-- Most smart speakers with HA integration
+- Most smart speakers with Home Assistant integration
+- Music Assistant players
 
 ### May Have Issues
-- Some Bluetooth speakers (depends on HA integration)
+- Some Bluetooth speakers (depends on HA integration capabilities)
 - Speakers behind restrictive firewalls
-- Devices that only support specific protocols
+- Devices that only support specific protocols (not HTTP streams)
 
 ### Not Supported
 - Speakers without Home Assistant integration
-- Audio-only Bluetooth (no network streaming)
+- Direct Bluetooth connections (audio-only, no network streaming)
+- AirPlay-only devices without HA integration
 
 ---
 
 ## Multi-Room Audio
 
 ### Same Channel, Multiple Speakers
-All speakers on the same channel hear identical audio. New speakers join at the current playback position—no independent streams.
+All speakers on the same channel hear identical audio. When a new speaker is added to a playing channel, it joins at the current playback position—everyone hears the same thing at the same time.
 
 ### Different Channels, Different Themes
-Run multiple channels with different themes:
-- Channel 1: Forest theme → Living room speakers
-- Channel 2: Rain theme → Bedroom speakers
-- Channel 3: Ocean theme → Office speakers
+Run multiple channels with different themes simultaneously:
+- **Channel 1:** Forest theme → Living room speakers
+- **Channel 2:** Rain theme → Bedroom speakers
+- **Channel 3:** Ocean theme → Office speaker
+- **Channel 4:** Tavern theme → Game room
 
 ### Volume Control
-- **Channel volume:** Affects the audio stream itself
-- **Speaker volume:** Set individually in Home Assistant or speaker apps
+- **Channel volume:** Affects the audio stream level sent to all speakers on that channel
+- **Speaker volume:** Set individually via Home Assistant or each speaker's app
 
-For consistent multi-room volume, set channel volume and let each room's speakers handle their own level.
+**Tip:** For consistent multi-room volume, set channel volume to a moderate level and adjust individual room volumes at the speaker level.
 
 ---
 
@@ -165,27 +168,36 @@ For consistent multi-room volume, set channel volume and let each room's speaker
 
 ### Speaker Shows "Unavailable"
 - Check the speaker is powered on
-- Verify Home Assistant can see it
+- Verify Home Assistant can see it (check media_player entity in Developer Tools → States)
 - Refresh speakers in Sonorium settings
+- Check HA logs for integration errors
 
 ### Speaker Not Playing
-- Confirm stream URL uses IP address (not hostname)
-- Check speaker supports HTTP audio streams
-- Verify network connectivity between HA and speaker
-- Look at speaker's current state in HA Developer Tools
+1. **Check stream URL** - Must use IP address, not `homeassistant.local`
+2. **Test the speaker** - Can it play other HTTP audio from HA?
+3. **Check network** - Is the speaker on the same network as HA?
+4. **Look at entity state** - In HA Developer Tools → States, find the media_player and check its state
 
 ### Audio Cuts Out
-- Network congestion or WiFi issues
-- Try wired connection if available
-- Reduce number of simultaneous channels
-- Check HA logs for streaming errors
+- **Network issues** - WiFi congestion or interference
+- **Too many channels** - Reduce simultaneous streams
+- **Resource limits** - Check HA server CPU/memory usage
+- **Distance from router** - Try moving speakers or adding WiFi coverage
 
 ### Delay Between Speakers
-- Some delay is normal (network latency varies)
-- Speakers on the same channel should be close in sync
-- Significant delay may indicate network issues
+Some delay is normal due to network latency. Speakers on the same channel should be reasonably synchronized, but perfect sync across WiFi is difficult.
 
-### Speaker Plays Different Audio
-- Ensure speakers are on the same channel
-- Old streams may be cached—stop and restart
-- Verify no other HA automations are controlling the speaker
+- Minor delay (under 1 second) is typical
+- Significant delay suggests network congestion
+- Wired connections (Ethernet) reduce latency
+
+### Speaker Plays Wrong Audio
+- Ensure all speakers are on the same channel
+- Old streams may be cached—stop the channel completely, wait a moment, restart
+- Check no other HA automations are controlling the speaker
+- Verify the channel is actually playing (check the Channels page)
+
+### Echo or Double Audio
+- The same speaker may be selected twice (once directly, once via area/group)
+- Check speaker isn't also controlled by another integration playing the same content
+- Verify only one Sonorium channel is targeting that speaker

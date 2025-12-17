@@ -8,28 +8,31 @@ Solutions to common Sonorium issues.
 
 **Symptom:** You press play, speakers show as "playing" in Sonorium, but no audio comes out.
 
-**Likely cause:** Stream URL uses hostname instead of IP.
+**Most likely cause:** Stream URL uses hostname instead of IP address.
 
 **Fix:**
-1. Go to **Settings** → **Add-ons** → **Sonorium** → **Configuration**
+1. Go to Home Assistant **Settings** → **Add-ons** → **Sonorium** → **Configuration**
 2. Change `sonorium__stream_url` from `http://homeassistant.local:8008` to `http://YOUR_HA_IP:8008`
-3. Restart Sonorium
+   - Example: `http://192.168.1.100:8008`
+3. Save and restart Sonorium
 4. Try playing again
+
+**Why this happens:** Google Cast, Sonos, Echo, and many other speakers can't resolve `homeassistant.local`—they need an actual IP address.
 
 ### Volume is Zero
 
-**Check:**
-- Channel volume slider (on the channel card)
-- Master volume (in Settings)
-- Individual track volumes (in Track Mixer—are they all muted?)
-- Speaker volume in your speaker's app
+**Check these in order:**
+1. **Channel volume slider** - On the channel card in the Channels view
+2. **Track volumes** - In the Track Mixer, are individual tracks set to 0% or muted?
+3. **Master volume** - In Settings → Audio
+4. **Speaker volume** - In your speaker's app or Home Assistant
 
 ### Wrong Speaker Selected
 
 **Check:**
-- The channel shows the correct speakers
-- Speakers aren't disabled in Sonorium settings
-- HA shows the speakers as available
+- The channel shows the correct speakers selected
+- Speakers aren't disabled in Sonorium settings (Settings → Speakers)
+- Home Assistant shows the speakers as available (not "unavailable")
 
 ---
 
@@ -39,16 +42,17 @@ Solutions to common Sonorium issues.
 
 **Fix:**
 1. Verify the speaker appears in Home Assistant as a `media_player` entity
-2. Go to **Settings** → **Speakers** in Sonorium
+   - Check **Developer Tools** → **States** → filter by `media_player`
+2. Go to Sonorium **Settings** → **Speakers**
 3. Click **Refresh Speakers**
 
 ### Speaker Was Working Before
 
 **Check:**
-- Speaker is powered on
-- Speaker shows as available in Home Assistant
-- Network connectivity is working
-- Sonorium hasn't disabled the speaker (check Settings → Speakers)
+- Speaker is powered on and connected to network
+- Speaker shows as available in Home Assistant (not "unavailable")
+- Sonorium hasn't disabled the speaker (Settings → Speakers)
+- Home Assistant integration for that speaker is working
 
 ---
 
@@ -61,25 +65,25 @@ Solutions to common Sonorium issues.
 2. Check the addon logs for errors during theme creation
 
 **If you added a folder via file system:**
-1. Verify the folder is in `/media/sonorium/` (not a subfolder of another theme)
+1. Verify the folder is directly in `/media/sonorium/` (not nested inside another theme)
 2. Ensure the folder contains at least one audio file
 3. Verify files are supported formats: `.mp3`, `.wav`, `.flac`, `.ogg`
 4. Click **Refresh** on the Themes page
 
 ### Theme Shows "0 tracks"
 
-**Cause:** Theme exists but contains no playable audio files.
+**Cause:** Theme folder exists but contains no playable audio files.
 
 **Fix:**
 - Use the **Upload Tracks** button in the theme editor to add audio files
-- If using file system, verify file extensions are correct (case-sensitive on some systems)
-- Check files aren't corrupted (try playing in another app)
+- If using file system, verify file extensions are correct (case-sensitive on some systems: `.MP3` vs `.mp3`)
+- Check files aren't corrupted by playing them in another app
 - Look at addon logs for decoding errors
 
 ### Settings Not Saving
 
 **Check:**
-- Settings save automatically when changed in the UI
+- Settings save automatically when changed—no save button needed
 - Ensure the addon has write permissions to the media folder
 - Disk isn't full
 - Check addon logs for permission errors
@@ -90,33 +94,66 @@ Solutions to common Sonorium issues.
 
 ### Audio Cuts Out or Stutters
 
-**Causes:**
-- Network congestion
-- WiFi interference
-- Too many simultaneous channels
-
-**Fixes:**
-- Use wired Ethernet for Home Assistant if possible
-- Reduce number of active channels
-- Move speakers closer to WiFi access point
-- Check for network bandwidth issues
+**Common causes and fixes:**
+- **Network congestion** - Use wired Ethernet for Home Assistant if possible
+- **Too many channels** - Reduce number of simultaneous channels
+- **WiFi interference** - Move speakers closer to access point or add coverage
+- **Server resources** - Check HA CPU/memory usage
 
 ### Pops or Clicks at Loop Points
 
-**Cause:** Audio file doesn't loop cleanly.
+**Cause:** Audio file doesn't loop cleanly, and Gapless mode is enabled.
 
 **Fixes:**
-- Disable **Seamless Loop** for that track (enables crossfade)
-- Edit the audio file to create a clean loop
-- Use a longer crossfade duration (Settings → Audio)
+- Disable **Gapless** for that track (allows crossfade blending)
+- Edit the audio file to create a clean loop point
+- Increase crossfade duration (Settings → Audio)
 
 ### Tracks Sound Repetitive
 
+**Symptoms:** Same sounds playing over and over, mix feels artificial
+
 **Fixes:**
-- Reduce **Presence** so tracks don't play constantly
-- Set short files to **Sparse** playback mode
-- Add more variation (multiple thunder sounds, etc.)
-- Use longer audio files
+- Set tracks to **Presence mode** so they fade in and out instead of playing constantly
+- Reduce **Presence** percentage so tracks don't appear as often
+- Set short files to **Sparse** playback mode (play once, wait, repeat)
+- Add more variation (multiple thunder sounds, different bird calls)
+- Use longer audio files (feel less repetitive)
+- Mark similar accent sounds as **Exclusive** so they don't pile up
+
+---
+
+## Playback Mode Issues
+
+### Sparse Track Playing Too Often
+
+**Symptom:** A sound marked as Sparse keeps playing back-to-back
+
+**Understand the timing:**
+- 100% presence = ~3 minute gap between plays
+- 50% presence = ~15 minute gap
+- 10% presence = ~27 minute gap
+- Actual timing varies by ±30% for natural feel
+
+**If still too frequent:**
+- Lower the presence percentage
+- Check if multiple similar tracks are competing
+- Consider using Exclusive mode if tracks shouldn't overlap
+
+### Presence Mode Not Fading
+
+**Check:**
+- Presence is set below 100% (at 100%, tracks never fade out)
+- The track is actually set to "Presence" mode, not "Continuous"
+- Track isn't muted
+
+### Short Sound Looping Constantly
+
+**Cause:** Auto mode chose Continuous instead of Sparse
+
+**Fix:**
+- Manually set the track to **Sparse** mode
+- Or increase the **Short File Threshold** in theme settings (default: 15 seconds)
 
 ---
 
@@ -124,10 +161,10 @@ Solutions to common Sonorium issues.
 
 ### "Failed to Load Theme Stream"
 
-**Cause:** Theme lookup failed, often due to ID mismatch.
+**Cause:** Theme lookup failed, often due to ID mismatch after renaming.
 
 **Fix:**
-1. Refresh themes
+1. Refresh themes (click Refresh on Themes page)
 2. Try selecting the theme again
 3. If persists, check addon logs for details
 
@@ -136,7 +173,7 @@ Solutions to common Sonorium issues.
 **Cause:** Streaming endpoint error.
 
 **Fixes:**
-- Verify stream URL is correct
+- Verify stream URL is correct (uses IP address)
 - Check addon logs for specific error
 - Restart the addon
 
@@ -155,21 +192,30 @@ Solutions to common Sonorium issues.
 ### UI Not Loading
 
 **Check:**
-- Addon is running (check Add-ons page)
+- Addon is running (check Add-ons page in HA)
 - Try accessing directly: `http://YOUR_HA_IP:8008`
-- Clear browser cache
+- Clear browser cache (Ctrl+Shift+R or Cmd+Shift+R)
 - Try a different browser
 
 ### UI Loads But Buttons Don't Work
 
 **Check:**
-- JavaScript errors in browser console (F12)
+- JavaScript errors in browser console (press F12)
 - Try refreshing the page
 - Clear browser cache
+- Try private/incognito mode
 
 ### Mobile Layout Issues
 
-**Tip:** The interface is optimized for desktop but works on mobile. Try landscape orientation for better experience.
+**Note:** v1.2.3 improved mobile support significantly:
+- Track controls now stack vertically on small screens
+- Tap outside the sidebar to close it
+- All controls should be accessible
+
+**If still having issues:**
+- Try landscape orientation for complex editing
+- Clear browser cache to get latest CSS
+- Report specific problems on GitHub
 
 ---
 
@@ -181,39 +227,42 @@ Solutions to common Sonorium issues.
 1. Ensure addon is running
 2. Go to **Settings** → **Add-ons** → **Sonorium**
 3. Enable "Show in sidebar"
-4. Refresh Home Assistant
+4. Refresh Home Assistant (or wait a moment)
 
 ### API Errors
 
 **Check:**
 - Addon logs for specific error messages
 - Home Assistant core logs
-- Network connectivity
+- Network connectivity between HA and addon
 
 ---
 
-## Logs
+## Understanding Logs
 
 ### Finding Addon Logs
 
 1. Go to **Settings** → **Add-ons** → **Sonorium**
-2. Click **Logs** tab
-3. Look for error messages (usually in red)
+2. Click the **Logs** tab
+3. Look for error messages (usually highlighted)
 
 ### Common Log Messages
 
-**Normal:**
+**Normal (no action needed):**
 - `Loaded theme "X" with Y audio files`
 - `Channel N: Started generator thread`
 - `Client connected`
+- `Speaker added to channel`
 
-**Warnings:**
+**Warnings (may need attention):**
 - `Audio path does not exist` - Check your path configuration
 - `No theme folders found` - Add themes to `/media/sonorium/`
+- `Speaker unavailable` - Speaker is offline or disconnected
 
-**Errors:**
-- `KeyError: 'theme_id'` - Theme lookup failed, try refreshing
-- `Permission denied` - File permission issues
+**Errors (action needed):**
+- `KeyError: 'theme_id'` - Theme lookup failed, try refreshing themes
+- `Permission denied` - File permission issues with media folder
+- `Stream URL resolution failed` - Change to IP address
 
 ---
 
@@ -222,13 +271,17 @@ Solutions to common Sonorium issues.
 If you can't solve an issue:
 
 1. **Check the logs** - Copy any error messages
-2. **Note your setup** - HA version, Sonorium version, speaker types
+2. **Note your setup:**
+   - Home Assistant version
+   - Sonorium version (shown in Settings or UI footer)
+   - Speaker types (Google, Sonos, Echo, etc.)
 3. **Describe what you tried** - What worked, what didn't
 4. **Open an issue** - [GitHub Issues](https://github.com/synssins/sonorium/issues)
 
-Include:
-- Sonorium version (shown in UI footer)
+**Include in your issue:**
+- Sonorium version
 - Home Assistant version
-- Speaker types (Google, Sonos, etc.)
+- Speaker types
 - Relevant log excerpts
 - Steps to reproduce the issue
+- What you expected vs. what happened

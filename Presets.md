@@ -7,8 +7,8 @@ Presets let you save and recall track configurations for a theme. Create multipl
 A preset saves all track settings for a theme:
 - Volume levels
 - Presence values
-- Playback modes
-- Seamless loop settings
+- Playback modes (Continuous, Sparse, Presence, Auto)
+- Gapless loop settings
 - Exclusive flags
 - Mute states
 
@@ -16,6 +16,22 @@ Presets do **not** save:
 - Which speakers are selected
 - Channel volume
 - Theme metadata (name, categories, icon)
+
+---
+
+## Why Use Presets?
+
+The same collection of audio files can create very different moods depending on settings.
+
+**Example: A "Rainstorm" theme with three presets:**
+
+| Preset | Description | Settings |
+|--------|-------------|----------|
+| **Light Rain** | Gentle background | Thunder muted, rain at 60% presence, wind at 30% |
+| **Heavy Storm** | Dramatic atmosphere | Thunder at 40% presence (Sparse), rain at 100%, wind at 80% |
+| **Sleep Mode** | Non-distracting | Only steady rain at 50% presence, everything else muted |
+
+Instead of creating three separate themes, you create one theme with three presets.
 
 ---
 
@@ -28,8 +44,8 @@ Presets do **not** save:
 5. Click Save
 
 Your preset is now saved and available from:
-- The theme's preset dropdown
-- Channel cards (quick preset selection)
+- The theme's preset dropdown in the editor
+- Channel cards (quick preset selection without opening the editor)
 
 ---
 
@@ -43,7 +59,9 @@ Your preset is now saved and available from:
 ### From a Channel Card
 1. On the Channels page, find a channel playing this theme
 2. Click the preset dropdown on the channel card
-3. Select a preset—it applies immediately
+3. Select a preset—it applies immediately to the playing audio
+
+This is the fastest way to change a theme's mood without interrupting playback.
 
 ---
 
@@ -105,35 +123,45 @@ When you export a theme as a zip file, all presets are included in the metadata.
 
 ---
 
-## Preset Use Cases
+## Preset Ideas
 
 ### Work vs. Relaxation
 Create two presets for the same nature theme:
-- **Work Mode:** Mute distracting sounds (birds, animals), keep steady background (rain, wind)
-- **Relaxation:** Enable all sounds at full presence for immersive experience
+- **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) at lower presence
+- **Relaxation:** Enable all sounds at higher presence for full immersive experience
 
 ### Time of Day
 For a forest theme:
-- **Morning:** High presence for birds, low for insects
-- **Evening:** Low presence for birds, high for crickets and owls
+- **Morning:** High presence for morning birds, low for owls and insects
+- **Afternoon:** Moderate birds, add cicadas or insects
+- **Evening:** Low presence for birds, high for crickets, owls, and frogs
 
 ### Intensity Levels
 For a storm theme:
-- **Light Rain:** Low thunder presence, moderate rain
-- **Thunderstorm:** High thunder presence, heavy rain, add wind
-- **Hurricane:** Everything at maximum!
+- **Distant Storm:** Low thunder presence (10%), light rain
+- **Approaching Storm:** Medium thunder (30%), increasing wind
+- **Direct Hit:** High thunder (50%), heavy rain, strong wind
+- **Aftermath:** Light rain, no thunder, calming
 
 ### Focus Variations
-- **Deep Focus:** Only continuous, non-distracting sounds
-- **Light Background:** All sounds at reduced presence
-- **Silence:** All tracks muted (useful as a "pause" state)
+For any theme:
+- **Deep Focus:** Only continuous, non-distracting sounds. Disable all sparse/accent sounds
+- **Light Background:** All sounds at 30-50% presence for subtle ambience
+- **Full Immersion:** Everything enabled at designed levels
+
+### Dynamic Weather
+For a rain theme with Presence mode tracks:
+- **Steady Rain:** Rain tracks at 90-100% presence, minimal variation
+- **Variable Weather:** Rain at 60-70% presence so it fades in and out
+- **Clearing Storm:** Low rain presence (30%), sun/birds fading in
 
 ---
 
 ## Tips
 
-1. **Name presets descriptively** - "Calm" is better than "Preset 1"
-2. **Set a sensible default** - The preset most people would want first
-3. **Include presets when sharing themes** - They showcase your theme's versatility
-4. **Use channel preset selection** - Faster than opening the theme editor
-5. **Presets are per-theme** - Each theme has its own set of presets
+1. **Name presets descriptively** - "Calm Morning" is better than "Preset 1"
+2. **Set a sensible default** - The preset most people would want when first selecting the theme
+3. **Include presets when sharing** - They showcase what your theme can do
+4. **Use channel preset selection** - Much faster than opening the theme editor every time
+5. **Think about context** - A preset for working, one for sleeping, one for relaxing
+6. **Use Presence mode in presets** - The same track with different presence percentages creates very different feels

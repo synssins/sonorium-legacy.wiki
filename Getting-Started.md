@@ -2,6 +2,16 @@
 
 This guide will help you install Sonorium and play your first ambient soundscape.
 
+## What is Sonorium?
+
+Sonorium is a Home Assistant addon that creates immersive ambient audio environments. Instead of playing a single audio file on repeat, Sonorium blends multiple sounds together and varies them over time—creating soundscapes that feel alive and natural.
+
+**Examples of what you can create:**
+- A rainstorm where thunder rumbles occasionally and rain intensity changes
+- A forest where bird songs fade in and out like a real dawn chorus
+- A coffee shop where conversations drift in and out of earshot
+- A medieval tavern with crackling fire and occasional lute music
+
 ## Installation
 
 ### One-Click Install (Recommended)
@@ -33,16 +43,25 @@ When you first start Sonorium, two starter themes are automatically installed:
 ### Playing Your First Theme
 
 1. Open Sonorium from your Home Assistant sidebar
-2. Click **Settings** on the left. 
-3. Select **Speakers** on the left.
-4. Choose the speakers you want visible to Sonorium. 
-5. Click **Channels** on the top left.
-6. You'll see the **Channels** view with an empty channel
+2. Click **Settings** in the left menu
+3. Select **Speakers**
+4. Enable the speakers you want to use with Sonorium
+5. Click **Channels** at the top left
+6. You'll see the Channels view with an empty channel
 7. Click **Select Theme** and choose "Tavern" or "Sleigh Ride"
 8. Click **Select Speakers** and pick one or more speakers
 9. Click the **Play** button
 
 You should hear ambient audio playing through your selected speakers!
+
+### Understanding What You Hear
+
+When playing the Tavern theme, notice:
+- The fireplace and pub chatter play constantly (continuous sounds)
+- The lute music comes and goes (sparse playback with exclusive mode)
+- Glass clinking and door sounds appear occasionally (sparse playback)
+
+This variation is what makes Sonorium different from a simple audio loop.
 
 ## Adding Your Own Audio
 
@@ -53,7 +72,7 @@ You should hear ambient audio playing through your selected speakers!
 3. Enter a name for your theme (e.g., "Rain Storm")
 4. Optionally add a description, icon, and categories
 5. Click **Create**
-6. Your new theme appears in the list—click **Edit** to add tracks
+6. Your new theme appears—click **Edit** to add audio files
 
 ### Adding Audio Files to a Theme
 
@@ -61,9 +80,9 @@ You should hear ambient audio playing through your selected speakers!
 2. In the Track Mixer section, click **Upload Tracks**
 3. Select one or more audio files (MP3, WAV, FLAC, or OGG)
 4. Files upload and appear in the track list
-5. Adjust track settings as desired
+5. Adjust track settings to control how each sound plays
 
-All files in a theme play together, blending into a single soundscape.
+All files in a theme can play together, blending into a single soundscape.
 
 ### Alternative: File System Access
 
@@ -86,33 +105,65 @@ After adding folders manually, click **Refresh** on the Themes page to detect th
 
 ### Stream URL (Important!)
 
-By default, Sonorium uses `http://homeassistant.local:8008` for streaming. Many speakers (Google Cast, Sonos) cannot resolve this hostname.
+By default, Sonorium uses `http://homeassistant.local:8008` for streaming. Many speakers (Google Cast, Sonos, Echo) cannot resolve this hostname.
 
 **Fix:** Change the stream URL to your Home Assistant's IP address:
 
 1. Go to **Settings** → **Add-ons** → **Sonorium** → **Configuration**
 2. Change `sonorium__stream_url` to `http://YOUR_HA_IP:8008`
    - Example: `http://192.168.1.100:8008`
-3. Restart the addon
+3. Save and restart the addon
 
 ### Other Settings
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `sonorium__stream_url` | `http://homeassistant.local:8008` | Base URL for audio streams |
+| `sonorium__stream_url` | `http://homeassistant.local:8008` | Base URL for audio streams—use your IP address |
 | `sonorium__path_audio` | `/media/sonorium` | Where theme folders are stored |
-| `sonorium__max_channels` | `6` | Maximum simultaneous channels |
+| `sonorium__max_channels` | `6` | Maximum simultaneous audio channels |
+
+## Understanding Playback Modes
+
+Sonorium has four ways tracks can play. Understanding these helps you create better soundscapes:
+
+| Mode | What It Does | Best For |
+|------|--------------|----------|
+| **Continuous** | Loops forever with smooth transitions | Background sounds (rain, wind, traffic hum) |
+| **Sparse** | Plays once, waits minutes, plays again | Short sounds (bird calls, thunder, door creaks) |
+| **Presence** | Fades in and out smoothly | Dynamic sounds (wind gusts, rain intensity, crowd murmur) |
+| **Auto** | Picks the best mode automatically | Most tracks—let Sonorium decide |
+
+### Why This Matters
+
+A single rain recording playing on repeat sounds artificial. Real rain varies in intensity.
+
+With Sonorium:
+- Set steady rain to **Continuous** as a base layer
+- Set heavy rain bursts to **Presence mode at 40%**—they fade in and out like real downpours
+- Set thunder to **Sparse mode at 20%**—occasional rumbles, not constant
+
+The result: A rainstorm that breathes and changes, feeling like weather rather than a loop.
+
+See [Track Settings](Track-Settings) for detailed explanations and examples.
+
+## Mobile Access
+
+Sonorium works on phones and tablets:
+- The interface adapts to smaller screens
+- Track controls stack vertically for easy editing
+- Tap outside the menu to close it on mobile
 
 ## Next Steps
 
-- Learn about [Track Settings](Track-Settings) to customize your themes
+- Learn about [Track Settings](Track-Settings) to customize how each sound plays
 - Create [Presets](Presets) to save your favorite configurations
 - Set up [Speaker Groups](Speakers) for multi-room audio
-- Check out the [Themes](Themes) guide for organization tips
+- Check out the [Themes](Themes) guide for organization and building tips
 
 ## Quick Tips
 
-- **Single-file themes work great!** A folder with just `rain.mp3` will loop seamlessly
-- **Use the Track Mixer** to adjust how prominent each sound is in the mix
+- **Single-file themes work great!** A folder with just `rain.mp3` will loop with smooth crossfading
+- **Use Presence mode for variation**—sounds that fade in and out feel more natural
 - **Star your favorites** for quick access from the Themes page
-- **Presets are portable** - they travel with the theme if you export it
+- **Presets travel with themes**—they're included when you export
+- **Gapless means no crossfade**—only use it for audio files specifically designed to loop perfectly

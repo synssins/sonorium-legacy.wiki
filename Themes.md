@@ -6,16 +6,18 @@ A theme is a collection of audio files that play together to create an ambient s
 
 ### What is a Theme?
 
-A theme is a collection of audio files that blend together. When you play a theme:
-- All audio files play simultaneously
-- Each file loops (with crossfade or sparse playback)
-- You hear a layered soundscape, not individual tracks
+A theme is a folder containing audio files that blend together to create an environment. When you play a theme:
+- All audio files can play simultaneously (based on their settings)
+- Each file either loops continuously or plays intermittently
+- You hear a layered soundscape that feels alive and dynamic
+
+**Think of it like this:** A "Rainstorm" theme might contain separate recordings for rain, thunder, wind, and distant traffic. Sonorium mixes these together so you hear a realistic storm—not just a single rain recording on repeat.
 
 ### Creating a Theme
 
 1. Go to the **Themes** page
-2. Click **New Theme**
-3. Enter a name (e.g., "Rainy Day")
+2. Click **+ Category** to organize themes (optional) or **New Theme** directly
+3. Enter a name (e.g., "Rainy Day", "Forest Morning", "Coffee Shop")
 4. Optionally add a description, icon, and categories
 5. Click **Create**
 
@@ -25,12 +27,46 @@ Your new theme appears in the list ready for you to add audio.
 
 1. Click **Edit** on your theme (pencil icon)
 2. In the Track Mixer section, click **Upload Tracks**
-3. Select audio files from your computer (MP3, WAV, FLAC, OGG)
+3. Select audio files from your computer
 4. Files upload automatically and appear in the track list
+
+**Supported formats:** MP3, WAV, FLAC, OGG
 
 ### Single-File Themes
 
-A theme with just one audio file works great! Sonorium loops it seamlessly with crossfade blending—perfect for continuous sounds like rain or white noise.
+A theme with just one audio file works great! Sonorium loops it with smooth crossfade blending—perfect for continuous sounds like rain, white noise, or ambient music.
+
+---
+
+## Building Great Themes
+
+### The Layer Approach
+
+The best themes combine different types of sounds:
+
+| Layer Type | Description | Examples | Typical Settings |
+|------------|-------------|----------|------------------|
+| **Base Layer** | Constant background that establishes the space | Room tone, steady rain, ocean waves, crowd murmur | Continuous, 100% presence |
+| **Dynamic Layer** | Sounds that come and go naturally | Wind gusts, bird chorus, traffic ebb | Presence mode, 40-70% presence |
+| **Accent Layer** | Brief sounds that add interest | Thunder claps, bird calls, door sounds | Sparse mode, 10-40% presence |
+| **Feature Layer** | Optional standout elements | Music, voices, distinctive sounds | Varies—often Exclusive |
+
+### Example: Building a Forest Theme
+
+**Base layers (always playing):**
+- `forest_ambience.mp3` - General background hum of forest
+- `stream_flowing.mp3` - Nearby water sounds
+
+**Dynamic layers (fade in and out):**
+- `bird_chorus.mp3` - Birds singing, fades in and out naturally (Presence mode, 60%)
+- `wind_leaves.mp3` - Wind through trees, comes and goes (Presence mode, 50%)
+
+**Accent layers (occasional):**
+- `owl_call.mp3` - Distant owl (Sparse mode, 20%)
+- `woodpecker.mp3` - Woodpecker tapping (Sparse mode, 25%)
+- `branch_crack.mp3` - Twig snapping (Sparse mode, 15%)
+
+**Result:** The forest feels alive. Bird songs swell and fade like real dawn chorus. Wind moves through periodically. Occasional owl calls and branch sounds add surprise without becoming repetitive.
 
 ---
 
@@ -46,16 +82,16 @@ Star themes you use frequently:
 ### Categories
 
 Group related themes together:
-1. Edit a theme
-2. Add categories like "Nature", "Weather", "Urban", "Fantasy"
-3. Filter by category on the Themes page
+1. Click **+ Category** on the Themes page to create categories like "Nature", "Weather", "Urban", "Fantasy"
+2. When editing a theme, assign it to categories
+3. Filter by category to find themes quickly
 
 ### Icons
 
-Add visual flair with emoji icons:
+Add visual identification with emoji icons:
 1. Edit a theme
 2. Click the icon field
-3. Enter an emoji (🌧️ ⚡ 🌲 🏰)
+3. Enter an emoji: 🌧️ ⚡ 🌲 🏰 ☕ 🌊
 
 ---
 
@@ -65,7 +101,7 @@ Each theme has a `metadata.json` file that stores:
 - Theme name and description
 - Icon and categories
 - Favorite status
-- Track settings (volume, presence, modes)
+- Track settings (volume, presence, playback modes)
 - Presets
 
 This file is created automatically when you first edit a theme.
@@ -112,9 +148,9 @@ Imported themes get a new UUID to avoid conflicts with existing themes.
 
 ---
 
-## Bundled Themes
+## Bundled Starter Themes
 
-Sonorium includes two starter themes:
+Sonorium includes two themes to get you started:
 
 ### Sleigh Ride
 Winter ambience featuring:
@@ -123,41 +159,70 @@ Winter ambience featuring:
 - Gentle snowfall
 - Christmas bells
 
+Listen to how the sleigh bells and horse sounds appear intermittently (Sparse mode) while the snow provides a constant backdrop (Continuous mode).
+
 ### Tavern
 Medieval inn atmosphere with:
-- Crackling fireplace
-- Pub background chatter
-- Lute music (Greensleeves)
-- Clinking glasses and dishes
-- Occasional door sounds
+- Crackling fireplace (Continuous)
+- Pub background chatter (Continuous)
+- Lute music - Greensleeves (Exclusive, so songs don't overlap)
+- Clinking glasses and dishes (Sparse)
+- Occasional door sounds (Sparse)
 
-These themes demonstrate how to combine continuous ambience with sparse accent sounds.
+Notice how the lute plays periodically without overlapping with itself, creating the feel of a bard performing between songs.
 
 ---
 
-## Theme Tips
+## Audio Quality Tips
 
-### Audio Quality
+### Sample Rates
 - Use consistent sample rates (44.1kHz or 48kHz)
+- Mixing different sample rates works but may affect quality
+
+### Bitrates
 - Higher bitrates (192kbps+) sound better but use more bandwidth
+- 128kbps is acceptable for most ambient sounds
+- Consider your network and speaker quality
+
+### Volume Normalization
 - Normalize your files to similar volume levels before importing
+- This makes it easier to balance the mix in Sonorium
+- If one track is much louder than others, reduce it in an audio editor first
 
 ### File Lengths
-- **Long files (1+ minutes):** Great for continuous ambience
-- **Short files (<15 seconds):** Automatically use sparse playback
-- **Medium files:** Work well for either continuous or sparse
+| Length | Typical Use | Notes |
+|--------|-------------|-------|
+| **1+ minutes** | Continuous ambience | Great for base layers—longer feels less repetitive |
+| **15-60 seconds** | Either continuous or sparse | Medium-length sounds work well in any mode |
+| **Under 15 seconds** | Accent sounds | Auto mode treats these as sparse to avoid annoying repetition |
 
-### Layering Sounds
-A good theme typically has:
-- **1-2 base layers:** Continuous background (rain, wind, room tone)
-- **2-4 accent layers:** Occasional sounds (thunder, birds, creaks)
-- **0-1 feature layers:** Optional standout sounds (music, voices)
+---
 
-### Avoiding Repetition
-- Use the Presence setting to vary how often sounds play
-- Mark short sounds as Sparse mode
-- Add multiple variations of the same sound type (thunder1.mp3, thunder2.mp3)
-- Longer files naturally feel less repetitive
+## Creating Realistic Ambience
+
+### Variation is Key
+
+The difference between "ambient sound" and "annoying loop" is variation. Real environments change constantly:
+- Rain intensity fluctuates
+- Wind comes in gusts
+- Birds don't sing continuously
+- Traffic ebbs and flows
+
+Use Presence mode and varied presence percentages to recreate this natural variation.
+
+### Avoid Common Mistakes
+
+**Mistake: Everything at 100% presence**
+- Result: Every sound plays constantly—overwhelming and artificial
+- Fix: Reserve 100% for 1-2 base layers. Use 30-70% for dynamic elements
+
+**Mistake: Short sounds in Continuous mode**
+- Result: A 3-second bird call repeating every 3 seconds
+- Fix: Use Sparse mode for short sounds, or increase the Short File Threshold
+
+**Mistake: Multiple similar sounds playing together**
+- Result: Three different lute songs overlapping, sounding like chaos
+- Fix: Mark similar featured sounds as Exclusive so only one plays at a time
 
 ---
 
@@ -172,9 +237,10 @@ A good theme typically has:
 ### Theme Has No Tracks
 - Upload audio files using the **Upload Tracks** button in the theme editor
 - If using file system, verify the folder contains playable audio files
-- Check file extensions are correct
+- Check file extensions are correct (case-sensitive on some systems)
 
 ### Settings Not Saving
 - Settings save automatically when you make changes in the UI
 - Ensure the addon has write access to the media folder
 - Check addon logs for permission errors
+- Try refreshing the page and making the change again
