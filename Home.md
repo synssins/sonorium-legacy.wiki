@@ -1,12 +1,14 @@
 # Sonorium Wiki
 
-Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer for Home Assistant.
+Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as both a **Home Assistant addon** and a **standalone Windows application**.
 
-**Current Version: 1.2.3**
+**Home Assistant Addon Version: 1.2.3**
+**Standalone App Version: 0.2.26**
 
 ## Quick Links
 
-- **[Getting Started](Getting-Started)** - Installation and first steps
+- **[Getting Started](Getting-Started)** - Installation and first steps (Home Assistant)
+- **[Standalone Windows App](Standalone-App)** - Download and run without Home Assistant
 - **[Themes](Themes)** - Understanding and organizing your audio
 - **[Track Settings](Track-Settings)** - Fine-tune how each track plays
 - **[Presets](Presets)** - Save and load track configurations
@@ -15,7 +17,16 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 
 ## What is Sonorium?
 
-Sonorium lets you create immersive ambient audio environments throughout your home. Stream layered soundscapes—from distant thunder and rainfall to forest ambiance and ocean waves—to any combination of speakers in your Home Assistant setup.
+Sonorium lets you create immersive ambient audio environments throughout your home. Stream layered soundscapes—from distant thunder and rainfall to forest ambiance and ocean waves—to any combination of speakers.
+
+### Two Ways to Run Sonorium
+
+| | Home Assistant Addon | Standalone Windows App |
+|---|---|---|
+| **Best for** | Smart home integration | Desktop use, no HA needed |
+| **Speakers** | HA media_player entities | Local audio + DLNA network speakers |
+| **Install** | One-click from HA addon store | Download single EXE, run anywhere |
+| **Updates** | Via HA addon store | Automatic self-update |
 
 ### Why Ambient Sound?
 
@@ -29,16 +40,24 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 - **Presets** - Save your favorite track configurations and switch between them instantly
 - **Live Speaker Control** - Add or remove speakers without stopping playback
 - **Mobile-Friendly** - Full responsive design works on phones and tablets
+- **Local Playback** - Standalone app plays directly through your computer's speakers
 
-## What's New in v1.2.3
+## What's New
 
-### Mobile UI Improvements
-- **Responsive Track Mixer** - Track controls stack vertically on mobile screens for easy editing
-- **Tap-to-Close Menu** - Tap outside the sidebar to close it on mobile devices
-- **Better Tooltips** - All track controls now have clear, plain-language explanations
+### Standalone App v0.2.26
 
-### Terminology Update
-- "Seamless" has been renamed to **"Gapless"** for clarity—it means the track loops without a crossfade blend
+- **Production Ready** - First stable release of the Windows standalone app
+- **DLNA/SSDP Streaming** - Stream to network speakers via DLNA protocol
+- **Local Playback** - Play through your computer's default audio device
+- **Channel-Based Architecture** - Smooth theme transitions without speaker reconnection
+- **Auto-Updates** - Built-in update system with one-click install
+
+### Home Assistant Addon v1.2.3
+
+- **Responsive Track Mixer** - Track controls stack vertically on mobile screens
+- **Tap-to-Close Menu** - Tap outside the sidebar to close it on mobile
+- **Better Tooltips** - All track controls now have clear explanations
+- **"Gapless" Rename** - "Seamless" renamed for clarity
 
 ## How It Works
 

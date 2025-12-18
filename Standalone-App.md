@@ -1,6 +1,8 @@
 # Standalone Windows App
 
-Sonorium is also available as a standalone Windows application that runs without Home Assistant. This guide covers installation, features, and the automatic update system.
+Sonorium is also available as a standalone Windows application that runs without Home Assistant. This guide covers installation, features, architecture, and the automatic update system.
+
+**Current Version: 0.2.26**
 
 ## Overview
 
@@ -16,7 +18,7 @@ The standalone app provides the same ambient soundscape mixing capabilities as t
 
 1. Go to the [Releases page](https://github.com/synssins/sonorium/releases)
 2. Download `Sonorium.exe` from the latest release
-3. Place it anywhere you'd like (e.g., `C:\Program Files\Sonorium\` or your Desktop)
+3. Place it anywhere you'd like (e.g., `C:\Sonorium\` or your Desktop)
 4. Double-click to run
 
 No installation required—it's a single portable executable.
@@ -25,7 +27,10 @@ No installation required—it's a single portable executable.
 
 On first launch:
 1. Windows may show a SmartScreen warning (click "More info" → "Run anyway")
-2. The app creates a config folder at `%APPDATA%\Sonorium\`
+2. The app creates folders next to the executable:
+   - `config/` - Settings and saved sessions
+   - `themes/` - Your ambient soundscapes
+   - `logs/` - Application logs
 3. A web browser opens to the Sonorium interface at `http://localhost:8008`
 4. Bundled themes (Sleigh Ride, Tavern) are automatically installed
 
@@ -34,7 +39,8 @@ On first launch:
 The standalone app includes:
 - All theme mixing features (playback modes, presence, volume, presets)
 - Local speaker output (plays through your default audio device)
-- Network speaker discovery (Chromecast, DLNA devices on your network)
+- Network speaker streaming (DLNA devices on your network)
+- Session-based multi-channel playback
 - Theme import/export
 - Plugin system
 
@@ -42,10 +48,109 @@ The standalone app includes:
 
 | Feature | Standalone App | HA Addon |
 |---------|---------------|----------|
-| Speaker discovery | Network scan (Chromecast, DLNA) | Home Assistant media_players |
-| Multi-zone | Via network speakers | Via HA speakers + channels |
+| Speaker discovery | DLNA/SSDP network scan | Home Assistant media_players |
+| Local playback | Yes (default audio device) | No |
+| Multi-zone | Via network speakers + channels | Via HA speakers + channels |
 | Configuration | Local config file | HA addon settings |
 | Updates | Automatic self-update | HA addon store |
+
+---
+
+## Architecture
+
+The standalone app uses a channel-based streaming architecture that supports both local and network playback.
+
+### Audio Pipeline
+
+```
+Audio Files → Theme → ThemeStream (mixing) → Channel → Output
+                                                ↓
+                                    ┌──────────┴──────────┐
+                                    ↓                     ↓
+                              Local Output          Network Stream
+                           (Direct PCM)           (HTTP MP3 Stream)
+```
+
+### Core Components
+
+**ThemeStream**
+- Loads all audio files from a theme folder
+- Mixes tracks together in real-time with sqrt(n) normalization
+- Applies per-track settings (volume, presence, playback mode)
+- Outputs raw PCM audio chunks
+
+**Channel**
+- Persistent audio stream endpoint
+- Manages theme playback with smooth crossfading when themes change
+- Maintains a broadcast buffer for multiple clients
+- Applies output gain for network streams
+
+**Local Playback (LocalStreamPlayer)**
+- Reads PCM directly from the channel's broadcast buffer
+- Outputs to the system's default audio device via sounddevice
+- Low-latency playback with no encoding overhead
+- Single destination (the computer running Sonorium)
+
+**Network Streaming (ChannelStream)**
+- Encodes PCM to MP3 in real-time using PyAV
+- Serves HTTP streams at `/stream/channel{n}`
+- Supports DLNA/UPnP speakers discovered via SSDP
+- Multiple speakers can connect to the same channel
+
+### Session Model
+
+```
+Session
+├── Theme (what to play)
+├── Speakers (where to play)
+│   ├── local (direct PCM output)
+│   └── network_speaker.{id} (HTTP stream)
+├── Channel (assigned streaming channel)
+└── Settings (volume, preset, etc.)
+```
+
+A session represents one playback instance:
+- Each session is assigned to a channel when played
+- Channels persist across theme changes (speakers don't reconnect)
+- Multiple sessions can run simultaneously on different channels
+- Theme changes trigger smooth crossfades, not reconnections
+
+### Network Speaker Discovery
+
+The app uses SSDP (Simple Service Discovery Protocol) to find DLNA/UPnP speakers:
+
+1. **Discovery**: Sends M-SEARCH multicast to 239.255.255.250:1900
+2. **Response**: Speakers respond with their device description URL
+3. **Parsing**: Fetches device XML to get name, capabilities, control URL
+4. **Streaming**: Sends HTTP stream URL to speaker via UPnP AVTransport
+
+Supported protocols:
+- **DLNA** - Digital Living Network Alliance (most network speakers)
+- **UPnP AV** - Universal Plug and Play Audio/Video
+- **SSDP/mDNS** - For device discovery
+
+**Not yet supported:**
+- AirPlay / AirPlay 2 (Apple devices)
+- Sonos native protocol
+- Chromecast (requires additional implementation)
+
+### Data Flow: Local vs Network
+
+**Local Speaker:**
+```
+Channel Buffer (PCM) → LocalStreamPlayer → sounddevice → Audio Device
+```
+- Direct memory read, no encoding
+- ~1024 samples per callback (~23ms)
+- Volume applied in software
+
+**Network Speaker:**
+```
+Channel Buffer (PCM) → ChannelStream → MP3 Encoder → HTTP Response → Speaker
+```
+- Real-time MP3 encoding (128kbps)
+- Output gain applied (default 6x boost)
+- HTTP streaming with chunked transfer
 
 ---
 
@@ -70,8 +175,8 @@ When an update is available, you'll see:
 
 ```
 ┌─────────────────────────────────────────┐
-│     Sonorium v0.2.0-alpha Available     │
-│     Current version: v0.1.9-alpha       │
+│     Sonorium v0.3.0 Available           │
+│     Current version: v0.2.26            │
 │                                         │
 │ What's new:                             │
 │ • New feature X                         │
@@ -146,21 +251,41 @@ When you click "Download & Install":
 
 ## Configuration
 
+### Folder Structure
+
+When you run Sonorium.exe, it creates these folders next to itself:
+
+```
+Sonorium/
+├── Sonorium.exe          # The application
+├── config/
+│   └── config.json       # Settings, sessions, preferences
+├── themes/
+│   ├── Sleigh Ride/      # Bundled theme
+│   ├── Tavern/           # Bundled theme
+│   └── Your Theme/       # Your custom themes
+├── logs/
+│   ├── sonorium.log      # Application log
+│   └── launcher_*.log    # Startup log
+└── plugins/              # Custom plugins (optional)
+```
+
 ### Config Location
 
-Settings are stored in: `%APPDATA%\Sonorium\config.json`
+Settings are stored in: `config/config.json` (next to the EXE)
 
-### Themes Location
-
-Themes are stored in: `%APPDATA%\Sonorium\themes\`
-
-To add themes manually, create folders here with audio files.
+If the app can't write next to the EXE (e.g., in Program Files), it falls back to:
+- Windows: `%APPDATA%\Sonorium\`
+- macOS: `~/Library/Application Support/Sonorium/`
+- Linux: `~/.config/Sonorium/`
 
 ### Logs
 
-Logs are stored in: `%APPDATA%\Sonorium\logs\`
+Logs are stored in: `logs/` folder next to the EXE
 
-Check these if you're experiencing issues.
+Check these if you're experiencing issues:
+- `sonorium.log` - Main application log
+- `launcher_YYYYMMDD.log` - Startup and update logs
 
 ---
 
@@ -168,18 +293,23 @@ Check these if you're experiencing issues.
 
 The standalone app can discover and stream to network speakers:
 
-### Chromecast / Google Cast
-- Automatically discovered on your local network
-- Appears in speaker selection
-- Requires speakers and PC on same network
-
 ### DLNA Speakers
-- UPnP/DLNA compatible speakers are discovered
-- Works with many smart speakers and receivers
+- UPnP/DLNA compatible speakers are automatically discovered
+- Works with most smart speakers, soundbars, and AV receivers
+- Speakers and PC must be on the same network
 
 ### Local Output
 - Plays through your default Windows audio device
-- Select "Local Speaker" in the speaker list
+- Select "Local Audio" in the speaker list
+- One local output at a time (your computer's speakers)
+
+### Discovery Process
+
+1. Open Sonorium web interface
+2. Go to Settings → Speakers
+3. Click "Refresh Speakers" to scan the network
+4. Enable the speakers you want to use
+5. Create a session and select enabled speakers
 
 ---
 
@@ -200,11 +330,13 @@ Options:
 
 ## Portable Mode
 
-To run in portable mode (all data in the app folder instead of AppData):
+To run in portable mode (all data in the app folder instead of fallback locations):
 
 1. Create a file named `portable.txt` in the same folder as `Sonorium.exe`
 2. The app will store all config/themes/logs in that folder
 3. Great for USB drives or synced folders
+
+Note: By default, the app already stores data next to the EXE. Portable mode only matters if writing to the EXE location fails.
 
 ---
 
@@ -227,10 +359,15 @@ To run in portable mode (all data in the app folder instead of AppData):
 
 ### No Sound
 
-**Check:**
-- Volume in the web interface
-- Windows volume mixer
-- Correct audio device selected in Windows
+**Local playback:**
+- Check volume in the web interface
+- Check Windows volume mixer
+- Ensure the correct audio device is default in Windows
+
+**Network speakers:**
+- Check speaker is powered on and connected to network
+- Verify speaker shows as "Available" in Sonorium
+- Try refreshing speakers in Settings
 
 ### Browser Doesn't Open
 
@@ -239,9 +376,10 @@ To run in portable mode (all data in the app folder instead of AppData):
 
 ### Network Speakers Not Found
 
-- Ensure speakers and PC are on the same network
-- Check that multicast/broadcast isn't blocked
-- Some corporate networks block device discovery
+- Ensure speakers and PC are on the same network/subnet
+- Check that multicast/broadcast isn't blocked by router
+- Some corporate/guest networks block device discovery
+- Try manually entering the speaker's IP if discovery fails
 
 ---
 
@@ -264,3 +402,27 @@ pyinstaller Sonorium.spec
 ```
 
 The built executable will be in `dist/Sonorium.exe`.
+
+---
+
+## Known Limitations
+
+### Current Version (0.2.26)
+
+**Not yet supported:**
+- AirPlay / AirPlay 2 speakers
+- Sonos native protocol
+- Chromecast devices
+- Multiple simultaneous local audio outputs
+
+**Workarounds:**
+- For AirPlay devices, use DLNA bridges or enable DLNA mode if available
+- For Sonos, some models support DLNA input
+- For Chromecast, this is planned for a future release
+
+### Reporting Issues
+
+If you encounter problems:
+1. Check the `logs/` folder for error messages
+2. Open an [Issue](https://github.com/synssins/sonorium/issues) on GitHub
+3. Include your Sonorium version and relevant log snippets
