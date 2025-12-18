@@ -165,9 +165,10 @@ The standalone app includes a built-in automatic update system that checks for n
    - New version number
    - Release notes (what's changed)
    - Download size
-3. **One-click install**: Click "Download & Install" to update
-4. **Seamless restart**: The app restarts with the new version
-5. **Playback recovery**: If music was playing, it automatically resumes after the update
+3. **Download**: Click "Download & Install" to download the update
+4. **Install**: After download completes, click "Install" to apply the update
+5. **Seamless restart**: The app restarts with the new version
+6. **Playback recovery**: If music was playing, it automatically resumes after the update
 
 ### Update Dialog
 
