@@ -122,15 +122,27 @@ Many speakers (Google Cast, Sonos, Echo) cannot resolve `homeassistant.local`.
 
 ## Supported Speakers
 
-Sonorium works with any media player that supports HTTP audio streams:
+Sonorium works with any media player that supports HTTP audio streams.
 
-### Known Working
+### Home Assistant Addon
+
+Sonorium can stream to any `media_player` entity in your Home Assistant setup:
+
 - Google Cast devices (Chromecast, Google Home, Nest speakers)
-- Sonos speakers
+- Sonos speakers (native support via SoCo library)
 - Amazon Echo (via HA integration)
 - VLC media player
 - Most smart speakers with Home Assistant integration
 - Music Assistant players
+
+### Standalone Windows App
+
+The Windows app supports these speaker types directly (no Home Assistant required):
+
+- **Local Audio** - Play through your computer's default audio device
+- **DLNA/UPnP** - Network speakers via DLNA protocol (SSDP discovery)
+- **Sonos** - Direct Sonos streaming via SoCo library with `force_radio=True` mode
+- **Arylic/Linkplay** - Native HTTP API streaming (`setPlayerCmd:play:{url}`)
 
 ### May Have Issues
 - Some Bluetooth speakers (depends on HA integration capabilities)
@@ -138,9 +150,9 @@ Sonorium works with any media player that supports HTTP audio streams:
 - Devices that only support specific protocols (not HTTP streams)
 
 ### Not Supported
-- Speakers without Home Assistant integration
+- Speakers without Home Assistant integration (for HA addon)
 - Direct Bluetooth connections (audio-only, no network streaming)
-- AirPlay-only devices without HA integration
+- AirPlay-only devices (AirPlay 2 support is in development)
 
 ---
 

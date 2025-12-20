@@ -2,8 +2,8 @@
 
 Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as both a **Home Assistant addon** and a **standalone Windows application**.
 
-**Home Assistant Addon Version: 1.2.3**
-**Standalone App Version: 0.2.26**
+**Home Assistant Addon Version: 1.2.17**
+**Standalone App Version: 0.2.47**
 
 ## Quick Links
 
@@ -24,7 +24,7 @@ Sonorium lets you create immersive ambient audio environments throughout your ho
 | | Home Assistant Addon | Standalone Windows App |
 |---|---|---|
 | **Best for** | Smart home integration | Desktop use, no HA needed |
-| **Speakers** | HA media_player entities | Local audio + DLNA network speakers |
+| **Speakers** | HA media_player entities | Local audio, DLNA, Sonos, Arylic/Linkplay |
 | **Install** | One-click from HA addon store | Download single EXE, run anywhere |
 | **Updates** | Via HA addon store | Automatic self-update |
 
@@ -44,15 +44,25 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 
 ## What's New
 
-### Standalone App v0.2.26
+### Standalone App v0.2.47
 
-- **Production Ready** - First stable release of the Windows standalone app
-- **DLNA/SSDP Streaming** - Stream to network speakers via DLNA protocol
-- **Local Playback** - Play through your computer's default audio device
-- **Channel-Based Architecture** - Smooth theme transitions without speaker reconnection
-- **Auto-Updates** - Built-in update system with one-click install
+- **Sonos Speaker Support** - Full Sonos integration using SoCo library for native device communication
+- **Arylic/Linkplay HTTP API** - Reliable streaming via native HTTP API for Arylic and Linkplay speakers
+- **Sparse Playback Fix** - Fixed timing issues where occasional sounds played immediately at theme start
+- **Track Levels Fix** - Fixed incorrect volume levels when switching themes; exclusive groups now coordinate properly
+- **Configuration Preservation** - Launcher settings persist correctly when core saves configuration changes
+- **Audio Encoding Improvements** - Fixed PyAV frame format for proper stereo output
 
-### Home Assistant Addon v1.2.3
+### Home Assistant Addon v1.2.17
+
+- **Direct Sonos Support with SoCo** - Native Sonos streaming using SoCo library with `force_radio=True` mode
+- **Sparse Playback Timing Fix** - Occasional sounds now correctly honor their presence-based timing from the start
+- **Track Levels & Exclusive Groups** - Fixed volume levels when switching themes; exclusive tracks coordinate properly
+- **Audio Encoding Improvements** - Fixed PyAV frame format to use `s16p` (planar) for proper stereo
+
+### Previous Versions
+
+#### Home Assistant Addon v1.2.3
 
 - **Responsive Track Mixer** - Track controls stack vertically on mobile screens
 - **Tap-to-Close Menu** - Tap outside the sidebar to close it on mobile
