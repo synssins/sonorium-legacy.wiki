@@ -56,6 +56,7 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 ### Home Assistant Addon v1.2.17
 
 - **Direct Sonos Support with SoCo** - Native Sonos streaming using SoCo library with `force_radio=True` mode
+- **Automatic Stream URL Detection** - No more manual IP configuration; speakers connect reliably with default `auto` setting
 - **Sparse Playback Timing Fix** - Occasional sounds now correctly honor their presence-based timing from the start
 - **Track Levels & Exclusive Groups** - Fixed volume levels when switching themes; exclusive tracks coordinate properly
 - **Audio Encoding Improvements** - Fixed PyAV frame format to use `s16p` (planar) for proper stereo
