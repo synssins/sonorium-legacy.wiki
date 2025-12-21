@@ -2,7 +2,7 @@
 
 Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as both a **Home Assistant addon** and a **standalone Windows application**.
 
-**Home Assistant Addon Version: 1.2.17**
+**Home Assistant Addon Version: 1.2.40**
 **Standalone App Version: 0.2.47**
 
 ## Quick Links
@@ -53,15 +53,23 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 - **Configuration Preservation** - Launcher settings persist correctly when core saves configuration changes
 - **Audio Encoding Improvements** - Fixed PyAV frame format for proper stereo output
 
-### Home Assistant Addon v1.2.17
+### Home Assistant Addon v1.2.40
+
+- **Dashboard Integration** - MQTT entities for full dashboard control (session select, theme/preset dropdowns, play/stop, volume)
+- **Human-Readable Names** - Theme and preset dropdowns show names instead of UUIDs
+- **Reliable Entity Discovery** - Fixed timing issues where entities showed "unavailable" after restart
+- **Auto-Session Selection** - First session auto-selected on startup for immediate control
+- **Morning Alarms** - Use HA automations to wake up to ambient sounds
+
+### Previous Versions
+
+#### Home Assistant Addon v1.2.17
 
 - **Direct Sonos Support with SoCo** - Native Sonos streaming using SoCo library with `force_radio=True` mode
 - **Automatic Stream URL Detection** - No more manual IP configuration; speakers connect reliably with default `auto` setting
 - **Sparse Playback Timing Fix** - Occasional sounds now correctly honor their presence-based timing from the start
 - **Track Levels & Exclusive Groups** - Fixed volume levels when switching themes; exclusive tracks coordinate properly
 - **Audio Encoding Improvements** - Fixed PyAV frame format to use `s16p` (planar) for proper stereo
-
-### Previous Versions
 
 #### Home Assistant Addon v1.2.3
 
