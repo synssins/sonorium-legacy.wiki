@@ -2,6 +2,8 @@
 
 **[Home](Home)**
 
+**[Requirements & Caveats](Requirements)** ⚠️
+
 ### Getting Started
 - [Getting Started](Getting-Started)
 - [Themes](Themes)
