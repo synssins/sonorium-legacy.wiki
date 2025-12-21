@@ -7,12 +7,25 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 
 ## Quick Links
 
+### Getting Started
 - **[Getting Started](Getting-Started)** - Installation and first steps (Home Assistant)
 - **[Standalone Windows App](Standalone-App)** - Download and run without Home Assistant
+- **[Requirements](Requirements)** - System requirements and compatibility
+
+### Features
 - **[Themes](Themes)** - Understanding and organizing your audio
 - **[Track Settings](Track-Settings)** - Fine-tune how each track plays
 - **[Presets](Presets)** - Save and load track configurations
 - **[Speakers](Speakers)** - Setting up your audio destinations
+
+### Home Assistant Integration
+- **[HA Integration](Home-Assistant-Integration)** - How Sonorium integrates with Home Assistant
+- **[MQTT Entities](MQTT-Entities)** - Control Sonorium from your HA dashboard
+- **[Dashboard Examples](Dashboard-Examples)** - Sample dashboard cards and configurations
+- **[Automation Examples](Automation-Examples)** - Morning alarms, schedules, and triggers
+
+### Reference
+- **[API Reference](API-Reference)** - REST API for automation
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ## What is Sonorium?
