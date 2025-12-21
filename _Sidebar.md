@@ -11,6 +11,12 @@
 - [Track Settings](Track-Settings)
 - [Presets](Presets)
 
+### Home Assistant
+- [HA Integration](Home-Assistant-Integration)
+- [MQTT Entities](MQTT-Entities)
+- [Dashboard Examples](Dashboard-Examples)
+- [Automation Examples](Automation-Examples)
+
 ### Standalone App
 - [Windows App](Standalone-App)
 
