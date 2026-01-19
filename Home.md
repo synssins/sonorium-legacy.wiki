@@ -2,8 +2,8 @@
 
 Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as both a **Home Assistant addon** and a **standalone Windows application**.
 
-**Home Assistant Addon Version: 1.2.40**
-**Standalone App Version: 0.2.47**
+**Home Assistant Addon Version: 1.2.66**
+**Standalone App Version: 0.2.48-dev (Beta)**
 
 ## Quick Links
 
@@ -57,24 +57,37 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 
 ## What's New
 
-### Standalone App v0.2.47
+### Home Assistant Addon v1.2.66
 
-- **Sonos Speaker Support** - Full Sonos integration using SoCo library for native device communication
-- **Arylic/Linkplay HTTP API** - Reliable streaming via native HTTP API for Arylic and Linkplay speakers
-- **Sparse Playback Fix** - Fixed timing issues where occasional sounds played immediately at theme start
-- **Track Levels Fix** - Fixed incorrect volume levels when switching themes; exclusive groups now coordinate properly
-- **Configuration Preservation** - Launcher settings persist correctly when core saves configuration changes
-- **Audio Encoding Improvements** - Fixed PyAV frame format for proper stereo output
+#### Google Cast Streaming Fixed
+- **HA API Fallback** - When Cast device IP cannot be discovered (device on different VLAN, mDNS not working), Sonorium falls back to Home Assistant's `media_player.play_media` service. HA's native Cast integration knows how to reach the device.
+- **mDNS Discovery** - Added zeroconf/mDNS network discovery as an additional IP resolution method.
+- **Improved Device Detection** - Broader recognition of Cast devices (Nest Hub, Chromecast, Google Home).
 
-### Home Assistant Addon v1.2.40
+#### Sonos WebSocket Fix
+- **Large Installation Support** - Fixed "message too big" WebSocket error in HA installations with 9000+ devices by increasing message limit from 1MB to 10MB.
+
+#### Settings → Speakers UI Restored
+- **Floor/Room Hierarchy** - Fixed regression where Settings → Speakers showed a spinning circle instead of the floor/area/speaker tree view.
+
+#### Sparse Playback Timing
+- **Exclusive Track Spacing** - Increased minimum gap between exclusive tracks from 30s to 2 minutes. Prevents tracks like different lute songs from playing back-to-back.
+
+### Standalone App v0.2.48-dev (Beta)
+
+- **HEOS Speaker Support (Beta)** - Denon/Marantz HEOS speakers via CLI protocol
+- **HEOS Discovery** - Automatic detection of HEOS devices via SSDP and mDNS
+- **pyheos Integration** - Uses pyheos library for reliable communication
+
+### Previous Versions
+
+#### Home Assistant Addon v1.2.40
 
 - **Dashboard Integration** - MQTT entities for full dashboard control (session select, theme/preset dropdowns, play/stop, volume)
 - **Human-Readable Names** - Theme and preset dropdowns show names instead of UUIDs
 - **Reliable Entity Discovery** - Fixed timing issues where entities showed "unavailable" after restart
 - **Auto-Session Selection** - First session auto-selected on startup for immediate control
 - **Morning Alarms** - Use HA automations to wake up to ambient sounds
-
-### Previous Versions
 
 #### Home Assistant Addon v1.2.17
 
@@ -84,12 +97,14 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 - **Track Levels & Exclusive Groups** - Fixed volume levels when switching themes; exclusive tracks coordinate properly
 - **Audio Encoding Improvements** - Fixed PyAV frame format to use `s16p` (planar) for proper stereo
 
-#### Home Assistant Addon v1.2.3
+#### Standalone App v0.2.47
 
-- **Responsive Track Mixer** - Track controls stack vertically on mobile screens
-- **Tap-to-Close Menu** - Tap outside the sidebar to close it on mobile
-- **Better Tooltips** - All track controls now have clear explanations
-- **"Gapless" Rename** - "Seamless" renamed for clarity
+- **Sonos Speaker Support** - Full Sonos integration using SoCo library for native device communication
+- **Arylic/Linkplay HTTP API** - Reliable streaming via native HTTP API for Arylic and Linkplay speakers
+- **Sparse Playback Fix** - Fixed timing issues where occasional sounds played immediately at theme start
+- **Track Levels Fix** - Fixed incorrect volume levels when switching themes; exclusive groups now coordinate properly
+- **Configuration Preservation** - Launcher settings persist correctly when core saves configuration changes
+- **Audio Encoding Improvements** - Fixed PyAV frame format for proper stereo output
 
 ## How It Works
 

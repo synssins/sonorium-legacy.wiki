@@ -128,12 +128,16 @@ Sonorium works with any media player that supports HTTP audio streams.
 
 Sonorium can stream to any `media_player` entity in your Home Assistant setup:
 
-- Google Cast devices (Chromecast, Google Home, Nest speakers)
-- Sonos speakers (native support via SoCo library)
+- **Google Cast devices** (Chromecast, Google Home, Nest Hub, Nest speakers)
+  - v1.2.66+: Works across VLANs via automatic HA API fallback
+  - Sonorium uses pychromecast for direct control when possible
+  - Falls back to HA's `media_player.play_media` when IP discovery fails
+- **Sonos speakers** (native support via SoCo library with `force_radio=True`)
+  - v1.2.66+: Fixed WebSocket errors in large HA installations (9000+ devices)
 - Amazon Echo (via HA integration)
 - VLC media player
-- Most smart speakers with Home Assistant integration
 - Music Assistant players
+- Most smart speakers with Home Assistant integration
 
 ### Standalone Windows App
 
@@ -189,6 +193,13 @@ Run multiple channels with different themes simultaneously:
 2. **Test the speaker** - Can it play other HTTP audio from HA?
 3. **Check network** - Is the speaker on the same network as HA?
 4. **Look at entity state** - In HA Developer Tools → States, find the media_player and check its state
+
+### Cast Device on Different VLAN
+If your Cast device is on a different network segment (VLAN) from Home Assistant:
+- v1.2.66+ automatically falls back to HA's `media_player.play_media` service
+- Check addon logs for "Using HA API fallback" message
+- Verify HA can control the Cast device (test volume control)
+- If volume works but audio doesn't, check the stream URL is reachable from the Cast device's network
 
 ### Audio Cuts Out
 - **Network issues** - WiFi congestion or interference

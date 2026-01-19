@@ -54,6 +54,32 @@ Solutions to common Sonorium issues.
 - Sonorium hasn't disabled the speaker (Settings → Speakers)
 - Home Assistant integration for that speaker is working
 
+### Google Cast Device Not Playing (v1.2.66+)
+
+**Symptom:** Cast device shows in Sonorium, volume control works, but no audio plays.
+
+**Causes and fixes:**
+
+1. **Cross-VLAN setup:**
+   - v1.2.66+ automatically falls back to HA's `media_player.play_media` when IP can't be discovered
+   - Check addon logs for "Using HA API fallback" message
+   - If you see this message and still no audio, the stream URL may not be reachable from the Cast device's network
+
+2. **Stream URL not reachable:**
+   - The Cast device needs to access the stream URL (e.g., `http://192.168.1.100:8008/stream/channel1`)
+   - If Cast is on a different VLAN, ensure routing allows Cast to reach the HA server on port 8008
+   - Test by trying to access the stream URL from a device on the same network as the Cast
+
+3. **mDNS not working:**
+   - Sonorium tries mDNS discovery, but this won't work across VLANs
+   - The HA API fallback (v1.2.66+) solves this—no mDNS needed
+
+**Troubleshooting steps:**
+1. Check addon logs for Cast-related messages
+2. Verify HA can control the Cast device (change volume in HA)
+3. If volume works but audio doesn't, the issue is stream accessibility
+4. Ensure firewall/router allows Cast device to reach HA port 8008
+
 ---
 
 ## Themes Not Loading
@@ -134,6 +160,11 @@ Solutions to common Sonorium issues.
 - 50% presence = ~15 minute gap
 - 10% presence = ~27 minute gap
 - Actual timing varies by ±30% for natural feel
+
+**For Exclusive tracks (v1.2.66+):**
+- There's a mandatory 2-minute gap between exclusive tracks
+- This prevents tracks like different lute songs from playing back-to-back
+- If you had older versions, update to get this fix
 
 **If still too frequent:**
 - Lower the presence percentage
