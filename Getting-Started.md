@@ -87,7 +87,14 @@ All files in a theme can play together, blending into a single soundscape. A fil
 
 ### Groups
 
-A group is a folder inside the theme. Its tracks take turns: one plays at a time, never overlapping, with a random gap between them. Use it for sounds that shouldn't pile up, like thunder cracks or lute songs. Tracks in a group always play Intermittent, whole file, start to finish. Add one with **New group** in the Theme Editor, then drag tracks onto it. See [Track Settings](Track-Settings#groups) for details.
+A group is a folder inside the theme. Each group has a **Mode**, picked in the group's row in the Theme Editor:
+
+- **Group mode:** Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed.
+- **Intermittent group:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Merry-go-round:** one file plays, then crossfades into another picked at random, never the same one twice in a row. Crossfade sets the overlap. One file crossfades into itself. Use 3 or more files of the same scene for a bed that never repeats the same way.
+- **Intrusion group:** a group in Intrusion mode, marked 🔗. Its tracks keep their own mode and settings, and it can hold files linked from other themes.
+
+Add one with **New group** in the Theme Editor, then drag tracks onto it. See [Track Settings](Track-Settings#groups) for details, and [Themes](Themes#intrusions) for adding files from another theme.
 
 ### Alternative: File System Access
 

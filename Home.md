@@ -2,7 +2,7 @@
 
 Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as both a **Home Assistant addon** and a **standalone Windows application**.
 
-**Home Assistant Addon Version: 1.5.0**
+**Home Assistant Addon Version: 1.6.0**
 **Standalone App Version: 0.2.48-dev (Beta)**
 
 ## Quick Links
@@ -50,7 +50,7 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 - **Multi-Zone Audio** - Run up to 6 independent channels, each streaming to different speakers
 - **Theme-Based Organization** - Group audio files into themes (Thunder, Forest, Ocean, etc.)
 - **Track Mixer** - Control volume, interval, and playback mode for each track
-- **Groups** - Folders inside a theme whose tracks take turns, never overlapping
+- **Groups** - Folders inside a theme: tracks that take turns (Intermittent), a continuous bed (Merry-go-round), or a layer a preset turns on (Intrusion)
 - **Presets** - Save your favorite track configurations; each channel keeps its own preset
 - **Live Speaker Control** - Add or remove speakers without stopping playback
 - **Mobile-Friendly** - Works on phones and tablets; the menu opens from the top bar
@@ -58,6 +58,30 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 - **Local Playback** - Standalone app plays directly through your computer's speakers
 
 ## What's New
+
+### Home Assistant Addon v1.6.0: Merry-go-round and Intrusions
+
+Groups now have three modes. **Merry-go-round** turns a few recordings of the same scene into one continuous bed that never repeats the same way. **Intrusion** lets a preset bring in sounds from another theme, like rain over a campsite, without copying any files. Tracks now fade in and out over 3 seconds when a preset turns them on or off.
+
+#### Themes and playback
+- **Group modes** - A group's Mode is **Intermittent** (one track at a time with a gap, as before), **Merry-go-round** or **Intrusion**. Pick it in the group's row in the Theme Editor.
+- **Merry-go-round** - One file plays, then crossfades into another picked at random, never the same one twice in a row. The group's **Crossfade** sets the overlap. A single file crossfades into itself, which also fixes recordings that fade in and out on their own.
+- **Intrusions** - An Intrusion group's tracks keep their own mode and settings. It can hold files **linked** from other themes: **⋯ › Add from another theme** opens a picker where you preview a theme's files and tick the ones you want. Linked files start muted and are turned on by presets. A linked file whose source is gone shows **Missing**.
+- **Preset marks** - ★ marks the default preset; ⚭ marks a preset that turns intrusion tracks on. Both show in the Theme Editor, on the channel cards and in the channel's Edit dialog.
+- **Smooth preset changes** - A track that a preset (or the mute button) turns on or off fades in or out over 3 seconds.
+- **Moving linked files** - Moving a linked file to a normal group or out to the theme asks first, then copies the file in. Exports copy linked files in, so a shared theme is complete.
+
+#### Theme Editor
+- Moving a track, and renaming or deleting a group, show at once.
+- Track preview plays at the track's own volume and works for muted and linked tracks.
+- Messages show as small notices at the top right. Gap or Crossfade sits under the group's name.
+- New themes can be edited, saved and given presets straight away.
+
+#### Fixes
+- A new theme said "Theme not found" in the editor until Sonorium restarted, Preview mix showed an error when it restarted after a change, and more. See the [full release notes](https://github.com/synssins/sonorium/blob/main/sonorium_addon/README.md#whats-new).
+
+#### Known issue
+- In the Home Assistant app, **Crossfade** and **Master output gain** on **Settings → Audio Settings** are saved but don't change the sound yet.
 
 ### Home Assistant Addon v1.5.0 (major release: Themes 2.0)
 
@@ -153,7 +177,7 @@ Each track has a **mode**, a **volume** and an **interval**. There are four mode
 - **Ebb & Flow:** fades in, plays a while, fades out, then stays quiet before coming back. *Interval* sets how much of the time it's heard. Distant traffic, a passing crowd.
 - **Auto:** picks for you. Under 15 seconds plays Intermittent, longer plays Ebb & Flow. At 100% *interval*, either plays as Background.
 
-A **group** is a folder of tracks inside a theme where only one plays at a time, never overlapping.
+A **group** is a folder of tracks inside a theme. Its **Mode** sets how it plays: Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed. An **Intrusion** group is a layer a preset turns on, and it can hold files linked from other themes.
 
 See [Track Settings](Track-Settings) for detailed explanations with examples.
 
@@ -170,7 +194,7 @@ This lets you create multiple versions of the same theme. For example, a "Thunde
 - **Heavy Storm** preset: All tracks enabled, thunder at a high Interval
 - **Sleep Mode** preset: Only soft rain, everything else muted
 
-Switch between presets from the channel card or Theme Editor. Each channel keeps its own preset, so two channels on one theme can use different presets.
+Switch between presets from the channel card or Theme Editor. Each channel keeps its own preset, so two channels on one theme can use different presets. Tracks a preset turns on or off fade in or out over 3 seconds.
 
 ## Creating Realistic Soundscapes
 

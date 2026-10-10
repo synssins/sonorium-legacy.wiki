@@ -215,16 +215,40 @@ Result: The coffee shop feels dynamic. Conversations naturally fade in as people
 
 A group is a folder inside the theme. Groups replace the old per-track **Exclusive** switch: instead of checking Exclusive on each track, put the tracks that should take turns in one group.
 
-- **Take turns:** a group is a folder of tracks where only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
+Each group has a **Mode**, picked in the group's row in the Theme Editor:
+
+- **Intermittent** (the default): one track at a time, with a gap between them.
+- **Merry-go-round:** a continuous bed. Each file crossfades into the next.
+- **Intrusion:** a layer a preset turns on, like rain over a campsite. It can hold files linked from other themes.
+
+- **Take turns:** a group is a folder of tracks. In an Intermittent group only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
+- **Group mode:** Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed.
 - **Gap:** after a track finishes, the group waits a random time in this range (minutes) before the next one starts. Different groups don't wait for each other.
-- **Intermittent only:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Intermittent group:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Merry-go-round:** one file plays, then crossfades into another picked at random, never the same one twice in a row. Crossfade sets the overlap. One file crossfades into itself. Use 3 or more files of the same scene for a bed that never repeats the same way.
 - **Weight:** each time a track plays, it gets heavier and is less likely to be picked next. The weight wears off as other tracks play. The same track never plays twice in a row.
 - **Interval:** how fast a track's weight wears off. Higher comes back sooner; lower plays less often.
 - **Group volume, interval, mute:** scale every track in the group.
 - **Moving tracks:** drag a track onto a group, or use its ⋯ menu.
 - **Deleting a group:** keeps its files; they move back into the theme.
 
-Add a group with **New group** in the Theme Editor. Groups show as sections in the track table that you can collapse. On disk, a group is a subfolder of the theme folder.
+Add a group with **New group** in the Theme Editor. Groups show as sections in the track table that you can collapse; the Mode, and the Gap or Crossfade, are in the group's row. On disk, a group is a subfolder of the theme folder.
+
+### Merry-go-round
+
+A Merry-go-round group turns a few recordings of the same scene into one continuous bed. One file plays, then crossfades into another picked at random, never the same one twice in a row. **Crossfade** (seconds, under the group's name) sets the overlap. A single file crossfades into itself.
+
+**Tip:** use 3 or more recordings of the same scene for a bed that never repeats the same way.
+
+**Recordings that fade in and out on their own:** set the Crossfade at least as long as the file's fade, so the next file is already playing while this one fades.
+
+### Intrusion
+
+- **Intrusion group:** a group in Intrusion mode, marked 🔗. Its tracks keep their own mode and settings, and it can hold files linked from other themes.
+- **Linked file:** plays here but stays in its own theme. Add one with the group's ⋯ › Add from another theme. New links start muted. If the file is gone, it shows Missing.
+- **Presets:** turn intrusion tracks on and other tracks off, like rain that mutes the crickets. A preset that turns intrusion tracks on shows ⚭.
+
+See [Themes](Themes#intrusions) for how to add files from another theme, with an example.
 
 ### Example: Medieval Tavern
 
@@ -252,6 +276,8 @@ And sounds outside the group:
 - Temporarily silence a sound without losing its settings
 
 **Tip:** Muted tracks stay in the theme with all their settings preserved. Use mute instead of deleting if you might want the sound later.
+
+When the mute button or a preset turns a track on or off, it fades in or out over 3 seconds instead of cutting.
 
 ---
 
@@ -320,7 +346,7 @@ Choose 1-3 short sounds that punctuate the atmosphere:
 Set these to **Intermittent at 15-40% Interval**.
 
 ### 4. Consider groups
-If you have multiple similar accents (different bird calls, various car horns), put them in a group so they take turns and don't pile up.
+If you have multiple similar accents (different bird calls, various car horns), put them in a group so they take turns and don't pile up. If you have a few recordings of the same scene, put them in a Merry-go-round group for one continuous bed.
 
 ### 5. Balance volumes
 Play the mix and adjust volumes so no single sound dominates unless intentional. Background layers should support, not compete with, accent sounds.

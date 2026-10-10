@@ -16,6 +16,7 @@ Presets do **not** save:
 - Which speakers are selected
 - Channel volume
 - Theme metadata (name, categories, icon)
+- A group's Mode and Crossfade (they belong to the theme)
 
 ---
 
@@ -36,6 +37,10 @@ Instead of creating three separate themes, you create one theme with three prese
 ## Each Channel Has Its Own Preset
 
 Each channel keeps its own preset. Two channels can play the same theme with different presets, for example "Sleep Mode" in the bedroom and "Heavy Storm" in the living room. Changing the preset on one channel doesn't change the other. (Before 1.5.0, channels on the same theme shared one preset.)
+
+## Switching Presets
+
+When a preset turns a track on or off, the track fades in or out over 3 seconds instead of cutting. Volume and Interval change at once.
 
 ---
 
@@ -106,6 +111,25 @@ When you select this theme for a channel, the default preset's settings are appl
 
 ### Clearing the Default
 Click the filled star on the current default preset to remove default status. The theme will load with its base settings instead.
+
+---
+
+## Preset Marks
+
+Two marks show what a preset does:
+
+- **★** marks the default preset.
+- **⚭** marks a preset that turns intrusion tracks on (see [Intrusions](Themes#intrusions)).
+
+A preset with both shows ★ first, then ⚭. The marks show in the Theme Editor, on the channel cards, and in the channel's Edit dialog.
+
+---
+
+## Presets and Intrusions
+
+A preset can bring in sounds from another theme. Files linked into an Intrusion group start muted, so the theme's own sound doesn't change. A preset turns them on, and can turn other tracks off.
+
+**Example:** a "Campsite" theme links rain from your "Rainy Day" theme. The "Rain" preset turns the rain on and mutes the crickets. Pick it on a channel and the rain fades in while the crickets fade out. See [Themes](Themes#intrusions) to set this up.
 
 ---
 

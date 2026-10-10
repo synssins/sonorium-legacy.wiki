@@ -42,16 +42,58 @@ A file added while the theme is playing joins the mix at once. A removed file le
 
 ### Groups
 
-A group is a folder inside the theme. Its tracks take turns instead of playing over each other.
+A group is a folder inside the theme. Each group has a **Mode**, picked in the group's row in the Theme Editor:
 
-- **Take turns:** a group is a folder of tracks where only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
+- **Intermittent** (the default): one track at a time, with a gap between them.
+- **Merry-go-round:** a continuous bed. Each file crossfades into the next.
+- **Intrusion:** a layer a preset turns on, like rain over a campsite. It can hold files linked from other themes.
+
+- **Take turns:** a group is a folder of tracks. In an Intermittent group only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
+- **Group mode:** Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed.
 - **Gap:** after a track finishes, the group waits a random time in this range (minutes) before the next one starts. Different groups don't wait for each other.
-- **Intermittent only:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Intermittent group:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Merry-go-round:** one file plays, then crossfades into another picked at random, never the same one twice in a row. Crossfade sets the overlap. One file crossfades into itself. Use 3 or more files of the same scene for a bed that never repeats the same way.
 - **Weight:** each time a track plays, it gets heavier and is less likely to be picked next. The weight wears off as other tracks play. The same track never plays twice in a row.
 - **Interval:** how fast a track's weight wears off. Higher comes back sooner; lower plays less often.
 - **Deleting a group:** keeps its files; they move back into the theme.
 
 Make a group with **New group** in the Theme Editor, then drag tracks onto it or use a track's ⋯ menu. On disk, a group is a subfolder of the theme folder. Groups replace the old per-track **Exclusive** switch. See [Track Settings](Track-Settings#groups) for more.
+
+### Merry-go-round
+
+A Merry-go-round group turns a few recordings of the same scene into one continuous bed. One file plays, then crossfades into another picked at random, never the same one twice in a row. The group's **Crossfade** (seconds) sets the overlap; it shows under the group's name. A single file crossfades into itself.
+
+**Tip:** use 3 or more recordings of the same scene, for example three rain recordings, for a bed that never repeats the same way.
+
+**Recordings that fade in and out on their own:** played as a plain loop, the theme goes quiet each time the file fades out. Put the file in a Merry-go-round group and set the Crossfade at least as long as the file's fade. The next file (or the same one again) is already playing while this one fades.
+
+### Intrusions
+
+An Intrusion group is a layer a preset turns on, like rain over a campsite or a storm over a tavern. It can hold your own files, or files **linked** from other themes without copying them.
+
+- **Intrusion group:** a group in Intrusion mode, marked 🔗. Its tracks keep their own mode and settings, and it can hold files linked from other themes.
+- **Linked file:** plays here but stays in its own theme. Add one with the group's ⋯ › Add from another theme. New links start muted. If the file is gone, it shows Missing.
+- **Presets:** turn intrusion tracks on and other tracks off, like rain that mutes the crickets. A preset that turns intrusion tracks on shows ⚭.
+
+**Add files from another theme:**
+
+1. Add a group with **New group** and set its Mode to **Intrusion**.
+2. Open the group's **⋯** menu and pick **Add from another theme**.
+3. Pick a theme. Its files are listed with a preview button and a checkbox.
+4. Tick the files you want and click **Add**.
+
+Linked files start muted, so the theme sounds the same as before. Make a preset that turns them on (and turns off what they replace), then click **Save Theme**.
+
+**Example: rain over a campsite.** Your "Campsite" theme has crickets, a fire and an owl. Add an Intrusion group called Weather and link the rain from your "Rainy Day" theme. Make a preset called "Rain" that turns the rain on and mutes the crickets. With the default preset you hear the campsite. Switch to "Rain" and the rain fades in while the crickets fade out.
+
+**Good to know:**
+
+- A linked file plays from its own theme's folder. Nothing is copied, and the other theme is never changed.
+- If the other theme or the file is gone, the track shows **Missing** and doesn't play. Its settings are kept.
+- **Remove link** in the track's ⋯ menu removes the file from this theme. The file in the other theme stays.
+- Moving a linked file to a normal group, or out to the theme, asks first, then copies the file into this theme.
+- Changing an Intrusion group that holds linked files to another mode asks first, then removes its links.
+- Exporting a theme copies its linked files into the zip, so a shared theme is complete.
 
 **Supported formats:** MP3, WAV, FLAC, OGG
 
@@ -154,6 +196,7 @@ Package a theme as a zip file to share or backup:
 
 The export includes:
 - All audio files
+- Files linked from other themes, copied in as normal files of their group
 - metadata.json and presets.json (settings, presets, categories)
 - Any custom files in the theme folder
 
@@ -244,6 +287,10 @@ Use Ebb & Flow and varied Interval values to recreate this natural variation.
 **Mistake: Multiple similar sounds playing together**
 - Result: Three different lute songs overlapping, sounding like chaos
 - Fix: Put similar featured sounds in a group so only one plays at a time
+
+**Mistake: A looping recording that fades in and out on its own**
+- Result: The theme goes quiet each time the file loops
+- Fix: Put it in a Merry-go-round group with a Crossfade at least as long as the file's fade
 
 ---
 

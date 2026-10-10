@@ -195,7 +195,7 @@ POST /api/themes/{theme_id}/favorite
 ```
 GET /api/themes/{theme_id}/export
 ```
-Returns a zip file containing all theme files.
+Returns a zip file containing all theme files. Files linked from other themes are copied in as normal files of their group, and `links` is dropped, so the zip is complete on its own.
 
 ### Import Theme
 ```
@@ -247,11 +247,22 @@ GET /api/themes/{theme_id}/tracks
       "volume": 1.0,
       "playback_mode": "auto",
       "seamless_loop": false,
-      "exclusive": false
+      "exclusive": false,
+      "group": null,
+      "intrusion_group": false
+    },
+    {
+      "name": "Weather/Rain",
+      "muted": true,
+      "group": "Weather",
+      "intrusion_group": true,
+      "linked": { "theme_id": "source-uuid", "theme_name": "Rainy Day", "track": "Rain", "missing": false }
     }
   ]
 }
 ```
+
+Each track has its `group` (or `null`) and `intrusion_group` (`true` when its group is in Intrusion mode). A linked track also has `linked`: the source theme's id and name, the source track key, and `missing`. Linked tracks whose source is gone are listed too, with `"missing": true`; they don't play.
 
 ### Set Track Presence
 ```
@@ -326,13 +337,21 @@ Resets all tracks to default settings.
 ```
 GET /api/themes/{theme_id}/tracks/{track_name}/audio
 ```
-Returns the audio file for browser preview.
+Returns the audio file for browser preview. For a linked track, this is the source theme's file.
 
 ---
 
 ## Theme Groups
 
-A group is a subfolder of the theme. Its tracks take turns: one at a time, never overlapping.
+A group is a subfolder of the theme. Its `mode` sets how it plays:
+
+| `mode` | UI name | Behavior |
+|---|---|---|
+| `intermittent` | Intermittent | Default (also when missing or unknown). One track at a time, with the gap between them. |
+| `merry_go_round` | Merry-go-round | A continuous bed: each file crossfades into the next, picked at random. `crossfade` sets the overlap. |
+| `intrusion` | Intrusion | Each track plays as its own settings say, like an ungrouped track. The group can hold files linked from other themes. |
+
+Mode and crossfade are theme settings; presets never save them.
 
 ### List Theme Groups
 ```
@@ -346,11 +365,21 @@ GET /api/themes/{theme_id}/groups
     {
       "name": "Lute",
       "settings": { "volume": 0.8, "presence": 0.5, "muted": false, "gap_min": 60, "gap_max": 240 },
-      "tracks": ["Lute/Lute song 1", "Lute/Lute song 2"]
+      "tracks": ["Lute/Lute song 1", "Lute/Lute song 2"],
+      "intrusion": false,
+      "links": []
+    },
+    {
+      "name": "Weather",
+      "settings": { "mode": "intrusion" },
+      "tracks": ["Weather/Rain"],
+      "intrusion": true,
+      "links": [{ "key": "Weather/Rain", "theme_id": "source-uuid", "theme_name": "Rainy Day", "track": "Rain", "missing": false }]
     }
   ]
 }
 ```
+Groups are sorted by name. `settings` is as saved: no `mode` means Intermittent. `tracks` includes linked tracks. A group that holds links is listed even without its folder.
 
 ### Update Theme Group
 ```
@@ -362,10 +391,16 @@ Content-Type: application/json
   "presence": 0.5,
   "muted": false,
   "gap_min": 60,
-  "gap_max": 240
+  "gap_max": 240,
+  "mode": "merry_go_round",
+  "crossfade": 12
 }
 ```
-Any of the keys. `volume` and `presence` (0-1) scale every track in the group. `gap_min` and `gap_max` are seconds of rest after any track in the group finishes. `null` removes a setting.
+Any of the keys. `volume` and `presence` (0-1) scale every track in the group. `gap_min` and `gap_max` are seconds of rest after any track in the group finishes. `mode` is `"intermittent"`, `"merry_go_round"` or `"intrusion"`; anything else gives `400`. `crossfade` is seconds of overlap for a Merry-go-round (default 10, clamped 1-60). `null` removes a setting. Other keys give `400`; a group that is not a folder group gives `404`.
+
+A group that holds linked files can't leave Intrusion mode (`409`) unless the body also has `"remove_links": true`. Then its links are removed first, with their settings and preset entries (never a file), and the answer lists them in `removed_links`. A `remove_links` that is not a boolean gives `400`.
+
+Setting `"mode": "intrusion"` creates the group folder if it is missing. Changes apply live to playing channels.
 
 ### Create Theme Group
 ```
@@ -406,6 +441,71 @@ Content-Type: application/json
 ```
 Moves a track into a group (created if missing). `{"group": null}` moves it back to the top of the theme. `group` is required.
 
+A linked track can only move into another Intrusion group. It is re-keyed `"<group>/<name>"` (`" (2)"` on a clash), and its settings and preset values move with it. Into a group not in Intrusion mode, or to the top level, gives `409`: copy it in instead.
+
+---
+
+## Linked Files (Intrusions)
+
+An Intrusion group can hold files linked from other themes. A linked file plays from its own theme's folder; nothing is copied. Adding, moving, copying in or removing links rebuilds the theme at once, and playing channels follow.
+
+### List a Source Theme's Tracks
+```
+GET /api/themes/{theme_id}/links/source/{source_id}
+```
+The source theme's tracks for a picker, read-only.
+
+**Response:**
+```json
+{
+  "theme_id": "uuid-here",
+  "source": { "id": "source-uuid", "name": "Rainy Day" },
+  "same_theme": false,
+  "tracks": [
+    {
+      "id": "Rain",
+      "name": "Rain",
+      "display_name": "Rain",
+      "group": null,
+      "duration_seconds": 182.4,
+      "preview_url": "/api/themes/source-uuid/tracks/Rain/audio",
+      "linked_as": null
+    }
+  ]
+}
+```
+`preview_url` is the source theme's track audio (prefix the app's base path). `linked_as` is the key the track is already linked as in `theme_id`, or `null`.
+
+### Link Files
+```
+POST /api/themes/{theme_id}/links
+Content-Type: application/json
+
+{
+  "theme": "source-uuid",
+  "tracks": ["Rain"],
+  "group": "Weather"
+}
+```
+Returns `201` with `{"links": [{"key": "Weather/Rain", "theme": "source-uuid", "track": "Rain", "added": true}]}`. `added` is `false` when the track was already linked into that group. New links start muted, with the source track's other settings. `400` for a bad body, a group not in Intrusion mode, or the theme itself as source; `404` for an unknown theme, group or track.
+
+### Remove a Link
+```
+DELETE /api/themes/{theme_id}/links/{key}
+```
+Removes the link with its settings and preset entries. Never deletes a file. `404` if `key` is not a link.
+
+### Copy a Linked File In
+```
+POST /api/themes/{theme_id}/links/{key}/copy-in
+Content-Type: application/json
+
+{
+  "group": "Ambience"
+}
+```
+Copies the source file (never moves it) into the group's folder, or the theme folder for `{"group": null}`, renamed `"x (2)"` on a clash. The link is removed and the track's settings and preset values move to its new key. Returns `{"track": "<new key>"}`. `400` without `group`; `404` if it is not a link or the group is unknown; `409` when the source file is missing.
+
 ---
 
 ## Presets
@@ -414,6 +514,18 @@ Moves a track into a group (created if missing). `{"group": null}` moves it back
 ```
 GET /api/themes/{theme_id}/presets
 ```
+
+**Response:**
+```json
+{
+  "theme_id": "uuid-here",
+  "presets": [
+    { "id": "rain", "name": "Rain", "is_default": false, "track_count": 6, "has_intrusion": true }
+  ],
+  "default_has_intrusion": false
+}
+```
+`has_intrusion` is `true` when the preset, over the theme's own settings, turns on at least one playable track of an Intrusion group (and that group is not muted). `default_has_intrusion` is the same test on the theme's own settings, with no preset. The UI uses them for the ⚭ mark; playback doesn't read them.
 
 ### Create Preset
 ```
