@@ -63,7 +63,7 @@ data:
 ### Preset Select
 **Entity:** `select.sonorium_{session}_preset`
 
-Select a preset for the current theme. Options update automatically when you change themes.
+Select a preset for the current theme. Options update automatically when you change themes. Each channel keeps its own preset, so two channels on one theme can use different presets.
 
 | Attribute | Description |
 |-----------|-------------|

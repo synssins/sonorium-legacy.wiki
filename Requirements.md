@@ -84,7 +84,7 @@ The addon crashes immediately on startup with no other error message.
 - **Sample rate**: 44.1kHz or 48kHz
 - **Bit depth**: 16-bit or 24-bit
 - **Channels**: Stereo preferred, mono supported
-- **Duration**: Any length (short files use sparse playback automatically)
+- **Duration**: Any length (in Auto mode, short files play Intermittent)
 
 ---
 

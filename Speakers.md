@@ -12,7 +12,9 @@ Sonorium automatically discovers all `media_player` entities in Home Assistant, 
 ### Refreshing Speakers
 If you've added new speakers to Home Assistant:
 1. Go to **Settings** → **Speakers**
-2. Click **Refresh Speakers**
+2. Click **Refresh from HA** (or **Rescan network** when network speakers are on)
+
+Settings → Speakers lists every speaker grouped by floor and area. For each one you can rename it, set its area, set a volume offset, play a test sound, and turn it on or off.
 
 ---
 
@@ -39,9 +41,9 @@ Combine all methods—select a floor, then deselect specific speakers you don't 
 Create reusable speaker combinations:
 
 1. Go to **Settings** → **Speaker Groups**
-2. Click **New Group**
-3. Name your group (e.g., "Downstairs", "Party Mode", "Whole House")
-4. Select the speakers to include
+2. Click **Add group** in the top bar
+3. Name your group (for example "Downstairs", "Party Mode", "Whole House")
+4. Tick floors, areas or speakers. A ticked floor or area also includes speakers added there later.
 5. Save
 
 ### Using Groups
@@ -82,7 +84,7 @@ Hide speakers you don't want Sonorium to use:
 
 1. Go to **Settings** → **Speakers**
 2. Find the speaker
-3. Toggle it off
+3. Turn off its **Use** switch
 
 Disabled speakers:
 - Don't appear in speaker selection

@@ -8,7 +8,7 @@ A theme is a collection of audio files that play together to create an ambient s
 
 A theme is a folder containing audio files that blend together to create an environment. When you play a theme:
 - All audio files can play simultaneously (based on their settings)
-- Each file either loops continuously or plays intermittently
+- Each file plays in its mode: Background, Intermittent, Ebb & Flow or Auto
 - You hear a layered soundscape that feels alive and dynamic
 
 **Think of it like this:** A "Rainstorm" theme might contain separate recordings for rain, thunder, wind, and distant traffic. Sonorium mixes these together so you hear a realistic storm—not just a single rain recording on repeat.
@@ -16,19 +16,42 @@ A theme is a folder containing audio files that blend together to create an envi
 ### Creating a Theme
 
 1. Go to the **Themes** page
-2. Click **+ Category** to organize themes (optional) or **New Theme** directly
-3. Enter a name (e.g., "Rainy Day", "Forest Morning", "Coffee Shop")
-4. Optionally add a description, icon, and categories
-5. Click **Create**
+2. Click **Create theme** in the top bar
+3. Enter a name (for example "Rainy Day", "Forest Morning", "Coffee Shop")
+4. The new theme opens in the Theme Editor, ready for audio
 
-Your new theme appears in the list ready for you to add audio.
+With a category selected on the Themes page, the new theme goes in that category.
 
 ### Adding Audio Files
 
-1. Click **Edit** on your theme (pencil icon)
-2. In the Track Mixer section, click **Upload Tracks**
+1. Click **Edit** on your theme
+2. Use the upload area at the bottom of the Theme Editor
 3. Select audio files from your computer
-4. Files upload automatically and appear in the track list
+4. Files upload and appear in the track table
+
+A file added while the theme is playing joins the mix at once. A removed file leaves the mix. Nothing restarts.
+
+### The Theme Editor
+
+- **Top:** name, categories and description.
+- **Track table:** every track with its mode, volume, interval and mute. Groups are sections you can collapse.
+- **Bottom:** upload, and presets.
+- **Live changes:** what you change is heard on speakers playing the theme while you edit. **Cancel** reverts unsaved changes; **Save Theme** keeps them and closes.
+- **Preview mix** plays the whole theme on the device you're editing from, without touching the speakers.
+- **?** explains modes, groups and saving.
+
+### Groups
+
+A group is a folder inside the theme. Its tracks take turns instead of playing over each other.
+
+- **Take turns:** a group is a folder of tracks where only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
+- **Gap:** after a track finishes, the group waits a random time in this range (minutes) before the next one starts. Different groups don't wait for each other.
+- **Intermittent only:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Weight:** each time a track plays, it gets heavier and is less likely to be picked next. The weight wears off as other tracks play. The same track never plays twice in a row.
+- **Interval:** how fast a track's weight wears off. Higher comes back sooner; lower plays less often.
+- **Deleting a group:** keeps its files; they move back into the theme.
+
+Make a group with **New group** in the Theme Editor, then drag tracks onto it or use a track's ⋯ menu. On disk, a group is a subfolder of the theme folder. Groups replace the old per-track **Exclusive** switch. See [Track Settings](Track-Settings#groups) for more.
 
 **Supported formats:** MP3, WAV, FLAC, OGG
 
@@ -46,10 +69,10 @@ The best themes combine different types of sounds:
 
 | Layer Type | Description | Examples | Typical Settings |
 |------------|-------------|----------|------------------|
-| **Base Layer** | Constant background that establishes the space | Room tone, steady rain, ocean waves, crowd murmur | Continuous, 100% presence |
-| **Dynamic Layer** | Sounds that come and go naturally | Wind gusts, bird chorus, traffic ebb | Presence mode, 40-70% presence |
-| **Accent Layer** | Brief sounds that add interest | Thunder claps, bird calls, door sounds | Sparse mode, 10-40% presence |
-| **Feature Layer** | Optional standout elements | Music, voices, distinctive sounds | Varies—often Exclusive |
+| **Base Layer** | Constant background that establishes the space | Room tone, steady rain, ocean waves, crowd murmur | Background, 100% Interval |
+| **Dynamic Layer** | Sounds that come and go naturally | Wind gusts, bird chorus, traffic ebb | Ebb & Flow, 40-70% Interval |
+| **Accent Layer** | Brief sounds that add interest | Thunder claps, bird calls, door sounds | Intermittent, 10-40% Interval |
+| **Feature Layer** | Optional standout elements | Music, voices, distinctive sounds | Often a group, so they take turns |
 
 ### Example: Building a Forest Theme
 
@@ -58,13 +81,13 @@ The best themes combine different types of sounds:
 - `stream_flowing.mp3` - Nearby water sounds
 
 **Dynamic layers (fade in and out):**
-- `bird_chorus.mp3` - Birds singing, fades in and out naturally (Presence mode, 60%)
-- `wind_leaves.mp3` - Wind through trees, comes and goes (Presence mode, 50%)
+- `bird_chorus.mp3` - Birds singing, fades in and out naturally (Ebb & Flow, 60% Interval)
+- `wind_leaves.mp3` - Wind through trees, comes and goes (Ebb & Flow, 50% Interval)
 
 **Accent layers (occasional):**
-- `owl_call.mp3` - Distant owl (Sparse mode, 20%)
-- `woodpecker.mp3` - Woodpecker tapping (Sparse mode, 25%)
-- `branch_crack.mp3` - Twig snapping (Sparse mode, 15%)
+- `owl_call.mp3` - Distant owl (Intermittent, 20% Interval)
+- `woodpecker.mp3` - Woodpecker tapping (Intermittent, 25% Interval)
+- `branch_crack.mp3` - Twig snapping (Intermittent, 15% Interval)
 
 **Result:** The forest feels alive. Bird songs swell and fade like real dawn chorus. Wind moves through periodically. Occasional owl calls and branch sounds add surprise without becoming repetitive.
 
@@ -76,22 +99,22 @@ The best themes combine different types of sounds:
 
 Star themes you use frequently:
 1. Go to **Themes**
-2. Click the star icon on any theme
-3. Favorites appear at the top of the list
+2. Click the star on any theme
+3. The **Favorites** chip shows the themes you starred
 
 ### Categories
 
 Group related themes together:
-1. Click **+ Category** on the Themes page to create categories like "Nature", "Weather", "Urban", "Fantasy"
+1. On the Themes page, open the **⋯** menu and pick **Manage categories** to add categories like "Nature", "Weather", "Urban", "Fantasy"
 2. When editing a theme, assign it to categories
-3. Filter by category to find themes quickly
+3. Tap a category chip to show only its themes
 
 ### Icons
 
-Add visual identification with emoji icons:
+Give a theme an icon:
 1. Edit a theme
-2. Click the icon field
-3. Enter an emoji: 🌧️ ⚡ 🌲 🏰 ☕ 🌊
+2. Click the theme's icon at the top of the editor
+3. Pick an icon from the grid
 
 ---
 
@@ -101,10 +124,9 @@ Each theme has a `metadata.json` file that stores:
 - Theme name and description
 - Icon and categories
 - Favorite status
-- Track settings (volume, presence, playback modes)
-- Presets
+- Track and group settings (volume, interval, mode)
 
-This file is created automatically when you first edit a theme.
+Presets are kept next to it in `presets.json`. Both files follow the theme's files: a new file gets an entry with the default settings, and entries for removed files and group folders are deleted. Themes from before 1.5.0 are converted the first time 1.5.0 starts; the old file is kept as `metadata.json.pre-presets.bak`.
 
 ### Renaming Themes
 
@@ -127,20 +149,19 @@ You can rename themes two ways:
 ### Exporting a Theme
 
 Package a theme as a zip file to share or backup:
-1. Edit the theme
-2. Click **Export Theme**
-3. A zip file downloads containing all audio files and settings
+1. On the Themes page, open a theme's **⋯** menu and pick **Export** (or **Export theme** in the Theme Editor's menu)
+2. A zip file downloads containing all audio files and settings
 
 The export includes:
 - All audio files
-- metadata.json (settings, presets, categories)
+- metadata.json and presets.json (settings, presets, categories)
 - Any custom files in the theme folder
 
 ### Importing a Theme
 
 Add a theme from a zip file:
 1. Go to **Themes**
-2. Click **Import Theme**
+2. Open the **⋯** menu in the top bar and pick **Import theme**
 3. Select a theme zip file
 4. The theme is extracted and appears in your library
 
@@ -150,7 +171,7 @@ Imported themes get a new UUID to avoid conflicts with existing themes.
 
 ## Bundled Starter Themes
 
-Sonorium includes two themes to get you started:
+Sonorium includes three themes to get you started: Sleigh Ride, Tavern, and "A Rainy Day... Or is it?". Two of them:
 
 ### Sleigh Ride
 Winter ambience featuring:
@@ -159,15 +180,15 @@ Winter ambience featuring:
 - Gentle snowfall
 - Christmas bells
 
-Listen to how the sleigh bells and horse sounds appear intermittently (Sparse mode) while the snow provides a constant backdrop (Continuous mode).
+Listen to how the sleigh bells and horse sounds come and go (Intermittent) while the snow provides a constant backdrop (Background).
 
 ### Tavern
 Medieval inn atmosphere with:
-- Crackling fireplace (Continuous)
-- Pub background chatter (Continuous)
-- Lute music - Greensleeves (Exclusive, so songs don't overlap)
-- Clinking glasses and dishes (Sparse)
-- Occasional door sounds (Sparse)
+- Crackling fireplace (Background)
+- Pub background chatter (Background)
+- Lute music - Greensleeves (in a group, so songs don't overlap)
+- Clinking glasses and dishes (Intermittent)
+- Occasional door sounds (Intermittent)
 
 Notice how the lute plays periodically without overlapping with itself, creating the feel of a bard performing between songs.
 
@@ -192,9 +213,9 @@ Notice how the lute plays periodically without overlapping with itself, creating
 ### File Lengths
 | Length | Typical Use | Notes |
 |--------|-------------|-------|
-| **1+ minutes** | Continuous ambience | Great for base layers—longer feels less repetitive |
-| **15-60 seconds** | Either continuous or sparse | Medium-length sounds work well in any mode |
-| **Under 15 seconds** | Accent sounds | Auto mode treats these as sparse to avoid annoying repetition |
+| **1+ minutes** | Background ambience | Great for base layers; longer feels less repetitive |
+| **15-60 seconds** | Background, Ebb & Flow or Intermittent | Medium-length sounds work well in any mode |
+| **Under 15 seconds** | Accent sounds | Auto plays these as Intermittent to avoid annoying repetition |
 
 ---
 
@@ -208,21 +229,21 @@ The difference between "ambient sound" and "annoying loop" is variation. Real en
 - Birds don't sing continuously
 - Traffic ebbs and flows
 
-Use Presence mode and varied presence percentages to recreate this natural variation.
+Use Ebb & Flow and varied Interval values to recreate this natural variation.
 
 ### Avoid Common Mistakes
 
-**Mistake: Everything at 100% presence**
+**Mistake: Everything at 100% Interval**
 - Result: Every sound plays constantly—overwhelming and artificial
 - Fix: Reserve 100% for 1-2 base layers. Use 30-70% for dynamic elements
 
-**Mistake: Short sounds in Continuous mode**
+**Mistake: Short sounds in Background mode**
 - Result: A 3-second bird call repeating every 3 seconds
-- Fix: Use Sparse mode for short sounds, or increase the Short File Threshold
+- Fix: Use Intermittent for short sounds, or increase the Short File Threshold
 
 **Mistake: Multiple similar sounds playing together**
 - Result: Three different lute songs overlapping, sounding like chaos
-- Fix: Mark similar featured sounds as Exclusive so only one plays at a time
+- Fix: Put similar featured sounds in a group so only one plays at a time
 
 ---
 
@@ -235,12 +256,12 @@ Use Presence mode and varied presence percentages to recreate this natural varia
 - Check addon logs for errors
 
 ### Theme Has No Tracks
-- Upload audio files using the **Upload Tracks** button in the theme editor
+- Upload audio files using the upload area at the bottom of the Theme Editor
 - If using file system, verify the folder contains playable audio files
 - Check file extensions are correct (case-sensitive on some systems)
 
 ### Settings Not Saving
-- Settings save automatically when you make changes in the UI
+- In the Theme Editor, changes are kept only after **Save Theme**; **Cancel** reverts them
 - Ensure the addon has write access to the media folder
 - Check addon logs for permission errors
 - Try refreshing the page and making the change again

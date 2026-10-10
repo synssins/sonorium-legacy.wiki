@@ -1,14 +1,14 @@
 # Track Settings
 
-The Track Mixer lets you customize how each audio file plays within a theme. This is where you create realistic, dynamic soundscapes instead of repetitive loops.
+The Theme Editor lets you customize how each audio file plays within a theme. This is where you create realistic, dynamic soundscapes instead of repetitive loops.
 
-## Opening the Track Mixer
+## Opening the Theme Editor
 
 1. Go to the **Themes** page
-2. Find your theme and click the **Edit** (pencil) button
-3. Scroll down to see all tracks in the theme
+2. Find your theme and click **Edit**
+3. Every track is in one table with its mode, volume, interval and mute
 
-Each track has several settings you can adjust.
+A theme is a set of tracks (sound files) mixed together. Each track has a **mode**, a **volume** and an **interval**. The **?** button in the editor explains modes, groups and saving.
 
 ---
 
@@ -27,17 +27,17 @@ Each track has several settings you can adjust.
 
 ---
 
-## Presence
+## Interval
 
-**What it does:** Controls how often a track appears in the mix. This is different from volume—presence determines *when* the track plays, not *how loud* it is when playing.
+**What it does:** Controls how often a track is heard in the mix. This is different from volume: interval sets *when* the track plays, not *how loud* it is. (Before 1.5.0 this was called Presence or "How often".)
 
 **Range:** 0% to 100%
 
-### How Presence Works
+### How Interval Works
 
-Think of presence as "how much of the time is this sound audible?"
+For an Ebb & Flow track, think of interval as "how much of the time is this sound audible?"
 
-| Presence | Behavior |
+| Interval | Behavior |
 |----------|----------|
 | **100%** | Always present—the track never fades out |
 | **70-90%** | Mostly present with occasional brief fades |
@@ -45,45 +45,49 @@ Think of presence as "how much of the time is this sound audible?"
 | **10-30%** | Occasional appearances—mostly quiet with periodic sound |
 | **0%** | Never plays |
 
-### Why Presence Matters for Realism
+### Why Interval Matters for Realism
 
-In real life, sounds don't play at constant intensity. Rain gets heavier and lighter. Wind comes in gusts. Birds call sporadically, not continuously. Presence lets you recreate this natural variation.
+In real life, sounds don't play at constant intensity. Rain gets heavier and lighter. Wind comes in gusts. Birds call sporadically, not continuously. Interval lets you recreate this natural variation.
 
 **Example: Making Rain Feel Real**
 
-A single rain recording played at 100% presence sounds artificial—real rain fluctuates. Instead:
+A single rain recording played at 100% sounds artificial; real rain fluctuates. Instead:
 
-- Set rain to **80% presence**: The rain fades in and out subtly, like real rainfall intensity changing
-- Set heavy rain burst to **30% presence**: Occasional heavy downpours come and go
+- Set rain to **Ebb & Flow at 80% Interval**: the rain fades in and out subtly, like real rainfall intensity changing
+- Set a heavy rain burst to **Ebb & Flow at 30% Interval**: occasional heavy downpours come and go
 - The result: Your rain soundscape breathes and changes, feeling like weather rather than a loop
 
-### Presence + Playback Mode
+### Interval + Playback Mode
 
-Presence works differently depending on the track's playback mode:
+Interval works differently depending on the track's mode:
 
-| Mode | What Presence Controls |
+| Mode | What Interval Controls |
 |------|------------------------|
-| **Continuous** | How often the track fades down briefly |
-| **Sparse** | How long to wait between plays (lower = longer waits) |
-| **Presence** | How much time the track spends audible vs. silent |
+| **Background** | Nothing; it plays all the time |
+| **Intermittent** | How long to wait between plays (lower = longer waits) |
+| **Ebb & Flow** | How much time the track spends audible vs. silent |
+| **In a group** | How fast the track's weight wears off (see [Groups](#groups)) |
 
 ---
 
 ## Playback Mode
 
-**What it does:** Determines how a track loops and behaves over time.
+**What it does:** Determines how a track loops and behaves over time. There are four modes:
+
+- **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
+- **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
+- **Ebb & Flow:** fades in, plays a while, fades out, then stays quiet before coming back. *Interval* sets how much of the time it's heard. Distant traffic, a passing crowd.
+- **Auto:** picks for you. Under 15 seconds plays Intermittent, longer plays Ebb & Flow. At 100% *interval*, either plays as Background.
+
+Before 1.5.0, Background was called Continuous, Intermittent was Sparse, and Ebb & Flow was Presence. Your saved settings keep working.
 
 ### Auto (Recommended Default)
 
-Sonorium automatically chooses the best behavior based on file length:
-- **Long files (>15 seconds):** Continuous looping with crossfade
-- **Short files (<15 seconds):** Sparse playback to avoid repetition
-
-Auto mode works well for most tracks. Only change it if you want specific behavior.
+Auto works well for most tracks. Only change it if you want specific behavior. The 15-second cut-off is the theme's [Short File Threshold](#short-file-threshold).
 
 ---
 
-### Continuous
+### Background
 
 **What it does:** The track loops forever with smooth crossfade transitions between the end and beginning.
 
@@ -96,15 +100,15 @@ Auto mode works well for most tracks. Only change it if you want specific behavi
 
 **Example uses:**
 - `steady_rain.mp3` - Constant rain backdrop
-- `ocean_waves.mp3` - Continuous wave sounds
+- `ocean_waves.mp3` - Steady wave sounds
 - `forest_ambience.mp3` - Background forest atmosphere
 - `cafe_chatter.mp3` - Constant crowd murmur
 
 ---
 
-### Sparse
+### Intermittent
 
-**What it does:** The track plays once at full volume, then waits before playing again. The wait time depends on the Presence setting.
+**What it does:** The track plays once at full volume, then waits before playing again. The wait time depends on the Interval setting. In a group, the group decides when it plays.
 
 **Best for:**
 - Short sound effects that would be annoying if they looped constantly
@@ -113,7 +117,7 @@ Auto mode works well for most tracks. Only change it if you want specific behavi
 
 **How the timing works:**
 
-| Presence | Approximate Wait Between Plays |
+| Interval | Approximate Wait Between Plays |
 |----------|-------------------------------|
 | 100% | ~3 minutes |
 | 50% | ~15 minutes |
@@ -122,18 +126,18 @@ Auto mode works well for most tracks. Only change it if you want specific behavi
 *Note: Actual timing varies by ±30% to feel more natural*
 
 **Example uses:**
-- `thunder_crack.mp3` at 20% presence - Occasional thunder, not constant
-- `bird_call.mp3` at 40% presence - Birds chirp now and then
-- `door_creak.mp3` at 15% presence - Rare creaky door in a haunted house theme
-- `horse_whinny.mp3` at 25% presence - Occasional horse sounds in a stable theme
+- `thunder_crack.mp3` at 20% Interval - Occasional thunder, not constant
+- `bird_call.mp3` at 40% Interval - Birds chirp now and then
+- `door_creak.mp3` at 15% Interval - Rare creaky door in a haunted house theme
+- `horse_whinny.mp3` at 25% Interval - Occasional horse sounds in a stable theme
 
-**Why sparse mode exists:** A 3-second bird call looping every 3 seconds sounds ridiculous. Sparse mode lets short sounds appear naturally without overwhelming the mix.
+**Why Intermittent exists:** A 3-second bird call looping every 3 seconds sounds ridiculous. Intermittent lets short sounds appear naturally without overwhelming the mix.
 
 ---
 
-### Presence Mode
+### Ebb & Flow
 
-**What it does:** The track smoothly fades in and out over time, creating a dynamic, breathing atmosphere. Unlike Sparse mode (which plays once and stops), Presence mode keeps the audio playing while audible—it just smoothly adjusts whether you can hear it.
+**What it does:** The track smoothly fades in and out over time, creating a dynamic, breathing atmosphere. Unlike Intermittent (which plays once and stops), Ebb & Flow keeps the audio playing while audible and fades it up and down.
 
 **Best for:**
 - Sounds that should come and go gradually
@@ -142,7 +146,7 @@ Auto mode works well for most tracks. Only change it if you want specific behavi
 
 **How it creates realism:**
 
-Think about how rain sounds in real life. It doesn't instantly start and stop—intensity builds and fades. Wind gusts, grows stronger, then calms. Presence mode recreates this natural ebb and flow.
+Think about how rain sounds in real life. It doesn't instantly start and stop: intensity builds and fades. Wind gusts, grows stronger, then calms. Ebb & Flow recreates this.
 
 **The fade cycle:**
 1. Track fades in smoothly over several seconds
@@ -152,43 +156,45 @@ Think about how rain sounds in real life. It doesn't instantly start and stop—
 5. Fades back in again
 6. Cycle repeats with randomized timing
 
-**Presence setting controls the balance:**
-- **High presence (80-100%):** Mostly audible, brief quiet periods
-- **Medium presence (40-60%):** Equal time audible and silent
-- **Low presence (10-30%):** Mostly silent, occasional appearances
+**Interval controls the balance:**
+- **High (80-100%):** Mostly audible, brief quiet periods
+- **Medium (40-60%):** Equal time audible and silent
+- **Low (10-30%):** Mostly silent, occasional appearances
 
 ### Real-World Examples
 
 **Example 1: Dynamic Rainstorm**
 
 Instead of constant rain:
-- `rain_light.mp3` - Continuous at 100% (always present as base layer)
-- `rain_heavy.mp3` - **Presence mode at 40%** (heavy rain fades in and out)
-- `rain_on_window.mp3` - **Presence mode at 60%** (close rain sounds come and go)
+- `rain_light.mp3` - Background (always present as base layer)
+- `rain_heavy.mp3` - **Ebb & Flow at 40% Interval** (heavy rain fades in and out)
+- `rain_on_window.mp3` - **Ebb & Flow at 60% Interval** (close rain sounds come and go)
 
 Result: The rain intensity naturally varies. Sometimes it's light, sometimes heavy downpours fade in, then ease off. Feels like real weather.
 
 **Example 2: Forest at Dawn**
 
-- `forest_base.mp3` - Continuous at 100% (constant ambient)
-- `morning_birds.mp3` - **Presence mode at 70%** (bird chorus ebbs and flows)
-- `wind_through_leaves.mp3` - **Presence mode at 50%** (wind gusts come and go)
-- `distant_owl.mp3` - Sparse at 15% (occasional owl call)
+- `forest_base.mp3` - Background (constant ambient)
+- `morning_birds.mp3` - **Ebb & Flow at 70% Interval** (bird chorus ebbs and flows)
+- `wind_through_leaves.mp3` - **Ebb & Flow at 50% Interval** (wind gusts come and go)
+- `distant_owl.mp3` - Intermittent at 15% Interval (occasional owl call)
 
 Result: The forest feels alive. Birds don't sing constantly—their chorus swells and fades naturally. Wind moves through in gusts rather than blowing steadily.
 
 **Example 3: Coffee Shop**
 
-- `cafe_ambience.mp3` - Continuous at 100% (constant crowd murmur)
-- `espresso_machine.mp3` - Sparse at 30% (occasional coffee being made)
-- `nearby_conversation.mp3` - **Presence mode at 40%** (conversation drifts in and out of earshot)
-- `cup_clinking.mp3` - Sparse at 25% (occasional dish sounds)
+- `cafe_ambience.mp3` - Background (constant crowd murmur)
+- `espresso_machine.mp3` - Intermittent at 30% Interval (occasional coffee being made)
+- `nearby_conversation.mp3` - **Ebb & Flow at 40% Interval** (conversation drifts in and out of earshot)
+- `cup_clinking.mp3` - Intermittent at 25% Interval (occasional dish sounds)
 
 Result: The coffee shop feels dynamic. Conversations naturally fade in as people sit nearby, then fade as they leave or you tune them out.
 
 ---
 
 ## Gapless Loop
+
+**Where:** offered for Background tracks (and long Auto tracks) outside groups.
 
 **What it does:** When enabled, the track loops without any crossfade blending—the end connects directly to the start.
 
@@ -205,41 +211,34 @@ Result: The coffee shop feels dynamic. Conversations naturally fade in as people
 
 ---
 
-## Exclusive
+## Groups
 
-**What it does:** Prevents this track from playing at the same time as other tracks also marked Exclusive. Only one Exclusive track plays at a time—others wait their turn.
+A group is a folder inside the theme. Groups replace the old per-track **Exclusive** switch: instead of checking Exclusive on each track, put the tracks that should take turns in one group.
 
-**How it works:**
-1. When an Exclusive track starts playing, all other Exclusive tracks stay silent
-2. Once the playing track finishes, there's a 30-second cooldown
-3. Then another Exclusive track can begin (chosen randomly)
-4. Non-Exclusive tracks (background ambience) continue playing normally throughout
+- **Take turns:** a group is a folder of tracks where only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
+- **Gap:** after a track finishes, the group waits a random time in this range (minutes) before the next one starts. Different groups don't wait for each other.
+- **Intermittent only:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Weight:** each time a track plays, it gets heavier and is less likely to be picked next. The weight wears off as other tracks play. The same track never plays twice in a row.
+- **Interval:** how fast a track's weight wears off. Higher comes back sooner; lower plays less often.
+- **Group volume, interval, mute:** scale every track in the group.
+- **Moving tracks:** drag a track onto a group, or use its ⋯ menu.
+- **Deleting a group:** keeps its files; they move back into the theme.
 
-**When to use it:**
-- Multiple distinct sounds that would clash if played together
-- Featured sounds that need space to be heard clearly
-- Musical elements that should never overlap
+Add a group with **New group** in the Theme Editor. Groups show as sections in the track table that you can collapse. On disk, a group is a subfolder of the theme folder.
 
 ### Example: Medieval Tavern
 
-Your tavern theme has three different lute melodies:
-- `lute_greensleeves.mp3` - Marked Exclusive
-- `lute_folk_song.mp3` - Marked Exclusive
-- `lute_ballad.mp3` - Marked Exclusive
+Your tavern theme has three different lute melodies in a group called "Lute":
+- `Lute/lute_greensleeves.mp3`
+- `Lute/lute_folk_song.mp3`
+- `Lute/lute_ballad.mp3`
 
-And background sounds:
-- `pub_chatter.mp3` - NOT Exclusive (plays continuously)
-- `fireplace.mp3` - NOT Exclusive (plays continuously)
-- `door_opening.mp3` - NOT Exclusive, Sparse mode
+And sounds outside the group:
+- `pub_chatter.mp3` - Background
+- `fireplace.mp3` - Background
+- `door_opening.mp3` - Intermittent
 
-**What happens:** The pub chatter and fireplace play constantly. Occasionally, one lute song plays. When it ends, there's a pause, then maybe a different lute song plays. You never hear two lute songs at once—that would sound like two musicians playing over each other.
-
-### Why the randomization matters
-
-Exclusive tracks use randomized timers with ±30% variation. This means:
-- Tracks don't play in the same predictable order
-- The gap between songs varies naturally
-- The mix feels organic, not programmed
+**What happens:** The pub chatter and fireplace play all the time. Now and then one lute song plays, whole, start to finish. When it ends, the group waits its gap, then picks another song. You never hear two lute songs at once, and the same song never plays twice in a row.
 
 ---
 
@@ -258,37 +257,35 @@ Exclusive tracks use randomized timers with ±30% variation. This means:
 
 ## Short File Threshold
 
-**What it does:** Files shorter than this duration automatically use Sparse playback in Auto mode.
+**What it does:** In Auto mode, files shorter than this play Intermittent and longer ones play Ebb & Flow.
 
 **Default:** 15 seconds
 
-**Where to find it:** In the theme's metadata settings (not per-track)
+**Where to find it:** In the Theme Editor's **⋯** menu (one value per theme, not per track)
 
 **How to adjust:**
 1. Edit the theme
-2. Look for "Short File Threshold" in the theme settings
+2. Open the editor's **⋯** menu and find **Short file threshold**
 3. Increase it if longer sounds are repeating too often
 4. Decrease it if short sounds aren't playing enough
 
-**Example:** If you have a 20-second bird song that's looping annoyingly, increase the threshold to 25 seconds so Auto mode treats it as a short file and uses Sparse playback instead.
+**Example:** If you have a 20-second bird song that's looping annoyingly, increase the threshold to 25 seconds so Auto treats it as a short file and plays it Intermittent instead.
 
 ---
 
 ## Saving Your Settings
 
-Track settings save automatically when you:
-- Move a slider
-- Toggle a checkbox
-- Change a dropdown
-
-Changes apply immediately to any playing channels using that theme.
+- **Live:** changes are heard on speakers playing this theme, and on this device with Preview mix.
+- **Cancel:** Reverts unsaved changes.
+- **Save Theme:** Saves theme with all changes (presets, name, etc) Required after saving a preset.
 
 ### Creating Presets
 
 If you've customized a theme and want to save your settings for later:
-1. Click **Save Preset** in the track mixer
-2. Give it a descriptive name (e.g., "Calm Morning", "Intense Storm", "Sleep Mode")
-3. Access presets anytime from the theme editor or channel card
+1. Use **New** in the presets area at the bottom of the Theme Editor to make a preset from the current mix
+2. Give it a descriptive name (for example "Calm Morning", "Intense Storm", "Sleep Mode")
+3. Click **Save Theme**
+4. Pick the preset on a channel card or in the Theme Editor
 
 See the [Presets](Presets) page for more details.
 
@@ -299,12 +296,12 @@ See the [Presets](Presets) page for more details.
 Here's a step-by-step approach to creating natural-sounding ambience:
 
 ### 1. Start with a base layer
-Choose 1-2 continuous sounds that establish the environment:
+Choose 1-2 steady sounds that establish the environment:
 - Forest: constant forest ambience, flowing stream
 - Beach: ocean waves, distant seagulls
 - City: traffic hum, distant sirens
 
-Set these to **Continuous mode at 100% presence**.
+Set these to **Background**.
 
 ### 2. Add dynamic layers
 Choose 2-3 sounds that should come and go:
@@ -312,7 +309,7 @@ Choose 2-3 sounds that should come and go:
 - Beach: wind gusts, closer wave crashes
 - City: car horns, people walking by
 
-Set these to **Presence mode at 40-70% presence**.
+Set these to **Ebb & Flow at 40-70% Interval**.
 
 ### 3. Add occasional accents
 Choose 1-3 short sounds that punctuate the atmosphere:
@@ -320,10 +317,10 @@ Choose 1-3 short sounds that punctuate the atmosphere:
 - Beach: seagull cry, distant boat horn
 - City: dog bark, bicycle bell
 
-Set these to **Sparse mode at 15-40% presence**.
+Set these to **Intermittent at 15-40% Interval**.
 
-### 4. Consider exclusive sounds
-If you have multiple similar accents (different bird calls, various car horns), mark them Exclusive so they don't pile up.
+### 4. Consider groups
+If you have multiple similar accents (different bird calls, various car horns), put them in a group so they take turns and don't pile up.
 
 ### 5. Balance volumes
 Play the mix and adjust volumes so no single sound dominates unless intentional. Background layers should support, not compete with, accent sounds.
@@ -331,5 +328,5 @@ Play the mix and adjust volumes so no single sound dominates unless intentional.
 ### 6. Save as preset
 Once you're happy, save as a preset. Then try creating variations:
 - "Daytime" vs "Nighttime" (different bird sounds enabled)
-- "Calm" vs "Stormy" (different presence levels)
+- "Calm" vs "Stormy" (different Interval values)
 - "Focused" vs "Immersive" (fewer vs more accent sounds)

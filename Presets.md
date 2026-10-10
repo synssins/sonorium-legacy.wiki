@@ -6,11 +6,11 @@ Presets let you save and recall track configurations for a theme. Create multipl
 
 A preset saves all track settings for a theme:
 - Volume levels
-- Presence values
-- Playback modes (Continuous, Sparse, Presence, Auto)
+- Interval values
+- Playback modes (Background, Intermittent, Ebb & Flow, Auto)
 - Gapless loop settings
-- Exclusive flags
 - Mute states
+- Group volume, interval and mute
 
 Presets do **not** save:
 - Which speakers are selected
@@ -27,25 +27,29 @@ The same collection of audio files can create very different moods depending on 
 
 | Preset | Description | Settings |
 |--------|-------------|----------|
-| **Light Rain** | Gentle background | Thunder muted, rain at 60% presence, wind at 30% |
-| **Heavy Storm** | Dramatic atmosphere | Thunder at 40% presence (Sparse), rain at 100%, wind at 80% |
-| **Sleep Mode** | Non-distracting | Only steady rain at 50% presence, everything else muted |
+| **Light Rain** | Gentle background | Thunder muted, rain at 60% Interval, wind at 30% |
+| **Heavy Storm** | Dramatic atmosphere | Thunder at 40% Interval (Intermittent), rain at 100%, wind at 80% |
+| **Sleep Mode** | Non-distracting | Only steady rain at 50% Interval, everything else muted |
 
 Instead of creating three separate themes, you create one theme with three presets.
+
+## Each Channel Has Its Own Preset
+
+Each channel keeps its own preset. Two channels can play the same theme with different presets, for example "Sleep Mode" in the bedroom and "Heavy Storm" in the living room. Changing the preset on one channel doesn't change the other. (Before 1.5.0, channels on the same theme shared one preset.)
 
 ---
 
 ## Creating a Preset
 
-1. Open a theme in the Track Mixer (click Edit on the Themes page)
+1. Open a theme in the Theme Editor (click **Edit** on the Themes page)
 2. Adjust track settings to your liking
-3. Click **Save Preset**
-4. Enter a name (e.g., "Calm Evening", "Work Mode", "Full Intensity")
-5. Click Save
+3. In the presets area at the bottom, click **New** (makes a new preset from the current mix)
+4. Enter a name (for example "Calm Evening", "Work Mode", "Full Intensity")
+5. Click **Save Theme**. This is required after saving a preset.
 
-Your preset is now saved and available from:
-- The theme's preset dropdown in the editor
-- Channel cards (quick preset selection without opening the editor)
+Your preset is now available from:
+- The preset list in the Theme Editor
+- Channel cards and the channel editor
 
 ---
 
@@ -53,15 +57,17 @@ Your preset is now saved and available from:
 
 ### From the Theme Editor
 1. Edit the theme
-2. Use the **Preset** dropdown at the top
-3. Select a preset to apply its settings
+2. Pick a preset in the presets area at the bottom
+3. Click **Load** to apply its settings
+
+The editor opens with no preset selected, so you don't overwrite one by accident.
 
 ### From a Channel Card
 1. On the Channels page, find a channel playing this theme
 2. Click the preset dropdown on the channel card
-3. Select a preset—it applies immediately to the playing audio
+3. Select a preset; it applies at once to that channel only
 
-This is the fastest way to change a theme's mood without interrupting playback.
+This is the fastest way to change a theme's mood without interrupting playback. **Default settings** plays the theme without a preset.
 
 ---
 
@@ -70,20 +76,19 @@ This is the fastest way to change a theme's mood without interrupting playback.
 ### Update an Existing Preset
 1. Load the preset
 2. Make changes to track settings
-3. Click **Save Preset**
-4. Select the existing preset name
-5. Confirm to overwrite
+3. Click **Save preset** (saves the loaded preset)
+4. Click **Save Theme**
 
 ### Rename a Preset
 1. Edit the theme
-2. Find the preset in the list
-3. Click the rename (pencil) icon
+2. Pick the preset
+3. Open the presets **⋯** menu and pick **Rename**
 4. Enter the new name
 
 ### Delete a Preset
 1. Edit the theme
-2. Find the preset in the list
-3. Click the delete (trash) icon
+2. Pick the preset
+3. Open the presets **⋯** menu and pick **Delete**
 4. Confirm deletion
 
 ---
@@ -93,9 +98,9 @@ This is the fastest way to change a theme's mood without interrupting playback.
 Set a preset to load automatically when the theme is selected:
 
 1. Edit the theme
-2. Find your preset
-3. Click **Set as Default** (star icon)
-4. The star fills in to indicate it's the default
+2. Pick your preset
+3. Click its star, or pick **Set as default** in the presets **⋯** menu
+4. The star fills in to show it's the default
 
 When you select this theme for a channel, the default preset's settings are applied automatically.
 
@@ -108,18 +113,18 @@ Click the filled star on the current default preset to remove default status. Th
 
 ### Export a Preset
 1. Edit the theme
-2. Find your preset
-3. Click the export (download) icon
+2. Pick your preset
+3. Open the presets **⋯** menu and pick **Export**
 4. A JSON file downloads
 
 ### Import a Preset
 1. Edit the theme
-2. Click **Import Preset**
+2. Open the presets **⋯** menu and pick **Import**
 3. Select a preset JSON file
 4. The preset is added to this theme
 
 ### Presets in Theme Exports
-When you export a theme as a zip file, all presets are included in the metadata.json. Anyone who imports your theme gets your presets too!
+When you export a theme as a zip file, all presets are included (in `presets.json`). Anyone who imports your theme gets your presets too.
 
 ---
 
@@ -127,33 +132,33 @@ When you export a theme as a zip file, all presets are included in the metadata.
 
 ### Work vs. Relaxation
 Create two presets for the same nature theme:
-- **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) at lower presence
-- **Relaxation:** Enable all sounds at higher presence for full immersive experience
+- **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) at a lower Interval
+- **Relaxation:** Enable all sounds at a higher Interval for full immersive experience
 
 ### Time of Day
 For a forest theme:
-- **Morning:** High presence for morning birds, low for owls and insects
+- **Morning:** High Interval for morning birds, low for owls and insects
 - **Afternoon:** Moderate birds, add cicadas or insects
-- **Evening:** Low presence for birds, high for crickets, owls, and frogs
+- **Evening:** Low Interval for birds, high for crickets, owls, and frogs
 
 ### Intensity Levels
 For a storm theme:
-- **Distant Storm:** Low thunder presence (10%), light rain
+- **Distant Storm:** Low thunder Interval (10%), light rain
 - **Approaching Storm:** Medium thunder (30%), increasing wind
 - **Direct Hit:** High thunder (50%), heavy rain, strong wind
 - **Aftermath:** Light rain, no thunder, calming
 
 ### Focus Variations
 For any theme:
-- **Deep Focus:** Only continuous, non-distracting sounds. Disable all sparse/accent sounds
-- **Light Background:** All sounds at 30-50% presence for subtle ambience
+- **Deep Focus:** Only Background, non-distracting sounds. Mute all Intermittent/accent sounds
+- **Light Background:** All sounds at 30-50% Interval for subtle ambience
 - **Full Immersion:** Everything enabled at designed levels
 
 ### Dynamic Weather
-For a rain theme with Presence mode tracks:
-- **Steady Rain:** Rain tracks at 90-100% presence, minimal variation
-- **Variable Weather:** Rain at 60-70% presence so it fades in and out
-- **Clearing Storm:** Low rain presence (30%), sun/birds fading in
+For a rain theme with Ebb & Flow tracks:
+- **Steady Rain:** Rain tracks at 90-100% Interval, minimal variation
+- **Variable Weather:** Rain at 60-70% Interval so it fades in and out
+- **Clearing Storm:** Low rain Interval (30%), sun/birds fading in
 
 ---
 
@@ -164,4 +169,5 @@ For a rain theme with Presence mode tracks:
 3. **Include presets when sharing** - They showcase what your theme can do
 4. **Use channel preset selection** - Much faster than opening the theme editor every time
 5. **Think about context** - A preset for working, one for sleeping, one for relaxing
-6. **Use Presence mode in presets** - The same track with different presence percentages creates very different feels
+6. **Use Ebb & Flow in presets** - The same track with different Interval values creates very different feels
+7. **One preset per channel** - Two channels on one theme can each use a different preset

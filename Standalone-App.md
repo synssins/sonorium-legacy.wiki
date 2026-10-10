@@ -37,7 +37,7 @@ On first launch:
 ## Features
 
 The standalone app includes:
-- All theme mixing features (playback modes, presence, volume, presets)
+- All theme mixing features (playback modes, interval, volume, presets)
 - Local speaker output (plays through your default audio device)
 - Network speaker streaming (DLNA devices on your network)
 - Session-based multi-channel playback
@@ -76,7 +76,7 @@ Audio Files → Theme → ThemeStream (mixing) → Channel → Output
 **ThemeStream**
 - Loads all audio files from a theme folder
 - Mixes tracks together in real-time with sqrt(n) normalization
-- Applies per-track settings (volume, presence, playback mode)
+- Applies per-track settings (volume, interval, playback mode)
 - Outputs raw PCM audio chunks
 
 **Channel**

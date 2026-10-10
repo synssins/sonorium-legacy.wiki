@@ -23,7 +23,7 @@ Solutions to common Sonorium issues.
 
 **Check these in order:**
 1. **Channel volume slider** - On the channel card in the Channels view
-2. **Track volumes** - In the Track Mixer, are individual tracks set to 0% or muted?
+2. **Track volumes** - In the Theme Editor, are individual tracks or their group set to 0% or muted?
 3. **Master volume** - In Settings → Audio
 4. **Speaker volume** - In your speaker's app or Home Assistant
 
@@ -101,7 +101,7 @@ Solutions to common Sonorium issues.
 **Cause:** Theme folder exists but contains no playable audio files.
 
 **Fix:**
-- Use the **Upload Tracks** button in the theme editor to add audio files
+- Use the upload area at the bottom of the Theme Editor to add audio files
 - If using file system, verify file extensions are correct (case-sensitive on some systems: `.MP3` vs `.mp3`)
 - Check files aren't corrupted by playing them in another app
 - Look at addon logs for decoding errors
@@ -109,7 +109,8 @@ Solutions to common Sonorium issues.
 ### Settings Not Saving
 
 **Check:**
-- Settings save automatically when changed—no save button needed
+- In the Theme Editor, click **Save Theme**; **Cancel** reverts unsaved changes
+- On Settings pages, click **Save** in the top bar
 - Ensure the addon has write permissions to the media folder
 - Disk isn't full
 - Check addon logs for permission errors
@@ -140,51 +141,57 @@ Solutions to common Sonorium issues.
 **Symptoms:** Same sounds playing over and over, mix feels artificial
 
 **Fixes:**
-- Set tracks to **Presence mode** so they fade in and out instead of playing constantly
-- Reduce **Presence** percentage so tracks don't appear as often
-- Set short files to **Sparse** playback mode (play once, wait, repeat)
+- Set tracks to **Ebb & Flow** so they fade in and out instead of playing constantly
+- Lower **Interval** so tracks aren't heard as often
+- Set short files to **Intermittent** (play once, wait, repeat)
 - Add more variation (multiple thunder sounds, different bird calls)
 - Use longer audio files (feel less repetitive)
-- Mark similar accent sounds as **Exclusive** so they don't pile up
+- Put similar accent sounds in a **group** so they take turns and don't pile up
 
 ---
 
 ## Playback Mode Issues
 
-### Sparse Track Playing Too Often
+Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Intermittent**, Presence is **Ebb & Flow**, and the "How often" slider is **Interval**.
 
-**Symptom:** A sound marked as Sparse keeps playing back-to-back
+### Intermittent Track Playing Too Often
+
+**Symptom:** An Intermittent sound keeps playing back-to-back
 
 **Understand the timing:**
-- 100% presence = ~3 minute gap between plays
-- 50% presence = ~15 minute gap
-- 10% presence = ~27 minute gap
+- 100% Interval = ~3 minute gap between plays
+- 50% Interval = ~15 minute gap
+- 10% Interval = ~27 minute gap
 - Actual timing varies by ±30% for natural feel
 
-**For Exclusive tracks (v1.2.66+):**
-- There's a mandatory 2-minute gap between exclusive tracks
-- This prevents tracks like different lute songs from playing back-to-back
-- If you had older versions, update to get this fix
+**For tracks in a group:**
+- The group's **Gap** sets the wait after any of its tracks finishes. Raise it to space them out.
+- A track's Interval sets how fast its weight wears off. Lower it to play that track less often.
 
 **If still too frequent:**
-- Lower the presence percentage
+- Lower the Interval
 - Check if multiple similar tracks are competing
-- Consider using Exclusive mode if tracks shouldn't overlap
+- Put tracks that shouldn't overlap in a group
 
-### Presence Mode Not Fading
+### Grouped Tracks Overlapping
+
+Tracks in one group never overlap. Tracks in different groups don't wait for each other, so move tracks that should take turns into the same group.
+
+### Ebb & Flow Not Fading
 
 **Check:**
-- Presence is set below 100% (at 100%, tracks never fade out)
-- The track is actually set to "Presence" mode, not "Continuous"
+- Interval is below 100% (at 100%, tracks never fade out)
+- The track is set to **Ebb & Flow**, not **Background**
+- The track is not in a group (grouped tracks always play Intermittent)
 - Track isn't muted
 
 ### Short Sound Looping Constantly
 
-**Cause:** Auto mode chose Continuous instead of Sparse
+**Cause:** The track is set to Background, or Auto at 100% Interval (which plays as Background)
 
 **Fix:**
-- Manually set the track to **Sparse** mode
-- Or increase the **Short File Threshold** in theme settings (default: 15 seconds)
+- Set the track to **Intermittent**
+- Or increase the **Short file threshold** in the Theme Editor's **⋯** menu (default: 15 seconds)
 
 ---
 
@@ -238,10 +245,10 @@ Solutions to common Sonorium issues.
 
 ### Mobile Layout Issues
 
-**Note:** v1.2.3 improved mobile support significantly:
-- Track controls now stack vertically on small screens
-- Tap outside the sidebar to close it
-- All controls should be accessible
+On a phone:
+- A top bar with the menu button is always there
+- The menu opens downward and closes when you pick a page or tap the button again
+- Settings expands in place inside the menu
 
 **If still having issues:**
 - Try landscape orientation for complex editing
@@ -301,10 +308,10 @@ Solutions to common Sonorium issues.
 
 If you can't solve an issue:
 
-1. **Check the logs** - Copy any error messages
+1. **Check the logs** - Copy any error messages (**Settings → Logs** has copy and download)
 2. **Note your setup:**
    - Home Assistant version
-   - Sonorium version (shown in Settings or UI footer)
+   - Sonorium version and install type (Home Assistant app or Docker), shown at the bottom left of the menu. On a phone, open the menu with the button in the top bar.
    - Speaker types (Google, Sonos, Echo, etc.)
 3. **Describe what you tried** - What worked, what didn't
 4. **Open an issue** - [GitHub Issues](https://github.com/synssins/sonorium/issues)

@@ -207,7 +207,23 @@ file: <theme.zip>
 
 ---
 
+### Upload Audio File
+```
+POST /api/themes/{theme_id}/upload
+Content-Type: multipart/form-data
+
+file: <sound.mp3>
+group: Lute        (optional)
+```
+Supported: `.mp3`, `.wav`, `.flac`, `.ogg`. The optional `group` (form field or query parameter) puts the file in that group's folder, created if missing.
+
+---
+
 ## Tracks
+
+Field names and values are the stored ones. In the UI, `playback_mode` `continuous` is **Background**, `sparse` is **Intermittent**, `presence` is **Ebb & Flow**, and `auto` is **Auto**. The `presence` value is labelled **Interval**. `exclusive` is legacy: groups replace it.
+
+A track in a group has a key of the form `Group/track`, for example `Lute/Lute song 1`.
 
 ### Get Theme Tracks
 ```
@@ -289,7 +305,8 @@ Content-Type: application/json
 }
 ```
 
-### Set Track Exclusive
+### Set Track Exclusive (legacy)
+Kept for themes from before 1.5.0. Use groups instead. Ignored for tracks in a group.
 ```
 PUT /api/themes/{theme_id}/tracks/{track_name}/exclusive
 Content-Type: application/json
@@ -310,6 +327,84 @@ Resets all tracks to default settings.
 GET /api/themes/{theme_id}/tracks/{track_name}/audio
 ```
 Returns the audio file for browser preview.
+
+---
+
+## Theme Groups
+
+A group is a subfolder of the theme. Its tracks take turns: one at a time, never overlapping.
+
+### List Theme Groups
+```
+GET /api/themes/{theme_id}/groups
+```
+
+**Response:**
+```json
+{
+  "groups": [
+    {
+      "name": "Lute",
+      "settings": { "volume": 0.8, "presence": 0.5, "muted": false, "gap_min": 60, "gap_max": 240 },
+      "tracks": ["Lute/Lute song 1", "Lute/Lute song 2"]
+    }
+  ]
+}
+```
+
+### Update Theme Group
+```
+PUT /api/themes/{theme_id}/groups/{group}
+Content-Type: application/json
+
+{
+  "volume": 0.8,
+  "presence": 0.5,
+  "muted": false,
+  "gap_min": 60,
+  "gap_max": 240
+}
+```
+Any of the keys. `volume` and `presence` (0-1) scale every track in the group. `gap_min` and `gap_max` are seconds of rest after any track in the group finishes. `null` removes a setting.
+
+### Create Theme Group
+```
+POST /api/themes/{theme_id}/groups
+Content-Type: application/json
+
+{
+  "name": "Lute"
+}
+```
+Makes an empty group folder. Returns `201` with `{"name": ...}`.
+
+### Rename Theme Group
+```
+POST /api/themes/{theme_id}/groups/{group}/rename
+Content-Type: application/json
+
+{
+  "name": "Bard"
+}
+```
+Track keys follow in the theme's settings and presets.
+
+### Delete Theme Group
+```
+DELETE /api/themes/{theme_id}/groups/{group}
+```
+The group's audio files move back to the top of the theme and keep their settings. Audio files are never deleted.
+
+### Move Track
+```
+POST /api/themes/{theme_id}/tracks/{track_name}/move
+Content-Type: application/json
+
+{
+  "group": "Lute"
+}
+```
+Moves a track into a group (created if missing). `{"group": null}` moves it back to the top of the theme. `group` is required.
 
 ---
 

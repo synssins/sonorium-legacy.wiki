@@ -36,9 +36,10 @@ Then:
 
 ## First Run
 
-When you first start Sonorium, two starter themes are automatically installed:
+When you first start Sonorium, three starter themes are installed:
 - **Sleigh Ride** - Winter ambience with sleigh bells and horses
 - **Tavern** - Medieval inn with fireplace and pub atmosphere
+- **A Rainy Day... Or is it?**
 
 ### Playing Your First Theme
 
@@ -57,9 +58,9 @@ You should hear ambient audio playing through your selected speakers!
 ### Understanding What You Hear
 
 When playing the Tavern theme, notice:
-- The fireplace and pub chatter play constantly (continuous sounds)
-- The lute music comes and goes (sparse playback with exclusive mode)
-- Glass clinking and door sounds appear occasionally (sparse playback)
+- The fireplace and pub chatter play all the time (Background)
+- The lute songs are in a group, so they take turns and never overlap
+- Glass clinking and door sounds appear now and then (Intermittent)
 
 This variation is what makes Sonorium different from a simple audio loop.
 
@@ -68,21 +69,25 @@ This variation is what makes Sonorium different from a simple audio loop.
 ### Creating a Theme in the UI
 
 1. Go to the **Themes** page
-2. Click **New Theme**
-3. Enter a name for your theme (e.g., "Rain Storm")
-4. Optionally add a description, icon, and categories
-5. Click **Create**
-6. Your new theme appears—click **Edit** to add audio files
+2. Click **Create theme**
+3. Enter a name for your theme (for example "Rain Storm")
+4. The new theme opens in the Theme Editor
+5. Add a description and categories at the top if you want them
 
 ### Adding Audio Files to a Theme
 
-1. Edit the theme (click the pencil icon)
-2. In the Track Mixer section, click **Upload Tracks**
+1. Open the theme in the Theme Editor
+2. Use the upload area at the bottom of the editor
 3. Select one or more audio files (MP3, WAV, FLAC, or OGG)
-4. Files upload and appear in the track list
-5. Adjust track settings to control how each sound plays
+4. Files upload and appear in the track table
+5. Adjust each track's mode, volume and interval
+6. Click **Save Theme**
 
-All files in a theme can play together, blending into a single soundscape.
+All files in a theme can play together, blending into a single soundscape. A file added while the theme is playing joins the mix at once.
+
+### Groups
+
+A group is a folder inside the theme. Its tracks take turns: one plays at a time, never overlapping, with a random gap between them. Use it for sounds that shouldn't pile up, like thunder cracks or lute songs. Tracks in a group always play Intermittent, whole file, start to finish. Add one with **New group** in the Theme Editor, then drag tracks onto it. See [Track Settings](Track-Settings#groups) for details.
 
 ### Alternative: File System Access
 
@@ -103,44 +108,39 @@ After adding folders manually, click **Refresh** on the Themes page to detect th
 
 ## Configuration
 
-### Stream URL (Important!)
+### Stream URL
 
-By default, Sonorium uses `http://homeassistant.local:8008` for streaming. Many speakers (Google Cast, Sonos, Echo) cannot resolve this hostname.
-
-**Fix:** Change the stream URL to your Home Assistant's IP address:
+The default is `auto`: Sonorium finds the address speakers use to reach it. If a speaker can't connect, set it by hand:
 
 1. Go to **Settings** → **Add-ons** → **Sonorium** → **Configuration**
-2. Change `sonorium__stream_url` to `http://YOUR_HA_IP:8008`
-   - Example: `http://192.168.1.100:8008`
-3. Save and restart the addon
+2. Set `sonorium__stream_url` to `http://YOUR_HA_IP:8008`, for example `http://192.168.1.100:8008`
+3. Save and restart the add-on
 
 ### Other Settings
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `sonorium__stream_url` | `http://homeassistant.local:8008` | Base URL for audio streams—use your IP address |
+| `sonorium__stream_url` | `auto` | Address speakers use to reach Sonorium; set your IP address if a speaker can't connect |
 | `sonorium__path_audio` | `/media/sonorium` | Where theme folders are stored |
 | `sonorium__max_channels` | `6` | Maximum simultaneous audio channels |
 
 ## Understanding Playback Modes
 
-Sonorium has four ways tracks can play. Understanding these helps you create better soundscapes:
+Each track has a **mode**, a **volume** and an **interval**. There are four modes:
 
-| Mode | What It Does | Best For |
-|------|--------------|----------|
-| **Continuous** | Loops forever with smooth transitions | Background sounds (rain, wind, traffic hum) |
-| **Sparse** | Plays once, waits minutes, plays again | Short sounds (bird calls, thunder, door creaks) |
-| **Presence** | Fades in and out smoothly | Dynamic sounds (wind gusts, rain intensity, crowd murmur) |
-| **Auto** | Picks the best mode automatically | Most tracks—let Sonorium decide |
+- **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
+- **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
+- **Ebb & Flow:** fades in, plays a while, fades out, then stays quiet before coming back. *Interval* sets how much of the time it's heard. Distant traffic, a passing crowd.
+- **Auto:** picks for you. Under 15 seconds plays Intermittent, longer plays Ebb & Flow. At 100% *interval*, either plays as Background.
 
 ### Why This Matters
 
 A single rain recording playing on repeat sounds artificial. Real rain varies in intensity.
 
 With Sonorium:
-- Set steady rain to **Continuous** as a base layer
-- Set heavy rain bursts to **Presence mode at 40%**—they fade in and out like real downpours
-- Set thunder to **Sparse mode at 20%**—occasional rumbles, not constant
+- Set steady rain to **Background** as a base layer
+- Set heavy rain bursts to **Ebb & Flow at 40% Interval**: they fade in and out like real downpours
+- Put thunder cracks in a group so they take turns, with a gap of a few minutes
 
 The result: A rainstorm that breathes and changes, feeling like weather rather than a loop.
 
@@ -149,9 +149,10 @@ See [Track Settings](Track-Settings) for detailed explanations and examples.
 ## Mobile Access
 
 Sonorium works on phones and tablets:
-- The interface adapts to smaller screens
-- Track controls stack vertically for easy editing
-- Tap outside the menu to close it on mobile
+- A top bar with the menu button is always there
+- The menu opens downward and closes when you pick a page or tap the button again
+- Cards fill the screen width and nothing scrolls sideways
+- The **?** in the top bar explains the page you're on
 
 ## Next Steps
 
@@ -163,7 +164,7 @@ Sonorium works on phones and tablets:
 ## Quick Tips
 
 - **Single-file themes work great!** A folder with just `rain.mp3` will loop with smooth crossfading
-- **Use Presence mode for variation**—sounds that fade in and out feel more natural
+- **Use Ebb & Flow for variation**: sounds that fade in and out feel more natural
 - **Star your favorites** for quick access from the Themes page
 - **Presets travel with themes**—they're included when you export
-- **Gapless means no crossfade**—only use it for audio files specifically designed to loop perfectly
+- **Gapless means no crossfade**: only use it for audio files specifically designed to loop perfectly
