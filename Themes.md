@@ -59,7 +59,7 @@ A group is a folder inside the theme. It belongs to its section and plays that s
 
 - **Background groups are Merry-go-round:** one file plays, then crossfades into another picked at random, never the same one twice in a row. Crossfade sets the overlap. One file crossfades into itself. Use 3 or more files of the same scene for a bed that never repeats the same way.
 - **Intermittent groups take turns:** only one plays at a time, never overlapping, with a random gap between them. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
-- **Ebb & Flow groups play every file at once:** each rising and falling on its own. With the group's Pause between plays on, the files pause at staggered times and at least one is always playing.
+- **Ebb & Flow groups play every file at once:** each moving between its own minimum and maximum volume. With the group's Pause between plays on, the files pause at staggered times and at least one is always playing.
 
 Make a group with the section's **New group**, then drag tracks onto it or use a track's ⋯ menu. **Deleting a group** keeps its files; they move back into its section. On disk, a group is a subfolder of the theme folder. See [Track Settings](Track-Settings#groups) for more.
 
@@ -112,7 +112,7 @@ The best themes combine different types of sounds:
 | Layer Type | Description | Examples | Typical Settings |
 |------------|-------------|----------|------------------|
 | **Base Layer** | Constant background that establishes the space | Room tone, steady rain, ocean waves, crowd murmur | Background |
-| **Dynamic Layer** | Sounds that rise and fall | Wind gusts, bird chorus, surf | Ebb & Flow, with Duration and Rise to taste |
+| **Dynamic Layer** | Sounds whose volume changes | Wind gusts, bird chorus, surf | Ebb & Flow, with Duration and Rise to taste |
 | **Accent Layer** | Brief sounds that add interest | Thunder claps, bird calls, door sounds | Intermittent, 10-40% Interval |
 | **Feature Layer** | Optional standout elements | Music, voices, distinctive sounds | Often a group, so they take turns |
 
@@ -122,7 +122,7 @@ The best themes combine different types of sounds:
 - `forest_ambience.mp3` - General background hum of forest
 - `stream_flowing.mp3` - Nearby water sounds
 
-**Dynamic layers (rise and fall):**
+**Dynamic layers (volume changes):**
 - `bird_chorus.mp3` - Birds singing, swelling and fading (Ebb & Flow)
 - `wind_leaves.mp3` - Wind through trees, in gusts (Ebb & Flow, Rise toward Sudden)
 

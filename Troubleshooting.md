@@ -145,7 +145,7 @@ The speaker button left of a channel's Volume slider mutes the speakers: the sou
 **Symptoms:** Same sounds playing over and over, mix feels artificial
 
 **Fixes:**
-- Set tracks to **Ebb & Flow** so they rise and fall instead of playing at one level
+- Set tracks to **Ebb & Flow** so their volume changes instead of staying at one level
 - Lower an Intermittent track's **Interval** so it isn't heard as often
 - Set short files to **Intermittent** (play once, wait, repeat)
 - Add more variation (multiple thunder sounds, different bird calls)
@@ -188,11 +188,11 @@ Tracks in one group never overlap. Tracks in different groups don't wait for eac
 
 ### Ebb & Flow Hardly Changes
 
-An Ebb & Flow track is always heard; its level rises and falls between the two knobs of its Volume slider.
+An Ebb & Flow track is always heard; its volume moves at random between the minimum and maximum set on its Volume slider.
 
 **Check:**
-- The two knobs are far enough apart. Close together, the level hardly moves
-- **Duration**: shorter rises and falls are easier to hear
+- The minimum and maximum are far enough apart. Close together, the volume hardly changes
+- **Duration**: shorter means the volume changes more often
 - The track is in the **Ebb & Flow** section, not **Background**. A track in a group plays its group's way
 - For a sound that comes and goes, turn on **Pause between plays** in the track's ⋯ menu
 - Track isn't muted

@@ -19,7 +19,7 @@ Every track has a **mode**, and the mode decides which **section** of the editor
 | **Unassigned** | Nothing. It is stored in the theme but not played. | New uploads, waiting to be sorted |
 | **Background** | Plays all the time, on a smooth loop | Steady rain, a fire, room tone |
 | **Intermittent** | Plays once, goes quiet for a while, then plays again | A bird call, a thunder crack, a door |
-| **Ebb & Flow** | Plays all the time, but its volume keeps rising and falling | Wind, surf, rain that gusts |
+| **Ebb & Flow** | Plays all the time, moving at random between a minimum and maximum volume | Wind, surf, rain that gusts |
 
 To change how a track plays, change its **Mode**, or drag it into another section. The track moves to that section straight away.
 
@@ -95,22 +95,34 @@ Each wait is varied by up to 30% either way, so a track doesn't play on a fixed 
 
 ## Ebb & Flow
 
-**What it does:** the track is always playing, but its volume never stays put. It drifts up and down between two levels, like someone slowly turning a dimmer switch, and never the same way twice.
+Tracks can be configured with a minimum and maximum volume, and will automatically move to any value between those two limits randomly for a period of time. This interval is controlled by the Duration and Rise sliders.
 
-**Use it for:** sounds that should feel alive: wind, surf, a bird chorus, rain that gets heavier and lighter.
+Duration increases or decreases the amount of time the track is at a value, while the Rise increases or decreases the speed at which the track reaches that value.
+
+**Example:** An audio file for a steady wind will become monotonous at a single volume for long periods of time. Real wind usually fluctuates. On a breezy day, you will get steady breezes and intermittent gusts of wind.
+
+**A steady breeze:** a narrow volume range, a longer Duration, and a Gradual Rise. The wind stays near one level and drifts slowly between values.
+
+![A breeze, configured](images/ebb-flow-breeze.png)
+
+**Gusts of wind:** a wide volume range, a shorter Duration, and a Sudden Rise. The wind jumps up quickly, holds briefly, and drops back.
+
+![A gust, configured](images/ebb-flow-gust.png)
+
+Two copies of the same wind recording, one set as a breeze and one as gusts, give you both on the same breezy day.
 
 **Settings:**
-- **Volume:** this slider has two knobs. The track's level moves between them. Knobs far apart give big swells; knobs close together give a gentle wobble.
-- **Duration:** how long each rise or fall takes, from **Shorter** to **Longer**. Longer is slow, like waves rolling in. Shorter changes more often.
+- **Volume:** the slider has two knobs: the left one is the minimum volume, the right one the maximum.
+- **Duration:** on the track's row, from **Shorter** to **Longer**.
 
 In the track's ⋯ menu:
-- **Rise:** how quickly the level climbs. **Gradual** rises as smoothly as it falls. **Sudden** jumps up fast and eases back down, like a gust of wind or a wave hitting rocks.
-- **Pause between plays:** off, the file loops and is always heard. On, the track plays the file once (still rising and falling), fades out at the end, and goes quiet before it comes back. Rain on a tin roof that comes and goes is a good example.
+- **Rise:** from **Gradual** to **Sudden**.
+- **Pause between plays:** off, the file loops and is always heard. On, the track plays the file once, fades out at the end, and goes quiet before it comes back. Rain on a tin roof that comes and goes is a good example.
 - **Pause:** when Pause between plays is on, how long the track stays quiet, in seconds. Each pause is picked at random between the two numbers (600 is 10 minutes). It also staggers when tracks first start, so they don't all begin at once.
 
 ### Ebb & Flow groups
 
-**What it does:** every file in the group plays at once, each rising and falling on its own. Each file keeps its own settings; the group's **Volume** and **Duration** turn them all down together.
+**What it does:** every file in the group plays at once, each moving between its own minimum and maximum volume. Each file keeps its own settings; the group's **Volume** and **Duration** turn them all down together.
 
 **Pause between plays** (under the group's name): on, every file in the group pauses between plays, at staggered times, so at least one is always playing. The group as a whole is never silent. Off, each file follows its own Pause between plays setting, so you can keep one file always playing and let the others come and go.
 

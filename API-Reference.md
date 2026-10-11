@@ -500,7 +500,7 @@ A group is a subfolder of the theme. Its `mode` sets how it plays:
 |---|---|---|
 | `intermittent` | Intermittent group (Intermittent section) | Default (also when missing or unknown). One track at a time, with the gap between them. |
 | `merry_go_round` | Merry-go-round (Background section) | A continuous bed: each file crossfades into the next, picked at random. `crossfade` sets the overlap. |
-| `ebb_flow` | Ebb & Flow group (Ebb & Flow section) | Every file plays at once, each rising and falling on its own. |
+| `ebb_flow` | Ebb & Flow group (Ebb & Flow section) | Every file plays at once, each between its own minimum and maximum volume. |
 
 Intrusion groups are retired: themes are converted once when 1.6.1 loads them, and the API no longer accepts `"intrusion"`.
 

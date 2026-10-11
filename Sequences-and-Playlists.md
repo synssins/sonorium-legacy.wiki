@@ -82,7 +82,7 @@ In a sequence, a preset's **⋯ › Advanced…** has a **While playing** tab: t
 - **While playing:** changes how tracks play while this step plays, for this sequence only. The same controls as the Theme Editor. A value you change shows in green; anything you don't change follows the preset.
 - **Revert changes:** puts back the settings as they were when Save was last pressed: for one track or group in its ⋯ menu, or for everything at the top of the list. A value set back to the preset's follows the preset again.
 - **Coming in / Leaving:** how tracks change as the step starts and ends (see Advanced transitions).
-- **Rise:** in an Ebb & Flow track's ⋯ menu: how fast it rises. Gradual rises as smoothly as it falls. Sudden jumps up quickly and eases back down, like gusts of wind or waves on rocks. *Duration* sets how long each rise and fall takes. A group can set the same Rise for every file.
+- **Rise:** in an Ebb & Flow track's ⋯ menu. Duration increases or decreases the amount of time the track is at a value, while the Rise increases or decreases the speed at which the track reaches that value. A group can set the same Rise for every file.
 
 ### Advanced transitions
 
