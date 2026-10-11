@@ -88,7 +88,7 @@ A channel is one stream of sound. It plays one theme (or one playlist) on the sp
 
 The window has two halves. On the left: the channel's name, what it plays, and its volume. On the right: the speakers it plays on.
 
-**2:** Click the **Channel name** box and type a name, for example "Office". If you leave it empty, Sonorium names the channel after its theme and speakers.
+**2:** Click the **Channel name** box and type a name, for example "Office". If you leave it empty, Sonorium names it "Channel" followed by a number, for example "Channel 1".
 
 Under **Plays**, **Theme** is already selected. Leave it there for this guide. (**Playlist** plays several themes one after another; see [Sequences and Playlists](Sequences-and-Playlists).)
 
