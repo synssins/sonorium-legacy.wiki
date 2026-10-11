@@ -45,10 +45,8 @@ The speaker button left of a channel's Volume slider mutes the speakers: the sou
 ### New Speaker Not Showing
 
 **Fix:**
-1. Verify the speaker appears in Home Assistant as a `media_player` entity
-   - Check **Developer Tools** → **States** → filter by `media_player`
-2. Go to Sonorium **Settings** → **Speakers**
-3. Click **Refresh Speakers**
+1. In the Home Assistant app: check the speaker is a `media_player` in Home Assistant (**Developer Tools** → **States**, filter by `media_player`). Sonorium lists Home Assistant's speakers by itself.
+2. In the Docker version: go to **Settings** → **Speakers** and click **Rescan network**, or add the speaker by its address with **Add speaker** (see [Speakers](Speakers#how-to-add-a-speaker-by-its-address)).
 
 ### Speaker Was Working Before
 
@@ -58,31 +56,13 @@ The speaker button left of a channel's Volume slider mutes the speakers: the sou
 - Sonorium hasn't disabled the speaker (Settings → Speakers)
 - Home Assistant integration for that speaker is working
 
-### Google Cast Device Not Playing (v1.2.66+)
+### Google Cast Device Not Playing
 
-**Symptom:** Cast device shows in Sonorium, volume control works, but no audio plays.
+**Symptom:** the Cast device is listed and its volume changes, but no sound plays.
 
-**Causes and fixes:**
-
-1. **Cross-VLAN setup:**
-   - v1.2.66+ automatically falls back to HA's `media_player.play_media` when IP can't be discovered
-   - Check addon logs for "Using HA API fallback" message
-   - If you see this message and still no audio, the stream URL may not be reachable from the Cast device's network
-
-2. **Stream URL not reachable:**
-   - The Cast device needs to access the stream URL (e.g., `http://192.168.1.100:8008/stream/channel1`)
-   - If Cast is on a different VLAN, ensure routing allows Cast to reach the HA server on port 8008
-   - Test by trying to access the stream URL from a device on the same network as the Cast
-
-3. **mDNS not working:**
-   - Sonorium tries mDNS discovery, but this won't work across VLANs
-   - The HA API fallback (v1.2.66+) solves this—no mDNS needed
-
-**Troubleshooting steps:**
-1. Check addon logs for Cast-related messages
-2. Verify HA can control the Cast device (change volume in HA)
-3. If volume works but audio doesn't, the issue is stream accessibility
-4. Ensure firewall/router allows Cast device to reach HA port 8008
+- The Cast device must be able to reach Sonorium's stream address (for example `http://192.168.1.100:8008/stream/channel1`). A Cast device on a separate network (a guest Wi-Fi or another VLAN) often can't: allow it to reach the computer running Sonorium on port 8008.
+- When Sonorium can't find the Cast device's address itself, it asks Home Assistant to play the stream instead. The log then says "Using HA API fallback".
+- Test from a phone or laptop on the same network as the Cast device: open the stream address in a browser. If it doesn't play there, the speaker can't reach it either.
 
 ---
 
@@ -114,7 +94,6 @@ The speaker button left of a channel's Volume slider mutes the speakers: the sou
 
 **Check:**
 - In the Theme Editor, click **Save Theme**; **Cancel** reverts unsaved changes
-- On Settings pages, click **Save** in the top bar
 - Ensure the addon has write permissions to the media folder
 - Disk isn't full
 - Check addon logs for permission errors
@@ -136,9 +115,9 @@ The speaker button left of a channel's Volume slider mutes the speakers: the sou
 **Cause:** Audio file doesn't loop cleanly, and Gapless mode is enabled.
 
 **Fixes:**
-- Disable **Gapless** for that track (allows crossfade blending)
-- Edit the audio file to create a clean loop point
-- Increase crossfade duration (Settings → Audio)
+- Turn off **Gapless** for that track, so Sonorium blends the end into the start
+- Or set **Fade in** and **Fade out** on the file (the track's ⋯ menu)
+- Or edit the audio file so it loops cleanly
 
 ### Tracks Sound Repetitive
 
@@ -169,9 +148,9 @@ Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Inter
 
 **Understand the timing:**
 - 100% Interval = ~3 minute gap between plays
-- 50% Interval = ~15 minute gap
+- 50% Interval = ~16 minute gap
 - 10% Interval = ~27 minute gap
-- Actual timing varies by ±30% for natural feel
+- Each wait varies by up to 30% either way
 
 **For tracks in a group:**
 - The group's **Gap** sets the wait after any of its tracks finishes. Raise it to space them out.
@@ -212,28 +191,17 @@ Set **Fade in** and **Fade out** (seconds) in the track's ⋯ menu. They apply e
 
 ## Playback Issues
 
-### "Failed to Load Theme Stream"
+### "Failed to load theme stream" or "Failed to play theme"
 
-**Cause:** Theme lookup failed, often due to ID mismatch after renaming.
-
-**Fix:**
-1. Refresh themes (click Refresh on Themes page)
-2. Try selecting the theme again
-3. If persists, check addon logs for details
-
-### "Failed to Play Theme"
-
-**Cause:** Streaming endpoint error.
-
-**Fixes:**
-- Verify stream URL is correct (uses IP address)
-- Check addon logs for specific error
-- Restart the addon
+These show when the browser can't play a theme's preview.
+1. Click **⋯** in the top right of the Themes page, then **Refresh**, and try again.
+2. Check the log (**Settings → Logs**) for the error.
+3. If it keeps happening, restart Sonorium.
 
 ### Sequence or Playlist Doesn't Move On
 
-- A sequence or playlist set on a stopped channel starts when the channel plays.
-- The **Now** line under the channel's fields shows the step or entry playing and when the next one starts. **Next** skips ahead.
+- A sequence or playlist set on a stopped channel starts when the channel plays, or when you listen to it in the browser.
+- The line under the channel's boxes shows the step or entry playing and, while it plays, when the next one starts. **Next** skips ahead.
 - Picking a preset by hand stops a running sequence. Picking a theme by hand stops a playlist.
 - A sequence with **Stop** at the end stays on its last preset.
 - A playlist without **Repeat** stops the channel after the last entry.
@@ -308,23 +276,15 @@ On a phone:
 2. Click the **Logs** tab
 3. Look for error messages (usually highlighted)
 
-### Common Log Messages
+In the Docker version, and in the app itself, **Settings → Logs** shows the same messages, with search, filters, copy and download.
 
-**Normal (no action needed):**
-- `Loaded theme "X" with Y audio files`
-- `Channel N: Started generator thread`
-- `Client connected`
-- `Speaker added to channel`
+### Messages worth knowing
 
-**Warnings (may need attention):**
-- `Audio path does not exist` - Check your path configuration
-- `No theme folders found` - Add themes to `/media/sonorium/`
-- `Speaker unavailable` - Speaker is offline or disconnected
-
-**Errors (action needed):**
-- `KeyError: 'theme_id'` - Theme lookup failed, try refreshing themes
-- `Permission denied` - File permission issues with media folder
-- `Stream URL resolution failed` - Change to IP address
+- `Sonorium 1.6.1 (Docker) ready: 6 themes, 50 speakers detected, 1 channels, MQTT connected`: Sonorium started; the numbers show what it found.
+- `Theme refresh complete: N themes loaded`: the themes were read again (after an upload, an import or **Refresh**).
+- `Channel N: Client connected` / `Client disconnected`: a speaker or a browser started or stopped listening to channel N.
+- `Using HA API fallback`: Sonorium couldn't reach a Cast device directly and asked Home Assistant to play to it.
+- Lines starting `Playback:` describe what a channel is doing: sequence steps, tracks fading in or out, mix level changes.
 
 ---
 
