@@ -22,7 +22,7 @@ Sonorium only uses the speakers you turn on. A speaker that is turned off never 
 
 Open it from **Settings → Speakers** in the menu on the left.
 
-![The Speakers page](images/speakers-page.png)
+![The Speakers page](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/speakers-page.png)
 
 - **A: Search:** finds speakers by name.
 - **B: All, Home Assistant, Discovered, Manual:** shows only the speakers from one source.
@@ -32,7 +32,7 @@ Open it from **Settings → Speakers** in the menu on the left.
 
 Speakers are grouped by floor and area. Each group's header says how many of its speakers are turned on.
 
-![One speaker's row](images/speakers-row.png)
+![One speaker's row](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/speakers-row.png)
 
 - **F:** filled in when the speaker is online and can be reached.
 - **G: Name:** click it to rename the speaker in Sonorium. The name in Home Assistant doesn't change.
@@ -50,7 +50,7 @@ Every change on this page is saved straight away.
 
 ## The speaker's ⋯ menu
 
-![The speaker's menu](images/speakers-menu.png)
+![The speaker's menu](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/speakers-menu.png)
 
 **1:** Click **⋯** on the speaker's row.
 
@@ -65,7 +65,7 @@ Every change on this page is saved straight away.
 
 In the Docker version, a speaker Sonorium doesn't find on its own (for example on another part of your network) can be added by its address. On the **Speakers** page, click **Add speaker** (**E** above).
 
-![Add a speaker](images/speakers-add.png)
+![Add a speaker](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/speakers-add.png)
 
 - **A: Address:** the speaker's IP address or network name.
 - **B: Port:** leave it on **Auto** unless you know the speaker uses a different one.
@@ -83,17 +83,17 @@ A speaker group is a saved set of speakers, for example "Downstairs" or "Whole h
 
 ### How to make a speaker group
 
-![Steps 1 and 2](images/groups-1.png)
+![Steps 1 and 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/groups-1.png)
 
 **1:** On the **Channels** page, click **Settings** in the menu on the left. The menu opens to show the settings pages.
 
 **2:** Click **Speaker Groups**.
 
-![Step 3](images/groups-2.png)
+![Step 3](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/groups-2.png)
 
 **3:** Click **Add group** in the top right. The **Add group** window opens.
 
-![Steps 4, 5 and 6](images/groups-3.png)
+![Steps 4, 5 and 6](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/groups-3.png)
 
 **4:** Type a name for the group.
 

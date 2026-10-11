@@ -45,13 +45,13 @@ Sonorium opens on the **Channels** page, so every part starts there. The theme u
 
 Sonorium finds the speakers in your home (from Home Assistant, and on your network in the Docker version), but it only uses the ones you turn on. A speaker that is turned off never shows up when you build a channel, so this is the first thing to set up.
 
-![Open Settings, then Speakers](images/getting-started-speakers-1.png)
+![Open Settings, then Speakers](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-speakers-1.png)
 
 **1:** On the **Channels** page, click **Settings** in the menu on the left. The menu opens to show the settings pages.
 
 **2:** Click **Speakers**.
 
-![Find the speaker and turn it on](images/getting-started-speakers-2.png)
+![Find the speaker and turn it on](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-speakers-2.png)
 
 The **Speakers** page lists every speaker Sonorium knows about, grouped by floor and area (for example "Ground Level · Office"). Each row shows:
 
@@ -68,7 +68,7 @@ The **Speakers** page lists every speaker Sonorium knows about, grouped by floor
 
 **4:** Click the **Use** switch on the speaker's row to turn it on.
 
-![The speaker is turned on](images/getting-started-speakers-3.png)
+![The speaker is turned on](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-speakers-3.png)
 
 The switch is now on, and the count at the top of the area (here "3 of 4 on") goes up by one. The speaker is saved straight away; there is no Save button on this page.
 
@@ -80,11 +80,11 @@ If a speaker you expect isn't listed, click **Rescan network** to search again, 
 
 A channel is one stream of sound. It plays one theme (or one playlist) on the speakers you give it. You can have several channels at once, for example one for the office and one for the living room, each playing something different.
 
-![Click New Channel](images/getting-started-channel-1.png)
+![Click New Channel](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-channel-1.png)
 
 **1:** On the **Channels** page, click **New Channel** in the top right. The **New Channel** window opens.
 
-![Name the channel](images/getting-started-channel-2.png)
+![Name the channel](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-channel-2.png)
 
 The window has two halves. On the left: the channel's name, what it plays, and its volume. On the right: the speakers it plays on.
 
@@ -100,7 +100,7 @@ Keep the window open for the next part.
 
 The right half of the **New Channel** window lists the speakers you turned on in [Enabling speakers](#enabling-speakers), grouped by floor and area.
 
-![Find and tick the speaker](images/getting-started-assign-1.png)
+![Find and tick the speaker](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-assign-1.png)
 
 **3:** Click the **Search speakers** box and type part of the speaker's name, for example "Office".
 
@@ -116,11 +116,11 @@ Keep the window open for the next part.
 
 A theme is the sound itself: a set of recordings Sonorium mixes together, such as rain, wind and thunder.
 
-![Pick the theme](images/getting-started-theme-1.png)
+![Pick the theme](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-theme-1.png)
 
 **5:** In the list of themes on the left, click **A Rainy Day... Or is it?**. The theme's name appears above the list, and a **Theme preset** box appears below it.
 
-![Choose no preset, or the default preset](images/getting-started-theme-2.png)
+![Choose no preset, or the default preset](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-theme-2.png)
 
 A preset is a saved version of the theme's mix: for example, the same storm with the thunder turned off, or with the rain louder. A theme can have several presets.
 
@@ -132,11 +132,11 @@ A preset is a saved version of the theme's mix: for example, the same storm with
 
 Presets marked with the sequence icon (a square, a triangle and a circle), such as **Storm builds**, are sequences: they play several presets one after another. See [Sequences and Playlists](Sequences-and-Playlists).
 
-![Create the channel](images/getting-started-theme-3.png)
+![Create the channel](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-theme-3.png)
 
 **8:** Click **Create Channel**. The window closes and the new channel appears on the **Channels** page.
 
-![Play the channel](images/getting-started-theme-4.png)
+![Play the channel](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/getting-started-theme-4.png)
 
 **9:** Click **Play**. Sonorium starts the theme on the channel's speakers. It fades in over a few seconds rather than starting at full volume.
 

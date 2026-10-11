@@ -103,11 +103,11 @@ Duration increases or decreases the amount of time the track is at a value, whil
 
 **A steady breeze:** a narrow volume range, a longer Duration, and a Gradual Rise. The wind stays near one level and drifts slowly between values.
 
-![A breeze, configured](images/ebb-flow-breeze.png)
+![A breeze, configured](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/ebb-flow-breeze.png)
 
 **Gusts of wind:** a wide volume range, a shorter Duration, and a Sudden Rise. The wind jumps up quickly, holds briefly, and drops back.
 
-![A gust, configured](images/ebb-flow-gust.png)
+![A gust, configured](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/ebb-flow-gust.png)
 
 Two copies of the same wind recording, one set as a breeze and one as gusts, give you both on the same breezy day.
 

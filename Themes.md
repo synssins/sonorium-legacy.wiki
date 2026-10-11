@@ -17,15 +17,15 @@ Sonorium comes with three themes: **Sleigh Ride**, **Tavern** and **A Rainy Day.
 
 ## How to create a theme
 
-![Step 1](images/make-sequence-1.png)
+![Step 1](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/make-sequence-1.png)
 
 **1:** On the **Channels** page, click **Themes** in the menu on the left.
 
-![Step 2](images/create-theme-2.png)
+![Step 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/create-theme-2.png)
 
 **2:** Click **Create theme** in the top right. A small box opens under the button.
 
-![Steps 3 and 4](images/create-theme-3.png)
+![Steps 3 and 4](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/create-theme-3.png)
 
 **3:** Type a name for the theme, for example "Forest Morning".
 
@@ -39,7 +39,7 @@ If a category is selected on the Themes page when you create the theme, the new 
 
 In the Theme Editor:
 
-![Steps 1 and 2](images/theme-upload.png)
+![Steps 1 and 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-upload.png)
 
 **1:** Click **Upload**, above the list of tracks. A menu opens.
 
@@ -57,7 +57,7 @@ A file added while the theme is playing joins the mix at once, and starts playin
 
 ## The Themes page
 
-![The Themes page](images/themes-page.png)
+![The Themes page](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-page.png)
 
 - **A: Search:** finds themes by name or description.
 - **B: Categories:** shows only the themes in one category. **★ Favorites** shows the themes you starred; **All** shows everything. The number on each is how many themes it holds.
@@ -76,7 +76,7 @@ A file added while the theme is playing joins the mix at once, and starts playin
 
 The Theme Editor is where a theme's name, sound files and presets are set. Open it with **Edit** on the theme's card.
 
-![The top of the Theme Editor](images/theme-editor-top.png)
+![The top of the Theme Editor](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-editor-top.png)
 
 - **A: Icon:** the picture shown for the theme. Click it to pick another.
 - **B: Name:** the theme's name as Sonorium shows it. The folder on disk keeps its own name.
@@ -90,7 +90,7 @@ The Theme Editor is where a theme's name, sound files and presets are set. Open 
 - **J: ?:** the editor's help.
 - **K: ⋯:** **Export theme**.
 
-![A section of the track list](images/theme-editor-sections.png)
+![A section of the track list](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-editor-sections.png)
 
 The track list is split into sections by playback mode: **Unassigned** (does not play until assigned to a mode), **Background**, **Intermittent** and **Ebb & Flow**. Every section is always shown, even empty. Each mode and its settings are explained in [Track Settings](Track-Settings).
 
@@ -99,7 +99,7 @@ The track list is split into sections by playback mode: **Unassigned** (does not
 - **N: Mute:** turns the track off without losing its settings.
 - **O: ⋯ on a track:** **Fade in** and **Fade out**, the mode's own settings, **Move to**, **New group** and **Reset track**.
 
-![The bottom of the Theme Editor](images/theme-editor-footer.png)
+![The bottom of the Theme Editor](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/theme-editor-footer.png)
 
 - **P: Preset:** the preset you are editing. **Current settings** is the theme with no preset. Picking a preset loads it.
 - **Q: ⋯:** **Rename**, **Set as default**, **Import**, **Export** and **Delete** for presets (see [Presets](Presets)).
@@ -116,15 +116,15 @@ The track list is split into sections by playback mode: **Unassigned** (does not
 
 A theme can use a sound file from another theme without copying it, like rain over a campsite or a storm over a tavern. The file stays in its own theme; this theme plays it from there.
 
-![Step 1](images/link-1.png)
+![Step 1](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/link-1.png)
 
 **1:** In the Theme Editor, click **Add from another theme**. A window lists your other themes.
 
-![Step 2](images/link-2.png)
+![Step 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/link-2.png)
 
 **2:** Click the theme that holds the file you want. Its files are listed.
 
-![Steps 3, 4 and 5](images/link-3.png)
+![Steps 3, 4 and 5](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/link-3.png)
 
 **3:** Click ▶ to listen to a file in this browser.
 
@@ -144,7 +144,7 @@ The files are added to **Unassigned**, muted, so the theme sounds the same as be
 
 ## Categories
 
-![Manage categories and import](images/themes-menu.png)
+![Manage categories and import](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-menu.png)
 
 **1:** On the **Themes** page, click **⋯** in the top right.
 
@@ -158,7 +158,7 @@ To put a theme in a category, type the category's name in the theme's **Categori
 
 **Export:** saves a theme as a zip file, with its sound files, settings, presets and sequences, to back it up or share it.
 
-![Export a theme](images/themes-export.png)
+![Export a theme](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/themes-export.png)
 
 **1:** On the **Themes** page, click **⋯** on the theme's card.
 

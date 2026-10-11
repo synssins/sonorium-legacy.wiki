@@ -24,21 +24,21 @@ A preset does **not** save the theme's name, categories or icon, a group's mode 
 
 ## How to create a preset
 
-![Step 1](images/make-sequence-1.png)
+![Step 1](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/make-sequence-1.png)
 
 **1:** On the **Channels** page, click **Themes** in the menu on the left.
 
-![Step 2](images/make-sequence-2.png)
+![Step 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/make-sequence-2.png)
 
 **2:** On the theme's card, click **Edit**.
 
-![Steps 3, 4 and 7](images/preset-create-1.png)
+![Steps 3, 4 and 7](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/preset-create-1.png)
 
 **3:** Set up the mix the way you want it: volumes, modes, mutes and so on.
 
 **4:** Click **New**, at the bottom of the window. A small box opens.
 
-![Steps 5 and 6](images/preset-create-2.png)
+![Steps 5 and 6](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/preset-create-2.png)
 
 **5:** Type a name for the preset, for example "Calm Evening".
 
@@ -52,13 +52,13 @@ The preset is now in the **Preset** box of every channel playing this theme, and
 
 ## How to change a preset
 
-![Steps 1 and 2](images/preset-pick.png)
+![Steps 1 and 2](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/preset-pick.png)
 
 **1:** In the Theme Editor, click the **Preset** box at the bottom of the window. The list shows **Current settings** (the theme with no preset), then the presets, then the sequences.
 
 **2:** Click the preset. Its settings are loaded into the editor.
 
-![Steps 3, 4 and 5](images/preset-update.png)
+![Steps 3, 4 and 5](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/preset-update.png)
 
 **3:** Make your changes.
 
@@ -80,7 +80,7 @@ To make a preset the default, open the **Preset** box in the Theme Editor and cl
 
 ## The presets ⋯ menu
 
-![The presets menu](images/preset-menu.png)
+![The presets menu](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/preset-menu.png)
 
 **1:** With a preset loaded, click **⋯** next to the **Preset** box.
 
@@ -96,7 +96,7 @@ Exporting a whole theme (see [Themes](Themes#exporting-and-importing)) includes 
 
 ## How to pick a preset on a channel
 
-![Pick a preset on a channel](images/preset-channel.png)
+![Pick a preset on a channel](https://raw.githubusercontent.com/wiki/synssins/sonorium/images/preset-channel.png)
 
 **1:** On the **Channels** page, click the channel's **Preset** box.
 
