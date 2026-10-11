@@ -45,9 +45,11 @@ GET /api/status
 
 ---
 
-## Sessions (Channels)
+## Channels (`/api/sessions`)
 
-### List All Sessions
+The channels you create on the Channels page. (Inside Sonorium a channel is called a session, hence the path.)
+
+### List All Channels
 ```
 GET /api/sessions
 ```
@@ -68,7 +70,7 @@ GET /api/sessions
 ]
 ```
 
-### Create Session
+### Create Channel
 ```
 POST /api/sessions
 Content-Type: application/json
@@ -80,12 +82,12 @@ Content-Type: application/json
 }
 ```
 
-### Get Session
+### Get Channel
 ```
 GET /api/sessions/{session_id}
 ```
 
-### Update Session
+### Update Channel
 ```
 PUT /api/sessions/{session_id}
 Content-Type: application/json
@@ -98,22 +100,22 @@ Content-Type: application/json
 }
 ```
 
-### Delete Session
+### Delete Channel
 ```
 DELETE /api/sessions/{session_id}
 ```
 
-### Play Session
+### Play Channel
 ```
 POST /api/sessions/{session_id}/play
 ```
 
-### Stop Session
+### Stop Channel
 ```
 POST /api/sessions/{session_id}/stop
 ```
 
-### Set Session Volume
+### Set Channel Volume
 ```
 POST /api/sessions/{session_id}/volume
 Content-Type: application/json
@@ -252,9 +254,11 @@ The full detail is in [docs/PLAYBACK.md](https://github.com/synssins/sonorium/bl
 
 ---
 
-## Channels
+## Audio streams (`/api/channels`)
 
-### List All Channels
+Each playing channel streams its sound through one of a fixed number of audio streams (6 by default). This lists them.
+
+### List all audio streams
 ```
 GET /api/channels
 ```
@@ -784,7 +788,7 @@ DELETE /api/speaker-groups/{group_id}
 
 ## Home Assistant Automation Examples
 
-### Start a Session
+### Start a Channel
 ```yaml
 service: rest_command.sonorium_play
 data:

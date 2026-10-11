@@ -2,9 +2,9 @@
 
 Lovelace card configurations for controlling Sonorium from your Home Assistant dashboard.
 
-## Basic Session Control Card
+## Basic Channel Control Card
 
-A simple card to control a single session. Replace `bedroom` with your session name.
+A simple card to control a single channel. Replace `bedroom` with your channel name.
 
 ```yaml
 type: entities
@@ -27,7 +27,7 @@ entities:
 
 ## Global Control Card
 
-Control any session from a single card using the global entities.
+Control any channel from a single card using the global entities.
 
 ```yaml
 type: entities
@@ -77,7 +77,7 @@ cards:
 
 ## Multi-Room Overview
 
-See all sessions at a glance with a glance card.
+See all channels at a glance with a glance card.
 
 ```yaml
 type: glance
@@ -139,7 +139,7 @@ cards:
 
 ## Conditional Card
 
-Show controls only when a session is playing.
+Show controls only when a channel is playing.
 
 ```yaml
 type: conditional
@@ -200,9 +200,9 @@ cards:
 
 ---
 
-## Grid Layout for Multiple Sessions
+## Grid Layout for Multiple Channels
 
-A grid layout showing all sessions with play buttons and volume.
+A grid layout showing all channels with play buttons and volume.
 
 ```yaml
 type: grid
@@ -248,16 +248,16 @@ cards:
 
 1. Go to **Developer Tools > States** in Home Assistant
 2. Filter by "sonorium" to see all entities
-3. Note the exact entity IDs for your sessions
+3. Note the exact entity IDs for your channels
 
 ### Entity ID Format
 
-Session names are converted to entity IDs:
+Channel names are converted to entity IDs:
 - Spaces become underscores
 - Names are lowercased
 - Special characters are removed
 
-| Session Name | Entity Prefix |
+| Channel Name | Entity Prefix |
 |--------------|---------------|
 | Bedroom | `sonorium_bedroom` |
 | Master Bedroom | `sonorium_master_bedroom` |
@@ -266,4 +266,4 @@ Session names are converted to entity IDs:
 
 ### Updating Entity Names
 
-If you rename a session in Sonorium, the old entities will become unavailable and new ones will be created. You may need to update your dashboard cards with the new entity IDs.
+If you rename a channel in Sonorium, the old entities will become unavailable and new ones will be created. You may need to update your dashboard cards with the new entity IDs.

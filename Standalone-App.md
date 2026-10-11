@@ -28,7 +28,7 @@ No installation required—it's a single portable executable.
 On first launch:
 1. Windows may show a SmartScreen warning (click "More info" → "Run anyway")
 2. The app creates folders next to the executable:
-   - `config/` - Settings and saved sessions
+   - `config/` - Settings and saved channels
    - `themes/` - Your ambient soundscapes
    - `logs/` - Application logs
 3. A web browser opens to the Sonorium interface at `http://localhost:8008`
@@ -40,7 +40,7 @@ The standalone app includes:
 - All theme mixing features (playback modes, interval, volume, presets)
 - Local speaker output (plays through your default audio device)
 - Network speaker streaming (DLNA devices on your network)
-- Session-based multi-channel playback
+- Channel-based multi-channel playback
 - Theme import/export
 - Plugin system
 
@@ -97,7 +97,7 @@ Audio Files → Theme → ThemeStream (mixing) → Channel → Output
 - Supports DLNA/UPnP speakers discovered via SSDP
 - Multiple speakers can connect to the same channel
 
-### Session Model
+### Channel Model
 
 ```
 Session
@@ -109,10 +109,10 @@ Session
 └── Settings (volume, preset, etc.)
 ```
 
-A session represents one playback instance:
-- Each session is assigned to a channel when played
+A channel represents one playback instance:
+- Each channel is assigned to a channel when played
 - Channels persist across theme changes (speakers don't reconnect)
-- Multiple sessions can run simultaneously on different channels
+- Multiple channels can run simultaneously on different channels
 - Theme changes trigger smooth crossfades, not reconnections
 
 ### Network Speaker Discovery
@@ -310,7 +310,7 @@ The standalone app can discover and stream to network speakers:
 2. Go to Settings → Speakers
 3. Click "Refresh Speakers" to scan the network
 4. Enable the speakers you want to use
-5. Create a session and select enabled speakers
+5. Create a channel and select enabled speakers
 
 ---
 

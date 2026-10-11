@@ -1,17 +1,17 @@
 # MQTT Entities Reference
 
-Sonorium publishes the following entities for each session/channel via MQTT Discovery.
+Sonorium publishes the following entities for each channel via MQTT Discovery.
 
 ## Entity Naming Convention
 
 All entities follow this pattern:
 ```
-{domain}.sonorium_{session_name}_{entity_type}
+{domain}.sonorium_{channel_name}_{entity_type}
 ```
 
-Where `{session_name}` is your session name with spaces converted to underscores and lowercased.
+Where `{channel_name}` is your channel name with spaces converted to underscores and lowercased.
 
-**Example:** A session named "Master Bedroom" creates entities like:
+**Example:** A channel named "Master Bedroom" creates entities like:
 - `switch.sonorium_master_bedroom_play`
 - `select.sonorium_master_bedroom_theme`
 - `select.sonorium_master_bedroom_playlist`
@@ -19,19 +19,19 @@ Where `{session_name}` is your session name with spaces converted to underscores
 
 ---
 
-## Per-Session Entities
+## Per-Channel Entities
 
-These entities are created for each session/channel you create in Sonorium.
+These entities are created for each channel you create in Sonorium.
 
 ### Play Switch
-**Entity:** `switch.sonorium_{session}_play`
+**Entity:** `switch.sonorium_{channel}_play`
 
-Controls playback for this session.
+Controls playback for this channel.
 
 | State | Description |
 |-------|-------------|
-| `on` | Session is playing |
-| `off` | Session is stopped |
+| `on` | Channel is playing |
+| `off` | Channel is stopped |
 
 **Services:**
 - `switch.turn_on` - Start playback
@@ -41,9 +41,9 @@ Controls playback for this session.
 ---
 
 ### Theme Select
-**Entity:** `select.sonorium_{session}_theme`
+**Entity:** `select.sonorium_{channel}_theme`
 
-Select which theme to play on this session.
+Select which theme to play on this channel.
 
 | Attribute | Description |
 |-----------|-------------|
@@ -62,7 +62,7 @@ data:
 ---
 
 ### Preset Select
-**Entity:** `select.sonorium_{session}_preset`
+**Entity:** `select.sonorium_{channel}_preset`
 
 Select a preset for the current theme, or start one of its sequences. Options update automatically when you change themes. Each channel keeps its own preset, so two channels on one theme can use different presets.
 
@@ -102,7 +102,7 @@ The "nothing" option is `(None)`, not `None`: Home Assistant reads a `None` stat
 ---
 
 ### Playlist Select
-**Entity:** `select.sonorium_{session}_playlist`
+**Entity:** `select.sonorium_{channel}_playlist`
 
 Play a playlist on this channel.
 
@@ -125,7 +125,7 @@ data:
 ---
 
 ### Next Button
-**Entity:** `button.sonorium_{session}_next`
+**Entity:** `button.sonorium_{channel}_next`
 
 Skips to the playlist's next entry, or, with no playlist, the sequence's next preset. Ignored when the channel is stopped or nothing is running.
 
@@ -139,7 +139,7 @@ target:
 ---
 
 ### Step Sensor
-**Entity:** `sensor.sonorium_{session}_step`
+**Entity:** `sensor.sonorium_{channel}_step`
 
 What the playlist and sequence are on, for example `Evening: Storm (2/3) | Gentle storm: Rain (2/3)`, or `Off`.
 
@@ -148,9 +148,9 @@ Its attributes are the channel's `sequence` and `playlist` status (see [API Refe
 ---
 
 ### Volume Number
-**Entity:** `number.sonorium_{session}_volume`
+**Entity:** `number.sonorium_{channel}_volume`
 
-Adjust session volume.
+Adjust channel volume.
 
 | Attribute | Value |
 |-----------|-------|
@@ -171,22 +171,22 @@ data:
 ---
 
 ### Status Sensor
-**Entity:** `sensor.sonorium_{session}_status`
+**Entity:** `sensor.sonorium_{channel}_status`
 
 Shows the current playback status.
 
 | State | Description |
 |-------|-------------|
-| `playing` | Session is actively playing |
-| `stopped` | Session is stopped |
+| `playing` | Channel is actively playing |
+| `stopped` | Channel is stopped |
 | `loading` | Theme is loading |
 
 ---
 
 ### Speakers Sensor
-**Entity:** `sensor.sonorium_{session}_speakers`
+**Entity:** `sensor.sonorium_{channel}_speakers`
 
-Shows which speakers are assigned to this session.
+Shows which speakers are assigned to this channel.
 
 | State | Description |
 |-------|-------------|
@@ -199,62 +199,62 @@ Shows which speakers are assigned to this session.
 
 These entities provide system-wide control.
 
-### Session Select
+### Session Select (picks a channel)
 **Entity:** `select.sonorium_session`
 
-Switch between sessions. Useful for controlling which session receives global commands.
+Switch between channels. Useful for controlling which channel receives global commands.
 
 | Attribute | Description |
 |-----------|-------------|
-| `options` | List of all session names |
-| `state` | Currently selected session |
+| `options` | List of all channel names |
+| `state` | Currently selected channel |
 
 ---
 
 ### Global Play Switch
 **Entity:** `switch.sonorium_global_play`
 
-Start/stop playback on the currently selected session.
+Start/stop playback on the currently selected channel.
 
 ---
 
 ### Global Theme Select
 **Entity:** `select.sonorium_global_theme`
 
-Select theme for the currently selected session.
+Select theme for the currently selected channel.
 
 ---
 
 ### Global Preset Select
 **Entity:** `select.sonorium_preset`
 
-Select preset for the currently selected session. It has the same options as the channel's Preset select, sequences included.
+Select preset for the currently selected channel. It has the same options as the channel's Preset select, sequences included.
 
 ---
 
 ### Global Volume
 **Entity:** `number.sonorium_volume`
 
-Adjust volume for the currently selected session.
+Adjust volume for the currently selected channel.
 
 ---
 
 ### Active Sessions Sensor
 **Entity:** `sensor.sonorium_global_active_sessions`
 
-Shows the number of sessions currently playing.
+Shows the number of channels currently playing.
 
 | State | Description |
 |-------|-------------|
-| `0` | No sessions playing |
-| `3` | Three sessions playing |
+| `0` | No channels playing |
+| `3` | Three channels playing |
 
 ---
 
 ### Stop All Switch
 **Entity:** `switch.sonorium_stop_all`
 
-Stops all playing sessions when turned on. Automatically turns off after stopping.
+Stops all playing channels when turned on. Automatically turns off after stopping.
 
 ---
 
@@ -282,11 +282,11 @@ Update to addon version 1.2.40 or later, which displays human-readable names.
 
 ### Entities Not Appearing
 1. Ensure MQTT integration is configured in HA
-2. Check that you've created at least one session in Sonorium
+2. Check that you've created at least one channel in Sonorium
 3. Look for errors in the addon logs
 
 ### A Sequence Select Is Left Over
-Earlier test builds had a separate `select.sonorium_{session}_sequence`. It is gone: sequences are options of the Preset select. Sonorium removes the old entity at startup.
+Earlier test builds had a separate `select.sonorium_{channel}_sequence`. It is gone: sequences are options of the Preset select. Sonorium removes the old entity at startup.
 
 ### Old/Stale Entities
 Sonorium v1.2.40+ automatically cleans up stale entities. If you have old entities from previous versions, you may need to manually remove them from the HA entity registry.
