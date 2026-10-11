@@ -14,6 +14,7 @@ Where `{session_name}` is your session name with spaces converted to underscores
 **Example:** A session named "Master Bedroom" creates entities like:
 - `switch.sonorium_master_bedroom_play`
 - `select.sonorium_master_bedroom_theme`
+- `select.sonorium_master_bedroom_playlist`
 - `number.sonorium_master_bedroom_volume`
 
 ---
@@ -63,12 +64,20 @@ data:
 ### Preset Select
 **Entity:** `select.sonorium_{session}_preset`
 
-Select a preset for the current theme. Options update automatically when you change themes. Each channel keeps its own preset, so two channels on one theme can use different presets.
+Select a preset for the current theme, or start one of its sequences. Options update automatically when you change themes. Each channel keeps its own preset, so two channels on one theme can use different presets.
+
+The options are `(None)`, the theme's presets by name, then its sequences as "*name* (sequence)", for example `Gentle storm (sequence)`.
+
+- A preset glides the mix to it over 3 seconds and stops a running sequence.
+- A sequence option starts that sequence from its first preset.
+- `(None)` clears the preset (the theme's own settings) and stops a sequence.
+
+While a sequence runs (picked here or by a playlist entry), the state is its option.
 
 | Attribute | Description |
 |-----------|-------------|
-| `options` | List of preset names for current theme |
-| `state` | Currently selected preset name (or empty) |
+| `options` | `(None)`, the theme's presets, then its sequences |
+| `state` | The preset or sequence playing, or `(None)` |
 
 **Services:**
 ```yaml
@@ -78,6 +87,63 @@ target:
 data:
   option: "Thunderstorm Heavy"
 ```
+
+Start a sequence:
+```yaml
+service: select.select_option
+target:
+  entity_id: select.sonorium_bedroom_preset
+data:
+  option: "Gentle storm (sequence)"
+```
+
+The "nothing" option is `(None)`, not `None`: Home Assistant reads a `None` state as "no option" and would show the entity as unknown. Commands accept `None`, `(None)` or an empty payload.
+
+---
+
+### Playlist Select
+**Entity:** `select.sonorium_{session}_playlist`
+
+Play a playlist on this channel.
+
+| Attribute | Description |
+|-----------|-------------|
+| `options` | `(None)` and every playlist by name |
+| `state` | The playlist playing, or `(None)` |
+
+Picking a playlist plays it on the channel from its first entry. `(None)` stops the playlist; the channel keeps playing its theme.
+
+**Services:**
+```yaml
+service: select.select_option
+target:
+  entity_id: select.sonorium_bedroom_playlist
+data:
+  option: "Evening"
+```
+
+---
+
+### Next Button
+**Entity:** `button.sonorium_{session}_next`
+
+Skips to the playlist's next entry, or, with no playlist, the sequence's next preset. Ignored when the channel is stopped or nothing is running.
+
+**Services:**
+```yaml
+service: button.press
+target:
+  entity_id: button.sonorium_bedroom_next
+```
+
+---
+
+### Step Sensor
+**Entity:** `sensor.sonorium_{session}_step`
+
+What the playlist and sequence are on, for example `Evening: Storm (2/3) | Gentle storm: Rain (2/3)`, or `Off`.
+
+Its attributes are the channel's `sequence` and `playlist` status (see [API Reference](API-Reference#sequences-and-playlists)): the step or entry, and when the next one starts (`next_change_at`, `seconds_until_change`).
 
 ---
 
@@ -162,7 +228,7 @@ Select theme for the currently selected session.
 ### Global Preset Select
 **Entity:** `select.sonorium_preset`
 
-Select preset for the currently selected session.
+Select preset for the currently selected session. It has the same options as the channel's Preset select, sequences included.
 
 ---
 
@@ -218,6 +284,9 @@ Update to addon version 1.2.40 or later, which displays human-readable names.
 1. Ensure MQTT integration is configured in HA
 2. Check that you've created at least one session in Sonorium
 3. Look for errors in the addon logs
+
+### A Sequence Select Is Left Over
+Earlier test builds had a separate `select.sonorium_{session}_sequence`. It is gone: sequences are options of the Preset select. Sonorium removes the old entity at startup.
 
 ### Old/Stale Entities
 Sonorium v1.2.40+ automatically cleans up stale entities. If you have old entities from previous versions, you may need to manually remove them from the HA entity registry.

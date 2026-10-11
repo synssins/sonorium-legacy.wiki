@@ -409,6 +409,67 @@ mode: single
 
 ---
 
+## Evening Playlist
+
+Play a playlist in the evening. Each entry plays its theme for a while, then the next one starts. See [Sequences and Playlists](Sequences-and-Playlists).
+
+```yaml
+alias: "Evening Playlist"
+description: "Play the Evening playlist in the living room at 7pm"
+trigger:
+  - platform: time
+    at: "19:00:00"
+condition: []
+action:
+  - service: select.select_option
+    target:
+      entity_id: select.sonorium_living_room_playlist
+    data:
+      option: "Evening"
+  - service: switch.turn_on
+    target:
+      entity_id: switch.sonorium_living_room_play
+mode: single
+```
+
+`(None)` stops the playlist; the channel keeps playing its theme. `button.sonorium_living_room_next` skips to the next entry.
+
+---
+
+## Storm Sequence at Bedtime
+
+Start a sequence: a theme's presets played in turn, gliding from one to the next. A theme's sequences are options of the channel's Preset select, as "*name* (sequence)".
+
+```yaml
+alias: "Bedtime Storm"
+description: "A storm that rolls in and passes over"
+trigger:
+  - platform: time
+    at: "22:00:00"
+condition: []
+action:
+  - service: select.select_option
+    target:
+      entity_id: select.sonorium_bedroom_theme
+    data:
+      option: "Thunderstorm"
+  - delay:
+      seconds: 1
+  - service: select.select_option
+    target:
+      entity_id: select.sonorium_bedroom_preset
+    data:
+      option: "Gentle storm (sequence)"
+  - service: switch.turn_on
+    target:
+      entity_id: switch.sonorium_bedroom_play
+mode: single
+```
+
+Picking a preset stops the sequence. `sensor.sonorium_bedroom_step` shows the step it is on.
+
+---
+
 ## Voice Assistant Integration
 
 If you use a voice assistant, you can create scripts to call from voice commands.
