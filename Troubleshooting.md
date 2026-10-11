@@ -19,11 +19,15 @@ Solutions to common Sonorium issues.
 
 **Why this happens:** Google Cast, Sonos, Echo, and many other speakers can't resolve `homeassistant.local`—they need an actual IP address.
 
+### Speakers Muted
+
+The speaker button left of a channel's Volume slider mutes the speakers: the sound sent to them goes silent. It is red while muted; press it again to unmute. Speakers may take a few seconds to go quiet or come back.
+
 ### Volume is Zero
 
 **Check these in order:**
-1. **Channel volume slider** - On the channel card in the Channels view
-2. **Track volumes** - In the Theme Editor, are individual tracks or their group set to 0% or muted?
+1. **Channel volume slider** - On the channel card in the Channels view (and the speaker button isn't red)
+2. **Track volumes** - In the Theme Editor, are individual tracks or their group set to 0% or muted? Tracks in **Unassigned** don't play at all
 3. **Master volume** - In Settings → Audio
 4. **Speaker volume** - In your speaker's app or Home Assistant
 
@@ -101,7 +105,7 @@ Solutions to common Sonorium issues.
 **Cause:** Theme folder exists but contains no playable audio files.
 
 **Fix:**
-- Use the upload area at the bottom of the Theme Editor to add audio files
+- Use the upload button above the track list in the Theme Editor to add audio files
 - If using file system, verify file extensions are correct (case-sensitive on some systems: `.MP3` vs `.mp3`)
 - Check files aren't corrupted by playing them in another app
 - Look at addon logs for decoding errors
@@ -141,8 +145,8 @@ Solutions to common Sonorium issues.
 **Symptoms:** Same sounds playing over and over, mix feels artificial
 
 **Fixes:**
-- Set tracks to **Ebb & Flow** so they fade in and out instead of playing constantly
-- Lower **Interval** so tracks aren't heard as often
+- Set tracks to **Ebb & Flow** so they rise and fall instead of playing at one level
+- Lower an Intermittent track's **Interval** so it isn't heard as often
 - Set short files to **Intermittent** (play once, wait, repeat)
 - Add more variation (multiple thunder sounds, different bird calls)
 - Use longer audio files (feel less repetitive)
@@ -152,7 +156,12 @@ Solutions to common Sonorium issues.
 
 ## Playback Mode Issues
 
-Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Intermittent**, Presence is **Ebb & Flow**, and the "How often" slider is **Interval**.
+Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Intermittent**, Presence is **Ebb & Flow**, and the "How often" slider is **Interval**. In 1.7.0 **Auto** and **Intrusion groups** are retired, and Ebb & Flow's slider is **Duration**.
+
+### A Track Doesn't Play
+
+- Tracks in **Unassigned** don't play. New uploads and files added from another theme start there. Pick each file's Mode, or drag it into a section or a group.
+- A linked file whose source is gone shows **Missing** and doesn't play.
 
 ### Intermittent Track Playing Too Often
 
@@ -171,27 +180,33 @@ Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Inter
 **If still too frequent:**
 - Lower the Interval
 - Check if multiple similar tracks are competing
-- Put tracks that shouldn't overlap in a group
+- Put tracks that shouldn't overlap in an Intermittent group
 
 ### Grouped Tracks Overlapping
 
 Tracks in one group never overlap. Tracks in different groups don't wait for each other, so move tracks that should take turns into the same group.
 
-### Ebb & Flow Not Fading
+### Ebb & Flow Hardly Changes
+
+An Ebb & Flow track is always heard; its level rises and falls between the two knobs of its Volume slider.
 
 **Check:**
-- Interval is below 100% (at 100%, tracks never fade out)
-- The track is set to **Ebb & Flow**, not **Background**
-- The track is not in a group (grouped tracks always play Intermittent)
+- The two knobs are far enough apart. Close together, the level hardly moves
+- **Duration**: shorter rises and falls are easier to hear
+- The track is in the **Ebb & Flow** section, not **Background**. A track in a group plays its group's way
+- For a sound that comes and goes, turn on **Pause between plays** in the track's ⋯ menu
 - Track isn't muted
+
+### A File Starts or Ends Abruptly
+
+Set **Fade in** and **Fade out** (seconds) in the track's ⋯ menu. They apply every time the file starts or ends, including each loop. Empty is off.
 
 ### Short Sound Looping Constantly
 
-**Cause:** The track is set to Background, or Auto at 100% Interval (which plays as Background)
+**Cause:** The track is in **Background**.
 
 **Fix:**
-- Set the track to **Intermittent**
-- Or increase the **Short file threshold** in the Theme Editor's **⋯** menu (default: 15 seconds)
+- Move the track to **Intermittent**
 
 ---
 
@@ -215,13 +230,22 @@ Tracks in one group never overlap. Tracks in different groups don't wait for eac
 - Check addon logs for specific error
 - Restart the addon
 
+### Sequence or Playlist Doesn't Move On
+
+- A sequence or playlist set on a stopped channel starts when the channel plays.
+- The **Now** line under the channel's fields shows the step or entry playing and when the next one starts. **Next** skips ahead.
+- Picking a preset by hand stops a running sequence. Picking a theme by hand stops a playlist.
+- A sequence with **Stop** at the end stays on its last preset.
+- A playlist without **Repeat** stops the channel after the last entry.
+
 ### Channel Stuck "Playing" But Silent
 
 **Fix:**
-1. Stop the channel
-2. Wait a few seconds
-3. Start again
-4. If persists, restart the addon
+1. Check the speaker button left of the Volume slider isn't red (muted)
+2. Stop the channel
+3. Wait a few seconds
+4. Start again
+5. If persists, restart the addon
 
 ---
 

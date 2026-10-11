@@ -2,13 +2,46 @@
 
 The Theme Editor lets you customize how each audio file plays within a theme. This is where you create realistic, dynamic soundscapes instead of repetitive loops.
 
+![Edit Theme](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Theme_Editor.png)
+
 ## Opening the Theme Editor
 
 1. Go to the **Themes** page
 2. Find your theme and click **Edit**
-3. Every track is in one table with its mode, volume, interval and mute
+3. Tracks sit in sections by how they play: **Unassigned**, **Background**, **Intermittent** and **Ebb & Flow**
 
-A theme is a set of tracks (sound files) mixed together. Each track has a **mode**, a **volume** and an **interval**. The **?** button in the editor explains modes, groups and saving.
+A theme is a set of tracks (sound files) mixed together. Each track has a **mode**, a **volume** and an **interval**. The **?** button in the editor explains sections, modes, groups, sequences and saving.
+
+![Theme Editor help](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Theme_Editor_Help.png)
+
+---
+
+## Sections
+
+These are the same words as the **?** help in the Theme Editor.
+
+- **Sections:** tracks sit in sections by how they play: Background, Intermittent and Ebb & Flow. Every section is always there, even empty. Change a track's Mode, or drag it to another section or into a group in one, and it moves there and plays that way. A track in a group plays its group's way: drag it out to change it.
+- **Unassigned:** uploads and files added from another theme start here. Nothing here plays. Pick each file's Mode, or drag it into a section or a group.
+- **Groups:** a group belongs to its section and plays that section's way: Background groups are Merry-go-round, Intermittent groups take turns, Ebb & Flow groups play every file at once. Make one with the section's New group.
+- **Files from another theme:** a linked file goes anywhere your own files can. A preset that turns one on shows ⚭.
+
+Each section has its own column headings and its own **New group**.
+
+---
+
+## Modes
+
+- **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
+- **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
+- **Ebb & Flow:** always heard, but never at one level: it rises and falls between the two knobs of its Volume slider, gliding from one level to the next, never the same way twice. *Duration* sets how long each rise and fall takes, from shorter to longer. Wind, surf, rain that gusts.
+- **Rise:** in an Ebb & Flow track's ⋯ menu: how fast it rises. Gradual rises as smoothly as it falls. Sudden jumps up quickly and eases back down, like gusts of wind or waves on rocks. A group can set the same Rise for every file.
+- **Pause between plays:** in an Ebb & Flow track's ⋯ menu. Off, the file loops and is always heard, rising and falling. On, it plays once from start to finish, still rising and falling, fades out at its end, then pauses before it comes back. Rain on a tin roof that comes and goes.
+- **Pause:** how long it stays quiet, in seconds, picked at random between the two numbers each time (600 is 10 minutes). It also staggers when tracks first start, so they don't all begin together.
+- **Fade in / Fade out:** for a file that starts or ends abruptly. In the track's ⋯ menu, set how many seconds it fades in each time it starts, and fades out each time it ends, including each loop. Empty is off. Sequences and advanced transitions use them too.
+
+Before 1.5.0, Background was called Continuous, Intermittent was Sparse, and Ebb & Flow was Presence. **Auto** is retired in 1.7.0: each Auto track became the mode it was playing as.
+
+![Ebb & Flow](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Ebb_Flow.png)
 
 ---
 
@@ -18,104 +51,28 @@ A theme is a set of tracks (sound files) mixed together. Each track has a **mode
 
 **Range:** 0% to 100%
 
-**How to use it:**
 - Lower the volume of dominant sounds (like loud rain) to let subtle sounds (like distant birds) come through
 - Raise the volume of quiet tracks that get lost in the mix
-- Set to 0% to completely silence a track (or use the Mute toggle)
+- Use the Mute toggle to silence a track without losing its settings
 
-**Example:** In a forest theme, you might set "waterfall.mp3" to 40% volume so it doesn't overpower the birdsong.
-
----
-
-## Interval
-
-**What it does:** Controls how often a track is heard in the mix. This is different from volume: interval sets *when* the track plays, not *how loud* it is. (Before 1.5.0 this was called Presence or "How often".)
-
-**Range:** 0% to 100%
-
-### How Interval Works
-
-For an Ebb & Flow track, think of interval as "how much of the time is this sound audible?"
-
-| Interval | Behavior |
-|----------|----------|
-| **100%** | Always present—the track never fades out |
-| **70-90%** | Mostly present with occasional brief fades |
-| **40-60%** | Present about half the time, creating noticeable variation |
-| **10-30%** | Occasional appearances—mostly quiet with periodic sound |
-| **0%** | Never plays |
-
-### Why Interval Matters for Realism
-
-In real life, sounds don't play at constant intensity. Rain gets heavier and lighter. Wind comes in gusts. Birds call sporadically, not continuously. Interval lets you recreate this natural variation.
-
-**Example: Making Rain Feel Real**
-
-A single rain recording played at 100% sounds artificial; real rain fluctuates. Instead:
-
-- Set rain to **Ebb & Flow at 80% Interval**: the rain fades in and out subtly, like real rainfall intensity changing
-- Set a heavy rain burst to **Ebb & Flow at 30% Interval**: occasional heavy downpours come and go
-- The result: Your rain soundscape breathes and changes, feeling like weather rather than a loop
-
-### Interval + Playback Mode
-
-Interval works differently depending on the track's mode:
-
-| Mode | What Interval Controls |
-|------|------------------------|
-| **Background** | Nothing; it plays all the time |
-| **Intermittent** | How long to wait between plays (lower = longer waits) |
-| **Ebb & Flow** | How much time the track spends audible vs. silent |
-| **In a group** | How fast the track's weight wears off (see [Groups](#groups)) |
+An **Ebb & Flow** track's Volume slider has two knobs: its level rises and falls between them.
 
 ---
 
-## Playback Mode
+## Interval and Duration
 
-**What it does:** Determines how a track loops and behaves over time. There are four modes:
+The second slider means different things in different sections:
 
-- **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
-- **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
-- **Ebb & Flow:** fades in, plays a while, fades out, then stays quiet before coming back. *Interval* sets how much of the time it's heard. Distant traffic, a passing crowd.
-- **Auto:** picks for you. Under 15 seconds plays Intermittent, longer plays Ebb & Flow. At 100% *interval*, either plays as Background.
+| Where | Slider | What it sets |
+|------|--------|--------------|
+| **Background** | - | Nothing; it plays all the time |
+| **Intermittent** | Interval | How long to wait between plays (lower = longer waits) |
+| **Ebb & Flow** | Duration | How long each rise and fall takes, from shorter to longer |
+| **In an Intermittent group** | Interval | How fast the track's weight wears off (see [Groups](#groups)) |
 
-Before 1.5.0, Background was called Continuous, Intermittent was Sparse, and Ebb & Flow was Presence. Your saved settings keep working.
+Before 1.7.0, Ebb & Flow's slider was called Interval and meant the opposite (higher was quicker). Your themes are converted the first time 1.7.0 starts.
 
-### Auto (Recommended Default)
-
-Auto works well for most tracks. Only change it if you want specific behavior. The 15-second cut-off is the theme's [Short File Threshold](#short-file-threshold).
-
----
-
-### Background
-
-**What it does:** The track loops forever with smooth crossfade transitions between the end and beginning.
-
-**Best for:**
-- Background ambience that should always be present (rain, wind, flowing water, HVAC hum)
-- Music or drones
-- Long atmospheric recordings
-
-**How it sounds:** A steady, constant layer of sound. The crossfade ensures you don't hear a jarring "restart" when the audio loops.
-
-**Example uses:**
-- `steady_rain.mp3` - Constant rain backdrop
-- `ocean_waves.mp3` - Steady wave sounds
-- `forest_ambience.mp3` - Background forest atmosphere
-- `cafe_chatter.mp3` - Constant crowd murmur
-
----
-
-### Intermittent
-
-**What it does:** The track plays once at full volume, then waits before playing again. The wait time depends on the Interval setting. In a group, the group decides when it plays.
-
-**Best for:**
-- Short sound effects that would be annoying if they looped constantly
-- Occasional accents and punctuation sounds
-- Any sound that happens intermittently in real life
-
-**How the timing works:**
+### Intermittent timing
 
 | Interval | Approximate Wait Between Plays |
 |----------|-------------------------------|
@@ -123,89 +80,43 @@ Auto works well for most tracks. Only change it if you want specific behavior. T
 | 50% | ~15 minutes |
 | 10% | ~27 minutes |
 
-*Note: Actual timing varies by ±30% to feel more natural*
+*Actual timing varies by ±30% to feel more natural.*
 
 **Example uses:**
 - `thunder_crack.mp3` at 20% Interval - Occasional thunder, not constant
 - `bird_call.mp3` at 40% Interval - Birds chirp now and then
 - `door_creak.mp3` at 15% Interval - Rare creaky door in a haunted house theme
-- `horse_whinny.mp3` at 25% Interval - Occasional horse sounds in a stable theme
 
 **Why Intermittent exists:** A 3-second bird call looping every 3 seconds sounds ridiculous. Intermittent lets short sounds appear naturally without overwhelming the mix.
 
 ---
 
-### Ebb & Flow
+## Ebb & Flow Examples
 
-**What it does:** The track smoothly fades in and out over time, creating a dynamic, breathing atmosphere. Unlike Intermittent (which plays once and stops), Ebb & Flow keeps the audio playing while audible and fades it up and down.
+**Dynamic rainstorm**
+- `rain_light.mp3` - Background (always there as a base layer)
+- `rain_heavy.mp3` - **Ebb & Flow**, Volume knobs far apart: heavy rain swells and eases off
+- `rain_on_tin_roof.mp3` - **Ebb & Flow** with **Pause between plays**: comes and goes
 
-**Best for:**
-- Sounds that should come and go gradually
-- Creating the feeling of changing conditions (weather, time of day)
-- Adding movement and life to static soundscapes
+**Windy coast**
+- `surf.mp3` - **Ebb & Flow**, a longer Duration: slow waves
+- `wind_gusts.mp3` - **Ebb & Flow**, Rise set toward **Sudden**: gusts that jump up and ease back down
 
-**How it creates realism:**
-
-Think about how rain sounds in real life. It doesn't instantly start and stop: intensity builds and fades. Wind gusts, grows stronger, then calms. Ebb & Flow recreates this.
-
-**The fade cycle:**
-1. Track fades in smoothly over several seconds
-2. Plays at full volume for a while
-3. Fades out smoothly
-4. Stays silent for a period
-5. Fades back in again
-6. Cycle repeats with randomized timing
-
-**Interval controls the balance:**
-- **High (80-100%):** Mostly audible, brief quiet periods
-- **Medium (40-60%):** Equal time audible and silent
-- **Low (10-30%):** Mostly silent, occasional appearances
-
-### Real-World Examples
-
-**Example 1: Dynamic Rainstorm**
-
-Instead of constant rain:
-- `rain_light.mp3` - Background (always present as base layer)
-- `rain_heavy.mp3` - **Ebb & Flow at 40% Interval** (heavy rain fades in and out)
-- `rain_on_window.mp3` - **Ebb & Flow at 60% Interval** (close rain sounds come and go)
-
-Result: The rain intensity naturally varies. Sometimes it's light, sometimes heavy downpours fade in, then ease off. Feels like real weather.
-
-**Example 2: Forest at Dawn**
-
-- `forest_base.mp3` - Background (constant ambient)
-- `morning_birds.mp3` - **Ebb & Flow at 70% Interval** (bird chorus ebbs and flows)
-- `wind_through_leaves.mp3` - **Ebb & Flow at 50% Interval** (wind gusts come and go)
-- `distant_owl.mp3` - Intermittent at 15% Interval (occasional owl call)
-
-Result: The forest feels alive. Birds don't sing constantly—their chorus swells and fades naturally. Wind moves through in gusts rather than blowing steadily.
-
-**Example 3: Coffee Shop**
-
-- `cafe_ambience.mp3` - Background (constant crowd murmur)
-- `espresso_machine.mp3` - Intermittent at 30% Interval (occasional coffee being made)
-- `nearby_conversation.mp3` - **Ebb & Flow at 40% Interval** (conversation drifts in and out of earshot)
-- `cup_clinking.mp3` - Intermittent at 25% Interval (occasional dish sounds)
-
-Result: The coffee shop feels dynamic. Conversations naturally fade in as people sit nearby, then fade as they leave or you tune them out.
+**Forest at dawn**
+- `forest_base.mp3` - Background
+- `morning_birds.mp3` - **Ebb & Flow**: the chorus swells and fades
+- `distant_owl.mp3` - Intermittent at 15% Interval
 
 ---
 
 ## Gapless Loop
 
-**Where:** offered for Background tracks (and long Auto tracks) outside groups.
+**Where:** in the ⋯ menu of a Background track outside groups.
 
 **What it does:** When enabled, the track loops without any crossfade blending—the end connects directly to the start.
 
-**When to use it:**
-- **Enabled:** For audio files specifically designed to loop perfectly (the waveform at the end matches the start exactly)
+- **Enabled:** For audio files made to loop perfectly
 - **Disabled:** For most files—Sonorium's crossfade creates smooth transitions
-
-**Common uses:**
-- Music loops created in a DAW with precise loop points
-- Game audio assets designed for seamless looping
-- Synthesized drones with matching start/end
 
 **Tip:** If you hear a "pop" or click at the loop point with Gapless enabled, disable it and let Sonorium's crossfade smooth the transition instead.
 
@@ -213,46 +124,31 @@ Result: The coffee shop feels dynamic. Conversations naturally fade in as people
 
 ## Groups
 
-A group is a folder inside the theme. Groups replace the old per-track **Exclusive** switch: instead of checking Exclusive on each track, put the tracks that should take turns in one group.
-
-Each group has a **Mode**, picked in the group's row in the Theme Editor:
-
-- **Intermittent** (the default): one track at a time, with a gap between them.
-- **Merry-go-round:** a continuous bed. Each file crossfades into the next.
-- **Intrusion:** a layer a preset turns on, like rain over a campsite. It can hold files linked from other themes.
+A group is a folder inside the theme. It belongs to its section and plays that section's way.
 
 - **Take turns:** a group is a folder of tracks. In an Intermittent group only one plays at a time, never overlapping. Use it for sounds that shouldn't pile up, like thunder cracks or songs from one musician.
-- **Group mode:** Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed.
+- **Group mode:** Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed; Ebb & Flow plays every file at once, each rising and falling.
 - **Gap:** after a track finishes, the group waits a random time in this range (minutes) before the next one starts. Different groups don't wait for each other.
-- **Intermittent group:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside groups.
+- **Intermittent group:** on its turn, a track plays its whole file once, start to finish, then hands over. Background and Ebb & Flow are for the ambience outside Intermittent groups.
 - **Merry-go-round:** one file plays, then crossfades into another picked at random, never the same one twice in a row. Crossfade sets the overlap. One file crossfades into itself. Use 3 or more files of the same scene for a bed that never repeats the same way.
+- **Ebb & Flow group:** every file plays at once, each rising and falling on its own. Each file keeps its own settings; the group's Volume and *Duration* scale them down. With the group's Pause between plays on, every file pauses between plays, at staggered times, so at least one is always playing. Off, each file follows its own Pause between plays.
 - **Weight:** each time a track plays, it gets heavier and is less likely to be picked next. The weight wears off as other tracks play. The same track never plays twice in a row.
 - **Interval:** how fast a track's weight wears off. Higher comes back sooner; lower plays less often.
 - **Group volume, interval, mute:** scale every track in the group.
 - **Moving tracks:** drag a track onto a group, or use its ⋯ menu.
-- **Deleting a group:** keeps its files; they move back into the theme.
+- **Deleting a group:** keeps its files; they move back into its section.
 
-Add a group with **New group** in the Theme Editor. Groups show as sections in the track table that you can collapse; the Mode, and the Gap or Crossfade, are in the group's row. On disk, a group is a subfolder of the theme folder.
+On disk, a group is a subfolder of the theme folder. Groups replace the old per-track **Exclusive** switch. A group's Intermittent **Gap** is saved in presets, so one preset can bring the thunder more often than another.
 
-### Merry-go-round
+### Merry-go-round (Background groups)
 
-A Merry-go-round group turns a few recordings of the same scene into one continuous bed. One file plays, then crossfades into another picked at random, never the same one twice in a row. **Crossfade** (seconds, under the group's name) sets the overlap. A single file crossfades into itself.
-
-**Tip:** use 3 or more recordings of the same scene for a bed that never repeats the same way.
+A Merry-go-round group turns a few recordings of the same scene into one continuous bed. **Crossfade** (seconds, under the group's name) sets the overlap.
 
 **Recordings that fade in and out on their own:** set the Crossfade at least as long as the file's fade, so the next file is already playing while this one fades.
 
-### Intrusion
-
-- **Intrusion group:** a group in Intrusion mode, marked 🔗. Its tracks keep their own mode and settings, and it can hold files linked from other themes.
-- **Linked file:** plays here but stays in its own theme. Add one with the group's ⋯ › Add from another theme. New links start muted. If the file is gone, it shows Missing.
-- **Presets:** turn intrusion tracks on and other tracks off, like rain that mutes the crickets. A preset that turns intrusion tracks on shows ⚭.
-
-See [Themes](Themes#intrusions) for how to add files from another theme, with an example.
-
 ### Example: Medieval Tavern
 
-Your tavern theme has three different lute melodies in a group called "Lute":
+Your tavern theme has three different lute melodies in an Intermittent group called "Lute":
 - `Lute/lute_greensleeves.mp3`
 - `Lute/lute_folk_song.mp3`
 - `Lute/lute_ballad.mp3`
@@ -266,36 +162,20 @@ And sounds outside the group:
 
 ---
 
-## Mute Toggle
+## Files from Another Theme
 
-**What it does:** Completely silences a track without removing it from the theme.
+- **Linked file:** plays here but stays in its own theme. Add one with Add from another theme above the list; it starts in Unassigned. If the file is gone, it shows Missing.
+- **Presets:** turn linked files on and other tracks off, like rain that mutes the crickets. A preset that turns a linked file on shows ⚭.
 
-**When to use it:**
-- Quickly disable a track you don't want right now
-- A/B test your mix with and without certain sounds
-- Temporarily silence a sound without losing its settings
-
-**Tip:** Muted tracks stay in the theme with all their settings preserved. Use mute instead of deleting if you might want the sound later.
-
-When the mute button or a preset turns a track on or off, it fades in or out over 3 seconds instead of cutting.
+Intrusion groups are retired in 1.7.0: a linked file is an ordinary file that can sit in any section or group. See [Themes](Themes#files-from-another-theme) for an example.
 
 ---
 
-## Short File Threshold
+## Mute Toggle
 
-**What it does:** In Auto mode, files shorter than this play Intermittent and longer ones play Ebb & Flow.
+**What it does:** Silences a track without removing it from the theme. Its settings are kept.
 
-**Default:** 15 seconds
-
-**Where to find it:** In the Theme Editor's **⋯** menu (one value per theme, not per track)
-
-**How to adjust:**
-1. Edit the theme
-2. Open the editor's **⋯** menu and find **Short file threshold**
-3. Increase it if longer sounds are repeating too often
-4. Decrease it if short sounds aren't playing enough
-
-**Example:** If you have a 20-second bird song that's looping annoyingly, increase the threshold to 25 seconds so Auto treats it as a short file and plays it Intermittent instead.
+When the mute button or a preset turns a track on or off, it fades in or out over 3 seconds instead of cutting.
 
 ---
 
@@ -303,56 +183,32 @@ When the mute button or a preset turns a track on or off, it fades in or out ove
 
 - **Live:** changes are heard on speakers playing this theme, and on this device with Preview mix.
 - **Cancel:** Reverts unsaved changes.
+- **Save Preset:** Saves loaded preset
 - **Save Theme:** Saves theme with all changes (presets, name, etc) Required after saving a preset.
+- **New:** makes a new preset from the current mix.
 
-### Creating Presets
+**Revert changes** puts settings back as they were when Save was last pressed.
 
-If you've customized a theme and want to save your settings for later:
-1. Use **New** in the presets area at the bottom of the Theme Editor to make a preset from the current mix
-2. Give it a descriptive name (for example "Calm Morning", "Intense Storm", "Sleep Mode")
-3. Click **Save Theme**
-4. Pick the preset on a channel card or in the Theme Editor
-
-See the [Presets](Presets) page for more details.
+See [Presets](Presets) for saving mixes, and [Sequences and Playlists](Sequences-and-Playlists) for playing presets one after another.
 
 ---
 
 ## Recipe: Building a Realistic Soundscape
 
-Here's a step-by-step approach to creating natural-sounding ambience:
-
 ### 1. Start with a base layer
-Choose 1-2 steady sounds that establish the environment:
-- Forest: constant forest ambience, flowing stream
-- Beach: ocean waves, distant seagulls
-- City: traffic hum, distant sirens
+Choose 1-2 steady sounds that establish the environment (forest ambience, ocean waves, traffic hum). Put them in **Background**.
 
-Set these to **Background**.
-
-### 2. Add dynamic layers
-Choose 2-3 sounds that should come and go:
-- Forest: wind through leaves, bird chorus
-- Beach: wind gusts, closer wave crashes
-- City: car horns, people walking by
-
-Set these to **Ebb & Flow at 40-70% Interval**.
+### 2. Add sounds that rise and fall
+Choose 2-3 sounds that should swell and ease off (wind through leaves, a bird chorus, closer wave crashes). Put them in **Ebb & Flow** and set their Duration and Rise. Use **Pause between plays** for sounds that should come and go.
 
 ### 3. Add occasional accents
-Choose 1-3 short sounds that punctuate the atmosphere:
-- Forest: specific bird calls, branch crack
-- Beach: seagull cry, distant boat horn
-- City: dog bark, bicycle bell
-
-Set these to **Intermittent at 15-40% Interval**.
+Choose 1-3 short sounds that punctuate the atmosphere (a bird call, a branch crack, a dog bark). Put them in **Intermittent** at 15-40% Interval.
 
 ### 4. Consider groups
-If you have multiple similar accents (different bird calls, various car horns), put them in a group so they take turns and don't pile up. If you have a few recordings of the same scene, put them in a Merry-go-round group for one continuous bed.
+If you have several similar accents (different bird calls, various car horns), put them in an Intermittent group so they take turns and don't pile up. If you have a few recordings of the same scene, put them in a Background group (Merry-go-round) for one continuous bed.
 
 ### 5. Balance volumes
-Play the mix and adjust volumes so no single sound dominates unless intentional. Background layers should support, not compete with, accent sounds.
+Play the mix (**Preview mix** plays it on your device) and adjust volumes so no single sound dominates unless intentional.
 
 ### 6. Save as preset
-Once you're happy, save as a preset. Then try creating variations:
-- "Daytime" vs "Nighttime" (different bird sounds enabled)
-- "Calm" vs "Stormy" (different Interval values)
-- "Focused" vs "Immersive" (fewer vs more accent sounds)
+Once you're happy, save a preset. Then try variations, like "Daytime" vs "Nighttime", or "Calm" vs "Stormy". A [sequence](Sequences-and-Playlists) can then glide from one to the next.

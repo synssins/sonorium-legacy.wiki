@@ -5,18 +5,20 @@ Presets let you save and recall track configurations for a theme. Create multipl
 ## What's in a Preset?
 
 A preset saves all track settings for a theme:
-- Volume levels
-- Interval values
-- Playback modes (Background, Intermittent, Ebb & Flow, Auto)
+- Volume levels (for Ebb & Flow, both knobs of the Volume slider)
+- Interval (Intermittent) and Duration (Ebb & Flow)
+- Playback modes (Background, Intermittent, Ebb & Flow)
+- Ebb & Flow's Pause between plays and its Pause range
 - Gapless loop settings
 - Mute states
-- Group volume, interval and mute
+- Group volume, interval and mute, and an Intermittent group's **Gap**, so one preset can bring the thunder more often than another
 
 Presets do **not** save:
 - Which speakers are selected
 - Channel volume
 - Theme metadata (name, categories, icon)
-- A group's Mode and Crossfade (they belong to the theme)
+- A group's mode and Crossfade (they belong to the theme)
+- A file's Fade in and Fade out (they belong to the file)
 
 ---
 
@@ -28,9 +30,9 @@ The same collection of audio files can create very different moods depending on 
 
 | Preset | Description | Settings |
 |--------|-------------|----------|
-| **Light Rain** | Gentle background | Thunder muted, rain at 60% Interval, wind at 30% |
-| **Heavy Storm** | Dramatic atmosphere | Thunder at 40% Interval (Intermittent), rain at 100%, wind at 80% |
-| **Sleep Mode** | Non-distracting | Only steady rain at 50% Interval, everything else muted |
+| **Light Rain** | Gentle background | Thunder muted, rain quiet, wind low |
+| **Heavy Storm** | Dramatic atmosphere | Thunder at 40% Interval with a short Gap, rain loud, wind gusting (Ebb & Flow) |
+| **Sleep Mode** | Non-distracting | Only steady rain, everything else muted |
 
 Instead of creating three separate themes, you create one theme with three presets.
 
@@ -40,7 +42,9 @@ Each channel keeps its own preset. Two channels can play the same theme with dif
 
 ## Switching Presets
 
-When a preset turns a track on or off, the track fades in or out over 3 seconds instead of cutting. Volume and Interval change at once.
+Picking a preset glides the mix to it over 3 seconds: volumes and intervals move smoothly, and tracks it turns on or off fade in or out. A [sequence](Sequences-and-Playlists) glides over its ramp time.
+
+Saving a preset changes channels that are playing it.
 
 ---
 
@@ -55,6 +59,7 @@ When a preset turns a track on or off, the track fades in or out over 3 seconds 
 Your preset is now available from:
 - The preset list in the Theme Editor
 - Channel cards and the channel editor
+- The steps of a [sequence](Sequences-and-Playlists)
 
 ---
 
@@ -73,6 +78,8 @@ The editor opens with no preset selected, so you don't overwrite one by accident
 3. Select a preset; it applies at once to that channel only
 
 This is the fastest way to change a theme's mood without interrupting playback. **Default settings** plays the theme without a preset.
+
+The theme's sequences are listed after its presets, marked with the sequence icon (square, triangle, circle). Picking one plays its presets in turn; picking a preset stops it. See [Sequences and Playlists](Sequences-and-Playlists).
 
 ---
 
@@ -119,17 +126,17 @@ Click the filled star on the current default preset to remove default status. Th
 Two marks show what a preset does:
 
 - **★** marks the default preset.
-- **⚭** marks a preset that turns intrusion tracks on (see [Intrusions](Themes#intrusions)).
+- **⚭** marks a preset that turns on a file from another theme (see [Files from another theme](Themes#files-from-another-theme)).
 
 A preset with both shows ★ first, then ⚭. The marks show in the Theme Editor, on the channel cards, and in the channel's Edit dialog.
 
 ---
 
-## Presets and Intrusions
+## Presets and Files from Another Theme
 
-A preset can bring in sounds from another theme. Files linked into an Intrusion group start muted, so the theme's own sound doesn't change. A preset turns them on, and can turn other tracks off.
+A preset can bring in sounds from another theme. Linked files start muted, so the theme's own sound doesn't change. A preset turns them on, and can turn other tracks off.
 
-**Example:** a "Campsite" theme links rain from your "Rainy Day" theme. The "Rain" preset turns the rain on and mutes the crickets. Pick it on a channel and the rain fades in while the crickets fade out. See [Themes](Themes#intrusions) to set this up.
+**Example:** a "Campsite" theme links rain from your "Rainy Day" theme. The "Rain" preset turns the rain on and mutes the crickets. Pick it on a channel and the rain fades in while the crickets fade out. See [Themes](Themes#files-from-another-theme) to set this up.
 
 ---
 
@@ -148,7 +155,7 @@ A preset can bring in sounds from another theme. Files linked into an Intrusion 
 4. The preset is added to this theme
 
 ### Presets in Theme Exports
-When you export a theme as a zip file, all presets are included (in `presets.json`). Anyone who imports your theme gets your presets too.
+When you export a theme as a zip file, all presets and sequences are included (in `presets.json`). Anyone who imports your theme gets them too.
 
 ---
 
@@ -156,14 +163,14 @@ When you export a theme as a zip file, all presets are included (in `presets.jso
 
 ### Work vs. Relaxation
 Create two presets for the same nature theme:
-- **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) at a lower Interval
-- **Relaxation:** Enable all sounds at a higher Interval for full immersive experience
+- **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) quieter
+- **Relaxation:** Enable all sounds for a full immersive experience
 
 ### Time of Day
 For a forest theme:
-- **Morning:** High Interval for morning birds, low for owls and insects
+- **Morning:** Morning birds often (high Interval), owls and insects muted
 - **Afternoon:** Moderate birds, add cicadas or insects
-- **Evening:** Low Interval for birds, high for crickets, owls, and frogs
+- **Evening:** Birds rarely, crickets, owls and frogs often
 
 ### Intensity Levels
 For a storm theme:
@@ -172,17 +179,19 @@ For a storm theme:
 - **Direct Hit:** High thunder (50%), heavy rain, strong wind
 - **Aftermath:** Light rain, no thunder, calming
 
+Put these four in a [sequence](Sequences-and-Playlists) and the storm rolls in, passes over and clears on its own.
+
 ### Focus Variations
 For any theme:
 - **Deep Focus:** Only Background, non-distracting sounds. Mute all Intermittent/accent sounds
-- **Light Background:** All sounds at 30-50% Interval for subtle ambience
+- **Light Background:** Accents rare (low Interval), everything quieter, for subtle ambience
 - **Full Immersion:** Everything enabled at designed levels
 
 ### Dynamic Weather
 For a rain theme with Ebb & Flow tracks:
-- **Steady Rain:** Rain tracks at 90-100% Interval, minimal variation
-- **Variable Weather:** Rain at 60-70% Interval so it fades in and out
-- **Clearing Storm:** Low rain Interval (30%), sun/birds fading in
+- **Steady Rain:** The two Volume knobs close together, a longer Duration: little variation
+- **Variable Weather:** The knobs far apart, so the rain swells and eases off
+- **Clearing Storm:** Rain with Pause between plays on, so it comes and goes; birds turned on
 
 ---
 
@@ -193,5 +202,5 @@ For a rain theme with Ebb & Flow tracks:
 3. **Include presets when sharing** - They showcase what your theme can do
 4. **Use channel preset selection** - Much faster than opening the theme editor every time
 5. **Think about context** - A preset for working, one for sleeping, one for relaxing
-6. **Use Ebb & Flow in presets** - The same track with different Interval values creates very different feels
+6. **Use Ebb & Flow in presets** - The same track with different Volume knobs and Duration creates very different feels
 7. **One preset per channel** - Two channels on one theme can each use a different preset
