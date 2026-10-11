@@ -1,8 +1,8 @@
 # Sonorium Wiki
 
-Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as both a **Home Assistant addon** and a **standalone Windows application**.
+Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as a **Home Assistant addon**, a **Docker** image and a **standalone Windows application**.
 
-**Home Assistant Addon Version: 1.6.0**
+**Home Assistant Addon Version: 1.7.0**
 **Standalone App Version: 0.2.48-dev (Beta)**
 
 ## Quick Links
@@ -16,6 +16,7 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 - **[Themes](Themes)** - Understanding and organizing your audio
 - **[Track Settings](Track-Settings)** - Fine-tune how each track plays
 - **[Presets](Presets)** - Save and load track configurations
+- **[Sequences and Playlists](Sequences-and-Playlists)** - Let a channel change over time
 - **[Speakers](Speakers)** - Setting up your audio destinations
 
 ### Home Assistant Integration
@@ -32,14 +33,14 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 
 Sonorium lets you create immersive ambient audio environments throughout your home. Stream layered soundscapes—from distant thunder and rainfall to forest ambiance and ocean waves—to any combination of speakers.
 
-### Two Ways to Run Sonorium
+### Three Ways to Run Sonorium
 
-| | Home Assistant Addon | Standalone Windows App |
-|---|---|---|
-| **Best for** | Smart home integration | Desktop use, no HA needed |
-| **Speakers** | HA media_player entities | Local audio, DLNA, Sonos, Arylic/Linkplay |
-| **Install** | One-click from HA addon store | Download single EXE, run anywhere |
-| **Updates** | Via HA addon store | Automatic self-update |
+| | Home Assistant Addon | Docker | Standalone Windows App |
+|---|---|---|---|
+| **Best for** | Smart home integration | Any Docker host, with or without HA | Desktop use, no HA needed |
+| **Speakers** | HA media_player entities | Google Cast, Sonos, DLNA, AirPlay, LinkPlay, HEOS, plus HA speakers if connected | Local audio, DLNA, Sonos, Arylic/Linkplay |
+| **Install** | One-click from HA addon store | `ghcr.io/synssins/sonorium:latest` ([how](https://github.com/synssins/sonorium#docker)) | Download single EXE, run anywhere |
+| **Updates** | Via HA addon store | Pull the new image | Automatic self-update |
 
 ### Why Ambient Sound?
 
@@ -49,9 +50,12 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 
 - **Multi-Zone Audio** - Run up to 6 independent channels, each streaming to different speakers
 - **Theme-Based Organization** - Group audio files into themes (Thunder, Forest, Ocean, etc.)
-- **Track Mixer** - Control volume, interval, and playback mode for each track
-- **Groups** - Folders inside a theme: tracks that take turns (Intermittent), a continuous bed (Merry-go-round), or a layer a preset turns on (Intrusion)
+- **Track Mixer** - Tracks in sections by how they play (Background, Intermittent, Ebb & Flow), each with its own volume and interval or duration
+- **Groups** - Folders inside a theme that play their section's way: a continuous bed (Background), tracks that take turns (Intermittent), or every file at once (Ebb & Flow)
 - **Presets** - Save your favorite track configurations; each channel keeps its own preset
+- **Sequences** - A theme's presets in turn, gliding from one to the next
+- **Playlists** - Themes that play one after another on a channel
+- **Listen in Your Browser** - The headphones button plays a channel on the device you're using
 - **Live Speaker Control** - Add or remove speakers without stopping playback
 - **Mobile-Friendly** - Works on phones and tablets; the menu opens from the top bar
 - **Help on Every Page** - The **?** in the top bar explains the page you're on
@@ -59,29 +63,59 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 
 ## What's New
 
-### Home Assistant Addon v1.6.0: Merry-go-round and Intrusions
+### Home Assistant Addon v1.7.0: Sequences, Playlists and a new Channels page
 
-Groups now have three modes. **Merry-go-round** turns a few recordings of the same scene into one continuous bed that never repeats the same way. **Intrusion** lets a preset bring in sounds from another theme, like rain over a campsite, without copying any files. Tracks now fade in and out over 3 seconds when a preset turns them on or off.
+A channel can now **change over time**. A **sequence** walks through a theme's presets, gliding from one to the next (a mild summer storm that becomes a heavy one), and a **playlist** plays themes one after another. **Ebb & Flow** sounds now rise and fall instead of coming and going. The **Theme Editor** sorts tracks into sections by how they play, and the **Channels** page is rebuilt: every channel is a block of the same size, with **Next**, **Recent changes**, a speaker **mute**, and a **headphones** button to listen in your browser.
 
-#### Themes and playback
-- **Group modes** - A group's Mode is **Intermittent** (one track at a time with a gap, as before), **Merry-go-round** or **Intrusion**. Pick it in the group's row in the Theme Editor.
-- **Merry-go-round** - One file plays, then crossfades into another picked at random, never the same one twice in a row. The group's **Crossfade** sets the overlap. A single file crossfades into itself, which also fixes recordings that fade in and out on their own.
-- **Intrusions** - An Intrusion group's tracks keep their own mode and settings. It can hold files **linked** from other themes: **⋯ › Add from another theme** opens a picker where you preview a theme's files and tick the ones you want. Linked files start muted and are turned on by presets. A linked file whose source is gone shows **Missing**.
-- **Preset marks** - ★ marks the default preset; ⚭ marks a preset that turns intrusion tracks on. Both show in the Theme Editor, on the channel cards and in the channel's Edit dialog.
-- **Smooth preset changes** - A track that a preset (or the mute button) turns on or off fades in or out over 3 seconds.
-- **Moving linked files** - Moving a linked file to a normal group or out to the theme asks first, then copies the file in. Exports copy linked files in, so a shared theme is complete.
+Your themes are converted the first time this version starts: Auto tracks and Intrusion groups are retired, and each theme keeps backups of its old settings files (`*.pre-auto.bak`, `*.pre-links.bak`, `*.pre-duration.bak`).
+
+![Channels](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Channels.png)
+
+#### Channels page
+- **Every channel is a block of the same size.** Its theme's icon, name and speakers at the top, with Edit (✎) and ⋯ (Delete and more).
+- **Theme or playlist.** Two buttons right of the fields switch what the channel plays: the palette plays a theme (Theme and Preset), the playlist icon plays a playlist (Playlist and Playing).
+- **Now and Next.** The line under the fields shows the sequence step or playlist entry playing and when the next one starts. **Next** skips ahead.
+- **Recent changes.** The channel's latest changes with their times.
+- **Speaker mute.** The speaker button left of the Volume slider mutes the speakers: the sound sent to them goes silent, on any kind of speaker. It turns red while muted.
+- **Listen in your browser.** The headphones button plays the channel on the device you're using, with its own volume slider, even while the speakers are stopped. Stop stops the speakers only.
+- **Stop is red.**
 
 #### Theme Editor
-- Moving a track, and renaming or deleting a group, show at once.
-- Track preview plays at the track's own volume and works for muted and linked tracks.
-- Messages show as small notices at the top right. Gap or Crossfade sits under the group's name.
-- New themes can be edited, saved and given presets straight away.
+- **Sections.** Tracks sit in sections by how they play: **Unassigned**, **Background**, **Intermittent** and **Ebb & Flow**, each with its own **New group**. Change a track's Mode, or drag it into another section or group, and it moves there.
+- **Unassigned.** Uploads and files added from another theme land here. Nothing in it plays until you pick a Mode or drag it into a section.
+- **Groups belong to their section.** Background groups are Merry-go-round, Intermittent groups take turns, Ebb & Flow groups play every file at once.
+- **Files from another theme go anywhere.** Intrusion groups are retired: a linked file is an ordinary file that can sit in any section or group. A preset that turns one on still shows ⚭.
+- **Auto is retired.** Each Auto track becomes the mode it was playing as.
+- **Revert changes** puts settings back as they were when Save was last pressed.
+
+#### Sequences and playlists
+- **Sequences.** A theme's presets in the order you choose, each for a random time in a range, gliding into the next. Listed in the Preset menu after the presets; in Home Assistant as "*name* (sequence)" options of the Preset select.
+- **While playing** and **Advanced transitions** change how tracks play and how they come in and leave, for one step of a sequence.
+- **Playlists.** The new **Playlists** page holds themes that play one after another. Home Assistant gets a Playlist select, a Next button and a Step sensor for each channel.
+- **Theme cycling became playlists**, once, on the first start of this version.
+
+See [Sequences and Playlists](Sequences-and-Playlists).
+
+#### Playback
+- **Ebb & Flow rises and falls** between the two knobs of its Volume slider. **Duration** sets how long each rise and fall takes; **Rise** sets how fast it rises: Gradual, or Sudden like gusts of wind.
+- **Pause between plays.** An Ebb & Flow track can play its file once, fade out at its end and pause before it comes back.
+- **Ebb & Flow groups** play every file at once, each rising and falling on its own.
+- **File fades.** **Fade in** and **Fade out** in a track's ⋯ menu, for a file that starts or ends abruptly.
+- **Gaps in presets.** A group's Intermittent **Gap** is saved in presets.
+- **Channels fade in and out** when they start and stop. **Preset changes glide** over 3 seconds.
 
 #### Fixes
-- A new theme said "Theme not found" in the editor until Sonorium restarted, Preview mix showed an error when it restarted after a change, and more. See the [full release notes](https://github.com/synssins/sonorium/blob/main/sonorium_addon/README.md#whats-new).
+- Saving a preset now changes channels that are playing it.
+- **Crossfade** and **Master output gain** on **Settings → Audio Settings** now change the sound in the Home Assistant app.
 
-#### Known issue
-- In the Home Assistant app, **Crossfade** and **Master output gain** on **Settings → Audio Settings** are saved but don't change the sound yet.
+See the [full release notes](https://github.com/synssins/sonorium/blob/main/sonorium_addon/README.md#whats-new).
+
+### Home Assistant Addon v1.6.0: Merry-go-round
+
+- **Merry-go-round** turns a few recordings of the same scene into one continuous bed that crossfades from file to file and never repeats the same way. In 1.7.0, every Background group is a Merry-go-round.
+- **Files from another theme** could be linked into a theme without copying them. (1.6.0 put them in Intrusion groups, which 1.7.0 retired.)
+- **Preset marks:** ★ marks the default preset; ⚭ marks a preset that turns on a file from another theme.
+- Tracks fade in and out over 3 seconds when a preset turns them on or off.
 
 ### Home Assistant Addon v1.5.0 (major release: Themes 2.0)
 
@@ -164,20 +198,21 @@ Your themes are converted automatically the first time 1.5.0 starts. Each theme'
 ## How It Works
 
 1. **Themes** contain audio files that blend together (rain + thunder + wind)
-2. **Channels** stream a theme to one or more speakers
+2. **Channels** stream a theme (or a playlist) to one or more speakers
 3. **Track Settings** let you customize how each audio file plays in the mix
 4. **Presets** save your track configurations for quick recall
+5. **Sequences** play a theme's presets in turn; **playlists** play themes one after another
 
 ### Understanding Playback Modes
 
-Each track has a **mode**, a **volume** and an **interval**. There are four modes:
+Each track has a **mode**, a **volume** and an **interval**. Tracks sit in sections by how they play:
 
 - **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
 - **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
-- **Ebb & Flow:** fades in, plays a while, fades out, then stays quiet before coming back. *Interval* sets how much of the time it's heard. Distant traffic, a passing crowd.
-- **Auto:** picks for you. Under 15 seconds plays Intermittent, longer plays Ebb & Flow. At 100% *interval*, either plays as Background.
+- **Ebb & Flow:** always heard, but never at one level: it rises and falls between the two knobs of its Volume slider, gliding from one level to the next, never the same way twice. *Duration* sets how long each rise and fall takes, from shorter to longer. Wind, surf, rain that gusts.
+- **Unassigned:** uploads and files added from another theme start here. Nothing here plays. Pick each file's Mode, or drag it into a section or a group.
 
-A **group** is a folder of tracks inside a theme. Its **Mode** sets how it plays: Intermittent plays one track at a time with a gap; Merry-go-round makes a continuous bed. An **Intrusion** group is a layer a preset turns on, and it can hold files linked from other themes.
+- **Groups:** a group belongs to its section and plays that section's way: Background groups are Merry-go-round, Intermittent groups take turns, Ebb & Flow groups play every file at once. Make one with the section's New group.
 
 See [Track Settings](Track-Settings) for detailed explanations with examples.
 
@@ -185,16 +220,16 @@ See [Track Settings](Track-Settings) for detailed explanations with examples.
 
 Presets are saved snapshots of a theme's track settings. Each preset stores:
 - Which tracks are enabled or muted
-- Volume and interval for each track
-- Playback modes (Background, Intermittent, Ebb & Flow, Auto)
-- Gapless flags and group settings
+- Volume and interval (or duration) for each track
+- Playback modes (Background, Intermittent, Ebb & Flow)
+- Gapless flags and group settings, including an Intermittent group's Gap
 
 This lets you create multiple versions of the same theme. For example, a "Thunderstorm" theme might have:
-- **Light Rain** preset: Thunder muted, rain at 50% Interval
+- **Light Rain** preset: Thunder muted, rain quiet
 - **Heavy Storm** preset: All tracks enabled, thunder at a high Interval
 - **Sleep Mode** preset: Only soft rain, everything else muted
 
-Switch between presets from the channel card or Theme Editor. Each channel keeps its own preset, so two channels on one theme can use different presets. Tracks a preset turns on or off fade in or out over 3 seconds.
+Switch between presets from the channel card or Theme Editor. Each channel keeps its own preset, so two channels on one theme can use different presets. Picking a preset glides the mix to it over 3 seconds. A [sequence](Sequences-and-Playlists) plays presets in turn, like a storm that rolls in and passes over.
 
 ## Creating Realistic Soundscapes
 
@@ -203,10 +238,10 @@ The key to natural-sounding ambience is **variation**. Real environments aren't 
 **Example: Realistic Rainstorm**
 
 Instead of rain that plays at constant volume forever:
-- Set rain to **Ebb & Flow at 80% Interval** - it fades in and out like real rain intensity changing
-- Put thunder cracks in a **group** - occasional rumbles that take turns, never overlapping
-- Set wind to **Ebb & Flow at 60% Interval** - gusts come and go naturally
-- Set distant traffic to **Ebb & Flow at 30% Interval** - appears occasionally, adding depth
+- Set rain to **Ebb & Flow** - it swells and eases off like real rain
+- Put thunder cracks in an **Intermittent group** - occasional rumbles that take turns, never overlapping
+- Set wind to **Ebb & Flow** with **Rise** toward Sudden - gusts that jump up and ease back down
+- Set rain on a tin roof to **Ebb & Flow** with **Pause between plays** - it comes and goes
 
 The result: A soundscape that breathes and changes, feeling more like an open window than a loop.
 

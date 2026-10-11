@@ -12,6 +12,7 @@
 ### Configuration
 - [Track Settings](Track-Settings)
 - [Presets](Presets)
+- [Sequences and Playlists](Sequences-and-Playlists)
 
 ### Home Assistant
 - [HA Integration](Home-Assistant-Integration)
