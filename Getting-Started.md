@@ -53,13 +53,13 @@ Sonorium finds the speakers in your home (from Home Assistant, and on your netwo
 
 ![Find the speaker and turn it on](images/getting-started-speakers-2.png)
 
-The **Speakers** page lists every speaker Sonorium knows about, grouped by floor and area (for example "Ground Level · Office"). The number next to the page title is how many speakers are turned on, out of how many were found. Each row shows:
+The **Speakers** page lists every speaker Sonorium knows about, grouped by floor and area (for example "Ground Level · Office"). Each row shows:
 
 - **The dot** on the left: filled in when the speaker is online and can be reached.
 - **Name:** the speaker's name. Click it to rename the speaker in Sonorium.
-- **Source:** where the speaker came from. **HA** means Home Assistant, **Discovered** means Sonorium found it on your network, **Manual** means it was added by hand. A second badge shows how Sonorium talks to it, such as **Cast** (Google Cast) or **LinkPlay**.
+- **Source:** How the speaker is connected to Sonorium. **HA** means Home Assistant, **Discovered** means Sonorium found it on your network, **Manual** means it was added by hand. There may be more than one entry for this. Finally, a badge shows how Sonorium talks to it, such as **Cast** (Google Cast), **Sonos**, **Linkplay**, or **Airplay**.
 - **Address:** the speaker's network address or Home Assistant name.
-- **Area:** the room the speaker is in. Channels can pick speakers by area.
+- **Area:** This is generally populated when the speaker is discovered in HA. It can be changed in Sonorium; changing it here does not change the area inside of HA. Channels can pick speakers by area.
 - **Offset:** makes this speaker louder or quieter than the channel's volume, for a speaker that plays louder or softer than the rest.
 - **Test:** plays a short, quiet chime on the speaker, so you can check you have the right one.
 - **Use:** the switch that turns the speaker on for Sonorium.
