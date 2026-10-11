@@ -1,206 +1,150 @@
 # Presets
 
-Presets let you save and recall track configurations for a theme. Create multiple versions of the same theme—a calm version, an intense version, a focus-friendly version—and switch between them instantly.
+## What is a preset?
 
-## What's in a Preset?
+A preset is a saved version of a theme's mix. The sound files stay the same; what changes is how each one plays. One "Rainstorm" theme can hold a gentle drizzle, a heavy storm with frequent thunder, and a quiet version for sleeping, each as a preset, instead of three copies of the theme.
 
-A preset saves all track settings for a theme:
-- Volume levels (for Ebb & Flow, both knobs of the Volume slider)
-- Interval (Intermittent) and Duration (Ebb & Flow)
-- Playback modes (Background, Intermittent, Ebb & Flow)
-- Ebb & Flow's Pause between plays and its Pause range
-- Gapless loop settings
-- Mute states
-- Group volume, interval and mute, and an Intermittent group's **Gap**, so one preset can bring the thunder more often than another
+A preset saves, for every track:
+- its volume (for Ebb & Flow, the minimum and maximum)
+- its Interval (Intermittent) or Duration and Rise (Ebb & Flow)
+- its playback mode
+- whether it is muted
+- Ebb & Flow's Pause between plays and Pause range
+- Gapless
 
-Presets do **not** save:
-- Which speakers are selected
-- Channel volume
-- Theme metadata (name, categories, icon)
-- A group's mode and Crossfade (they belong to the theme)
-- A file's Fade in and Fade out (they belong to the file)
+and for every group: its volume, Interval or Duration, mute, an Intermittent group's **Gap**, and an Ebb & Flow group's Pause between plays and Rise. So one preset can bring the thunder more often than another.
 
----
+A preset does **not** save the theme's name, categories or icon, a group's mode or Crossfade (they belong to the theme), or a file's Fade in and Fade out (they belong to the file). Speakers and channel volume belong to the channel, not the theme.
 
-## Why Use Presets?
+**Each channel has its own preset.** Two channels can play the same theme with different presets, for example the quiet version in the bedroom and the storm in the living room.
 
-The same collection of audio files can create very different moods depending on settings.
-
-**Example: A "Rainstorm" theme with three presets:**
-
-| Preset | Description | Settings |
-|--------|-------------|----------|
-| **Light Rain** | Gentle background | Thunder muted, rain quiet, wind low |
-| **Heavy Storm** | Dramatic atmosphere | Thunder at 40% Interval with a short Gap, rain loud, wind gusting (Ebb & Flow) |
-| **Sleep Mode** | Non-distracting | Only steady rain, everything else muted |
-
-Instead of creating three separate themes, you create one theme with three presets.
-
-## Each Channel Has Its Own Preset
-
-Each channel keeps its own preset. Two channels can play the same theme with different presets, for example "Sleep Mode" in the bedroom and "Heavy Storm" in the living room. Changing the preset on one channel doesn't change the other. (Before 1.5.0, channels on the same theme shared one preset.)
-
-## Switching Presets
-
-Picking a preset glides the mix to it over 3 seconds: volumes and intervals move smoothly, and tracks it turns on or off fade in or out. A [sequence](Sequences-and-Playlists) glides over its ramp time.
-
-Saving a preset changes channels that are playing it.
+**Switching presets is smooth.** Picking a preset glides the mix to it over 3 seconds: volumes move gradually, and tracks the preset turns on or off fade in or out.
 
 ---
 
-## Creating a Preset
+## How to create a preset
 
-1. Open a theme in the Theme Editor (click **Edit** on the Themes page)
-2. Adjust track settings to your liking
-3. In the presets area at the bottom, click **New** (makes a new preset from the current mix)
-4. Enter a name (for example "Calm Evening", "Work Mode", "Full Intensity")
-5. Click **Save Theme**. This is required after saving a preset.
+![Step 1](images/make-sequence-1.png)
 
-Your preset is now available from:
-- The preset list in the Theme Editor
-- Channel cards and the channel editor
-- The steps of a [sequence](Sequences-and-Playlists)
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
 
----
+![Step 2](images/make-sequence-2.png)
 
-## Loading a Preset
+**2:** On the theme's card, click **Edit**.
 
-### From the Theme Editor
-1. Edit the theme
-2. Pick a preset in the presets area at the bottom
-3. Click **Load** to apply its settings
+![Steps 3, 4 and 7](images/preset-create-1.png)
 
-The editor opens with no preset selected, so you don't overwrite one by accident.
+**3:** Set up the mix the way you want it: volumes, modes, mutes and so on.
 
-### From a Channel Card
-1. On the Channels page, find a channel playing this theme
-2. Click the preset dropdown on the channel card
-3. Select a preset; it applies at once to that channel only
+**4:** Click **New**, at the bottom of the window. A small box opens.
 
-This is the fastest way to change a theme's mood without interrupting playback. **Default settings** plays the theme without a preset.
+![Steps 5 and 6](images/preset-create-2.png)
 
-The theme's sequences are listed after its presets, marked with the sequence icon (square, triangle, circle). Picking one plays its presets in turn; picking a preset stops it. See [Sequences and Playlists](Sequences-and-Playlists).
+**5:** Type a name for the preset, for example "Calm Evening".
+
+**6:** Click **OK**. The preset is made from the current mix and is now the one loaded in the **Preset** box.
+
+**7:** Click **Save theme**.
+
+The preset is now in the **Preset** box of every channel playing this theme, and can be a step of a [sequence](Sequences-and-Playlists).
 
 ---
 
-## Managing Presets
+## How to change a preset
 
-### Update an Existing Preset
-1. Load the preset
-2. Make changes to track settings
-3. Click **Save preset** (saves the loaded preset)
-4. Click **Save Theme**
+![Steps 1 and 2](images/preset-pick.png)
 
-### Rename a Preset
-1. Edit the theme
-2. Pick the preset
-3. Open the presets **⋯** menu and pick **Rename**
-4. Enter the new name
+**1:** In the Theme Editor, click the **Preset** box at the bottom of the window. The list shows **Current settings** (the theme with no preset), then the presets, then the sequences.
 
-### Delete a Preset
-1. Edit the theme
-2. Pick the preset
-3. Open the presets **⋯** menu and pick **Delete**
-4. Confirm deletion
+**2:** Click the preset. Its settings are loaded into the editor.
+
+![Steps 3, 4 and 5](images/preset-update.png)
+
+**3:** Make your changes.
+
+**4:** Click **Save preset**.
+
+**5:** Click **Save theme**.
+
+Channels playing the preset glide to the new settings as soon as it is saved. Until then, they keep playing the preset as it was saved before.
 
 ---
 
-## Default Preset
+## The default preset
 
-Set a preset to load automatically when the theme is selected:
+A theme can have one default preset, marked **★**. When a channel picks the theme, Sonorium picks its default preset with it.
 
-1. Edit the theme
-2. Pick your preset
-3. Click its star, or pick **Set as default** in the presets **⋯** menu
-4. The star fills in to show it's the default
-
-When you select this theme for a channel, the default preset's settings are applied automatically.
-
-### Clearing the Default
-Click the filled star on the current default preset to remove default status. The theme will load with its base settings instead.
+To make a preset the default, open the **Preset** box in the Theme Editor and click the **☆** next to the preset (**3** in the picture under [How to change a preset](#how-to-change-a-preset)), or use **Set as default** in the presets **⋯** menu. To change the default, make another preset the default.
 
 ---
 
-## Preset Marks
+## The presets ⋯ menu
 
-Two marks show what a preset does:
+![The presets menu](images/preset-menu.png)
 
-- **★** marks the default preset.
-- **⚭** marks a preset that turns on a file from another theme (see [Files from another theme](Themes#files-from-another-theme)).
+**1:** With a preset loaded, click **⋯** next to the **Preset** box.
 
-A preset with both shows ★ first, then ⚭. The marks show in the Theme Editor, on the channel cards, and in the channel's Edit dialog.
+- **A: Rename…:** gives the loaded preset a new name.
+- **B: Set as default:** makes the loaded preset the theme's default.
+- **C: Import…:** adds a preset from a file exported from another copy of Sonorium.
+- **D: Export:** saves the loaded preset as a file.
+- **E: Delete…:** deletes the loaded preset. Sonorium asks you to confirm first.
 
----
-
-## Presets and Files from Another Theme
-
-A preset can bring in sounds from another theme. Linked files start muted, so the theme's own sound doesn't change. A preset turns them on, and can turn other tracks off.
-
-**Example:** a "Campsite" theme links rain from your "Rainy Day" theme. The "Rain" preset turns the rain on and mutes the crickets. Pick it on a channel and the rain fades in while the crickets fade out. See [Themes](Themes#files-from-another-theme) to set this up.
+Exporting a whole theme (see [Themes](Themes#exporting-and-importing)) includes all of its presets and sequences.
 
 ---
 
-## Sharing Presets
+## How to pick a preset on a channel
 
-### Export a Preset
-1. Edit the theme
-2. Pick your preset
-3. Open the presets **⋯** menu and pick **Export**
-4. A JSON file downloads
+![Pick a preset on a channel](images/preset-channel.png)
 
-### Import a Preset
-1. Edit the theme
-2. Open the presets **⋯** menu and pick **Import**
-3. Select a preset JSON file
-4. The preset is added to this theme
+**1:** On the **Channels** page, click the channel's **Preset** box.
 
-### Presets in Theme Exports
-When you export a theme as a zip file, all presets and sequences are included (in `presets.json`). Anyone who imports your theme gets them too.
+**2:** Click the preset. The channel glides to it, without stopping.
+
+**Default settings** plays the theme with no preset. The entries after the presets, marked with the sequence icon, are sequences (see [Sequences and Playlists](Sequences-and-Playlists)).
 
 ---
 
-## Preset Ideas
+## Preset marks
 
-### Work vs. Relaxation
-Create two presets for the same nature theme:
-- **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) quieter
-- **Relaxation:** Every track on
+- **★** marks the theme's default preset.
+- **⚭** marks a preset that turns on a file linked from another theme (see [Themes](Themes#files-from-another-theme)).
 
-### Time of Day
+The marks show in the Theme Editor, on the channels and in the channel's Edit window.
+
+---
+
+## Preset ideas
+
+### Work and relaxation
+- **Work:** mute the occasional sounds that catch your attention (bird calls, thunder) and keep the steady background quieter.
+- **Relaxation:** every track on.
+
+### Time of day
 For a forest theme:
-- **Morning:** Morning birds often (high Interval), owls and insects muted
-- **Afternoon:** Moderate birds, add cicadas or insects
-- **Evening:** Birds rarely, crickets, owls and frogs often
+- **Morning:** birds often (a high Interval), owls and insects muted.
+- **Afternoon:** fewer birds, cicadas added.
+- **Evening:** birds rarely; crickets, owls and frogs often.
 
-### Intensity Levels
-For a storm theme:
-- **Distant Storm:** Low thunder Interval (10%), light rain
-- **Approaching Storm:** Medium thunder (30%), increasing wind
-- **Direct Hit:** High thunder (50%), heavy rain, strong wind
-- **Aftermath:** Light rain, no thunder, calming
+### A storm that builds
+- **Distant storm:** thunder rarely (a low Interval), light rain.
+- **Approaching storm:** thunder more often, more wind.
+- **Direct hit:** thunder often, heavy rain, strong wind.
+- **Aftermath:** light rain, no thunder.
 
 Put these four in a [sequence](Sequences-and-Playlists) and the storm rolls in, passes over and clears on its own.
 
-### Focus Variations
-For any theme:
-- **Deep Focus:** Only Background, non-distracting sounds. Mute all Intermittent/accent sounds
-- **Light Background:** Accents rare (low Interval), everything quieter, for subtle ambience
-- **Full Immersion:** Everything enabled at designed levels
-
-### Dynamic Weather
+### Steady or changing rain
 For a rain theme with Ebb & Flow tracks:
-- **Steady Rain:** The two Volume knobs close together, a longer Duration: little variation
-- **Variable Weather:** The knobs far apart, so the rain swells and eases off
-- **Clearing Storm:** Rain with Pause between plays on, so it comes and goes; birds turned on
+- **Steady rain:** the minimum and maximum volume close together, a longer Duration: little change.
+- **Changing weather:** the minimum and maximum far apart, so the rain gets heavier and lighter.
+- **Clearing storm:** rain with Pause between plays on, so it comes and goes; birds turned on.
 
 ---
 
 ## Tips
 
-1. **Name presets descriptively** - "Calm Morning" is better than "Preset 1"
-2. **Set a sensible default** - The preset most people would want when first selecting the theme
-3. **Include presets when sharing** - They showcase what your theme can do
-4. **Use channel preset selection** - Much faster than opening the theme editor every time
-5. **Think about context** - A preset for working, one for sleeping, one for relaxing
-6. **Use Ebb & Flow in presets** - The same track with different Volume knobs and Duration creates very different feels
-7. **One preset per channel** - Two channels on one theme can each use a different preset
+- Name presets for what they sound like or when you'd use them: "Calm Morning" says more than "Preset 1".
+- Make the preset most people would want first the default.
+- Picking presets on the channel is quicker than opening the Theme Editor.
