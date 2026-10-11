@@ -1,228 +1,172 @@
 # Speakers
 
-Sonorium streams audio to any media player in your Home Assistant setup. This guide covers speaker selection, groups, and troubleshooting.
+Sonorium plays its sound on the speakers in your home. A channel sends one stream of audio to one or more speakers; every speaker on that channel hears the same thing at the same time.
 
-## Speaker Discovery
-
-Sonorium automatically discovers all `media_player` entities in Home Assistant, organized by:
-- **Floor** (if configured in HA)
-- **Area** (room assignment)
-- **Individual speakers**
-
-### Refreshing Speakers
-If you've added new speakers to Home Assistant:
-1. Go to **Settings** → **Speakers**
-2. Click **Refresh from HA** (or **Rescan network** when network speakers are on)
-
-Settings → Speakers lists every speaker grouped by floor and area. For each one you can rename it, set its area, set a volume offset, play a test sound, and turn it on or off.
+To turn on your first speaker and play to it, see [Getting Started](Getting-Started). This page covers the rest.
 
 ---
 
-## Selecting Speakers
+## Where speakers come from
 
-When creating or editing a channel, you can select speakers by:
+- **Home Assistant:** in the Home Assistant app, every `media_player` in Home Assistant is listed, with its floor and area. In the Docker version, the same happens once Home Assistant is connected (**Settings → Connection**).
+- **Your network (Docker):** Sonorium searches your network for Google Cast, Sonos, DLNA, AirPlay, LinkPlay and HEOS speakers by itself, and searches again from time to time.
+- **Added by hand (Docker):** a speaker Sonorium doesn't find can be added by its address (see [How to add a speaker by its address](#how-to-add-a-speaker-by-its-address)).
 
-### Individual Selection
-Click specific speakers to include them.
+A speaker found both in Home Assistant and on the network is listed once. You choose which way Sonorium plays to it with **Play via** (see [The speaker's ⋯ menu](#the-speakers--menu)).
 
-### Area Selection
-Click an area name to select all speakers in that room.
-
-### Floor Selection
-Click a floor name to select all speakers on that floor.
-
-### Mixed Selection
-Combine all methods—select a floor, then deselect specific speakers you don't want.
+Sonorium only uses the speakers you turn on. A speaker that is turned off never shows up when you build a channel.
 
 ---
 
-## Speaker Groups
+## The Speakers page
 
-Create reusable speaker combinations:
+Open it from **Settings → Speakers** in the menu on the left.
 
-1. Go to **Settings** → **Speaker Groups**
-2. Click **Add group** in the top bar
-3. Name your group (for example "Downstairs", "Party Mode", "Whole House")
-4. Tick floors, areas or speakers. A ticked floor or area also includes speakers added there later.
-5. Save
+![The Speakers page](images/speakers-page.png)
 
-### Using Groups
-When selecting speakers for a channel:
-1. Click the **Groups** tab
-2. Select a saved group
-3. All speakers in that group are selected
+- **A: Search:** finds speakers by name.
+- **B: All, Home Assistant, Discovered, Manual:** shows only the speakers from one source.
+- **C: Hide offline:** hides speakers that can't be reached right now.
+- **D: Rescan network:** searches the network for speakers again (Docker). The line next to it says when the last search ran and how many speakers it found.
+- **E: Add speaker:** adds a speaker by its address (Docker).
 
-### Editing Groups
-1. Go to **Settings** → **Speaker Groups**
-2. Click Edit on a group
-3. Modify speakers or name
-4. Save changes
+Speakers are grouped by floor and area. Each group's header says how many of its speakers are turned on.
 
----
+![One speaker's row](images/speakers-row.png)
 
-## Live Speaker Management
+- **F:** filled in when the speaker is online and can be reached.
+- **G: Name:** click it to rename the speaker in Sonorium. The name in Home Assistant doesn't change.
+- **H: Source:** How the speaker is connected to Sonorium. **HA** means Home Assistant, **Discovered** means Sonorium found it on your network, **Manual** means it was added by hand. There may be more than one entry for this. Finally, a badge shows how Sonorium talks to it, such as **Cast** (Google Cast), **Sonos**, **Linkplay**, or **Airplay**.
+- **I: Address:** the speaker's network address, or its Home Assistant name.
+- **J: Area:** This is generally populated when the speaker is discovered in HA. It can be changed in Sonorium; changing it here does not change the area inside of HA. Channels can pick speakers by area.
+- **K: Offset:** plays this speaker louder or quieter than the channel's volume (from −20% to +20%), for a speaker that is naturally louder or softer than the others.
+- **L: Test:** plays a short, quiet chime on the speaker, to check you have the right one.
+- **M: Use:** turns the speaker on for Sonorium.
+- **N: ⋯:** more options. A dot on it means the speaker's name or Play via was changed.
 
-Add or remove speakers from a playing channel without stopping playback:
-
-### Adding Speakers
-1. Edit the channel
-2. Select additional speakers
-3. Save—new speakers start playing immediately
-
-### Removing Speakers
-1. Edit the channel
-2. Deselect speakers
-3. Save—removed speakers stop, others continue uninterrupted
-
-All speakers on the same channel hear identical audio. This is a broadcast model—speakers join the stream in progress rather than starting their own independent playback.
+Every change on this page is saved straight away.
 
 ---
 
-## Disabling Speakers
+## The speaker's ⋯ menu
 
-Hide speakers you don't want Sonorium to use:
+![The speaker's menu](images/speakers-menu.png)
 
-1. Go to **Settings** → **Speakers**
-2. Find the speaker
-3. Turn off its **Use** switch
+**1:** Click **⋯** on the speaker's row.
 
-Disabled speakers:
-- Don't appear in speaker selection
-- Won't be included in area/floor selections
-- Can be re-enabled anytime
-
-**Common reasons to disable:**
-- TV media players (you probably don't want ambient sound on your TV)
-- Devices that don't support HTTP audio streams
-- Speakers reserved for other purposes (doorbell announcements, etc.)
+- **2a: Rename:** the same as clicking the name.
+- **2b: Reset name:** goes back to the speaker's own name. Shown greyed out when the name hasn't been changed.
+- **3: Play via:** for a speaker found in more than one way, which way Sonorium plays to it: through Home Assistant, or straight to the speaker over your network. Playing straight to the speaker doesn't depend on Home Assistant.
+- **Remove:** for a speaker added by hand, removes it.
 
 ---
 
-## Stream URL Configuration
+## How to add a speaker by its address
 
-Speakers receive audio via HTTP stream. The URL format is:
-```
-http://YOUR_HA_IP:8008/stream/channel1
-```
+In the Docker version, a speaker Sonorium doesn't find on its own (for example on another part of your network) can be added by its address. On the **Speakers** page, click **Add speaker** (**E** above).
 
-### Common Issue: Speakers Can't Connect
+![Add a speaker](images/speakers-add.png)
 
-Many speakers (Google Cast, Sonos, Echo) cannot resolve `homeassistant.local`.
-
-**Fix:**
-1. Go to Home Assistant **Settings** → **Add-ons** → **Sonorium** → **Configuration**
-2. Change `sonorium__stream_url` to use your HA's IP address
-3. Example: `http://192.168.1.100:8008`
-4. Save and restart Sonorium
-
-### Finding Your HA IP Address
-- Check your router's device list
-- In Home Assistant: **Settings** → **System** → **Network**
-- Use a static IP or DHCP reservation for reliability
+- **A: Address:** the speaker's IP address or network name.
+- **B: Port:** leave it on **Auto** unless you know the speaker uses a different one.
+- **C: Type:** **Detect automatically**, or the kind of speaker: Google Cast, Sonos, DLNA / UPnP, AirPlay, LinkPlay / Arylic or HEOS (Denon / Marantz).
+- **D: Area:** the room the speaker is in.
+- **E: Name:** leave it empty to use the speaker's own name.
+- **F: Check connection:** tries to reach the speaker before adding it, and says whether it worked.
+- **G: Add speaker:** adds it to the list.
 
 ---
 
-## Supported Speakers
+## Speaker groups
 
-Sonorium works with any media player that supports HTTP audio streams.
+A speaker group is a saved set of speakers, for example "Downstairs" or "Whole house". When you build a channel, you can pick the group instead of ticking each speaker.
 
-### Home Assistant Addon
+### How to make a speaker group
 
-Sonorium can stream to any `media_player` entity in your Home Assistant setup:
+![Steps 1 and 2](images/groups-1.png)
 
-- **Google Cast devices** (Chromecast, Google Home, Nest Hub, Nest speakers)
-  - v1.2.66+: Works across VLANs via automatic HA API fallback
-  - Sonorium uses pychromecast for direct control when possible
-  - Falls back to HA's `media_player.play_media` when IP discovery fails
-- **Sonos speakers** (native support via SoCo library with `force_radio=True`)
-  - v1.2.66+: Fixed WebSocket errors in large HA installations (9000+ devices)
-- Amazon Echo (via HA integration)
-- VLC media player
-- Music Assistant players
-- Most smart speakers with Home Assistant integration
+**1:** On the **Channels** page, click **Settings** in the menu on the left. The menu opens to show the settings pages.
 
-### Standalone Windows App
+**2:** Click **Speaker Groups**.
 
-The Windows app supports these speaker types directly (no Home Assistant required):
+![Step 3](images/groups-2.png)
 
-- **Local Audio** - Play through your computer's default audio device
-- **DLNA/UPnP** - Network speakers via DLNA protocol (SSDP discovery)
-- **Sonos** - Direct Sonos streaming via SoCo library with `force_radio=True` mode
-- **Arylic/Linkplay** - Native HTTP API streaming (`setPlayerCmd:play:{url}`)
+**3:** Click **Add group** in the top right. The **Add group** window opens.
 
-### May Have Issues
-- Some Bluetooth speakers (depends on HA integration capabilities)
-- Speakers behind restrictive firewalls
-- Devices that only support specific protocols (not HTTP streams)
+![Steps 4, 5 and 6](images/groups-3.png)
 
-### Not Supported
-- Speakers without Home Assistant integration (for HA addon)
-- Direct Bluetooth connections (audio-only, no network streaming)
-- AirPlay-only devices (AirPlay 2 support is in development)
+**4:** Type a name for the group.
+
+**5:** Tick the floors, areas or speakers to include. Ticking a floor or an area includes every speaker in it, including speakers added to it later.
+
+**6:** Click **Add group**.
+
+To use the group, pick it in the channel's **New Channel** or **Edit** window. The **Speaker group** choice appears there once you have at least one group.
 
 ---
 
-## Multi-Room Audio
+## Changing a channel's speakers while it plays
 
-### Same Channel, Multiple Speakers
-All speakers on the same channel hear identical audio. When a new speaker is added to a playing channel, it joins at the current playback position—everyone hears the same thing at the same time.
+Open the channel's **Edit** window (✎ on the channel), tick or untick speakers, and save. Speakers you add join the stream where it is, so they play in step with the others. Speakers you remove stop; the rest carry on without a break.
 
-### Different Channels, Different Themes
-Run multiple channels with different themes simultaneously:
-- **Channel 1:** Forest theme → Living room speakers
-- **Channel 2:** Rain theme → Bedroom speakers
-- **Channel 3:** Ocean theme → Office speaker
-- **Channel 4:** Tavern theme → Game room
+---
 
-### Volume Control
-- **Channel volume:** Affects the audio stream level sent to all speakers on that channel
-- **Speaker volume:** Set individually via Home Assistant or each speaker's app
+## Volume
 
-**Tip:** For consistent multi-room volume, set channel volume to a moderate level and adjust individual room volumes at the speaker level.
+Three things set how loud a speaker is:
+
+1. **The channel's volume:** the slider on the channel. It applies to every speaker on the channel.
+2. **The speaker's Offset** on the Speakers page: makes one speaker louder or quieter than the rest of its channel.
+3. **The speaker's own volume:** set in Home Assistant or the speaker's own app.
+
+For even volume across rooms, leave the channel at a moderate level, then use each speaker's Offset to even them out.
+
+---
+
+## Stream address (Home Assistant app)
+
+Speakers fetch the sound from Sonorium over your network, at an address like `http://<your Home Assistant address>:8008/stream/channel1`. Many speakers (Google Cast, Sonos, Echo) can't look up `homeassistant.local`. If a speaker doesn't play:
+
+1. In Home Assistant, go to **Settings → Add-ons → Sonorium → Configuration**.
+2. Set `sonorium__stream_url` to your Home Assistant's IP address with port 8008, for example `http://192.168.1.100:8008`.
+3. Save, and restart Sonorium.
+
+Give Home Assistant a fixed IP address (a DHCP reservation in your router), so the address doesn't change.
+
+---
+
+## Supported speakers
+
+**Home Assistant app:** any `media_player` in Home Assistant that can play an internet audio stream: Google Cast (Chromecast, Google Home, Nest), Sonos, Amazon Echo, Music Assistant players, VLC and most smart speakers with a Home Assistant integration.
+
+**Docker:** Google Cast, Sonos, DLNA / UPnP, AirPlay, LinkPlay / Arylic and HEOS speakers on your network, plus Home Assistant's speakers when Home Assistant is connected.
+
+**Windows app:** this computer's own speakers, DLNA / UPnP, Sonos and Arylic / LinkPlay. See [Standalone App](Standalone-App).
+
+Direct Bluetooth speakers aren't supported: Sonorium streams over the network.
 
 ---
 
 ## Troubleshooting
 
-### Speaker Shows "Unavailable"
-- Check the speaker is powered on
-- Verify Home Assistant can see it (check media_player entity in Developer Tools → States)
-- Refresh speakers in Sonorium settings
-- Check HA logs for integration errors
+### A speaker is listed as offline
+- Check the speaker is switched on and connected to your network.
+- In the Home Assistant app, check Home Assistant can see it: **Developer Tools → States**, find its `media_player`.
+- In the Docker version, click **Rescan network** on the Speakers page.
 
-### Speaker Not Playing
-1. **Check stream URL** - Must use IP address, not `homeassistant.local`
-2. **Test the speaker** - Can it play other HTTP audio from HA?
-3. **Check network** - Is the speaker on the same network as HA?
-4. **Look at entity state** - In HA Developer Tools → States, find the media_player and check its state
+### A speaker doesn't play
+1. **Test it:** click **Test** on its row on the Speakers page. If you hear the chime, the speaker is reachable.
+2. **Check the stream address** (Home Assistant app): it must use an IP address, not `homeassistant.local` (see [Stream address](#stream-address-home-assistant-app)).
+3. **Check the network:** the speaker must be able to reach the computer Sonorium runs on. Speakers on a separate network (a guest Wi-Fi, or another VLAN) often can't.
+4. **Try Play via:** for a speaker found in more than one way, switch **Play via** in its ⋯ menu.
 
-### Cast Device on Different VLAN
-If your Cast device is on a different network segment (VLAN) from Home Assistant:
-- v1.2.66+ automatically falls back to HA's `media_player.play_media` service
-- Check addon logs for "Using HA API fallback" message
-- Verify HA can control the Cast device (test volume control)
-- If volume works but audio doesn't, check the stream URL is reachable from the Cast device's network
+### Sound cuts out
+- Wi-Fi congestion or a weak signal at the speaker.
+- Too many channels at once for the computer running Sonorium: check its CPU and memory.
 
-### Audio Cuts Out
-- **Network issues** - WiFi congestion or interference
-- **Too many channels** - Reduce simultaneous streams
-- **Resource limits** - Check HA server CPU/memory usage
-- **Distance from router** - Try moving speakers or adding WiFi coverage
+### Speakers on the same channel are slightly out of step
+A small delay between speakers is normal over Wi-Fi. A large one usually means a congested network; wired speakers stay closer in step.
 
-### Delay Between Speakers
-Some delay is normal due to network latency. Speakers on the same channel should be reasonably synchronized, but perfect sync across WiFi is difficult.
-
-- Minor delay (under 1 second) is typical
-- Significant delay suggests network congestion
-- Wired connections (Ethernet) reduce latency
-
-### Speaker Plays Wrong Audio
-- Ensure all speakers are on the same channel
-- Old streams may be cached—stop the channel completely, wait a moment, restart
-- Check no other HA automations are controlling the speaker
-- Verify the channel is actually playing (check the Channels page)
-
-### Echo or Double Audio
-- The same speaker may be selected twice (once directly, once via area/group)
-- Check speaker isn't also controlled by another integration playing the same content
-- Verify only one Sonorium channel is targeting that speaker
+### The same sound plays twice on one speaker
+- The speaker may be on two channels at once: check each channel's speakers.
+- Another automation or app may be playing to it as well.
