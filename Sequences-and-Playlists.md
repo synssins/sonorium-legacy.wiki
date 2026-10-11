@@ -1,6 +1,6 @@
 # Sequences and Playlists
 
-New in 1.7.0. A channel can now change over time:
+New in 1.6.1. A channel can now change over time:
 
 - A **sequence** walks through a theme's presets, gliding from one to the next. For example, a mild summer storm that becomes a heavy one.
 - A **playlist** plays themes one after another on a channel.
@@ -12,8 +12,6 @@ New in 1.7.0. A channel can now change over time:
 ![Edit sequence](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Sequence_Editor.png)
 
 A theme can have sequences: some of its presets in the order you choose. Each preset plays for a random time in a range, then the channel glides into the next one. At the end a sequence plays the list backwards, starts again or stops.
-
-These are the same words as the **?** help in the Theme Editor:
 
 - **Sequence:** plays presets of this theme in the order you choose, gliding from one to the next. Marked with the sequence icon (square, triangle, circle).
 - **Sequences menu:** lists this theme's sequences. Pick one to edit it, or Add sequence to make one.
@@ -109,7 +107,7 @@ In Home Assistant, each channel has a **Playlist** select, a **Next** button and
 
 ### Theme cycling became playlists
 
-Older versions had theme cycling on each channel. The first time 1.7.0 starts, a channel's theme cycling is turned into a playlist, once.
+Older versions had theme cycling on each channel. The first time 1.6.1 starts, a channel's theme cycling is turned into a playlist, once.
 
 ---
 

@@ -146,7 +146,7 @@ The default is `auto`: Sonorium finds the address speakers use to reach it. If a
 
 ## Understanding Playback Modes
 
-Each track has a **mode**, a **volume** and an **interval**. Tracks sit in sections by how they play:
+Each track has a **mode** and a **volume**; the rest depends on its section. Tracks sit in sections by how they play:
 
 - **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
 - **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.

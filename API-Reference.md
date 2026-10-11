@@ -502,7 +502,7 @@ A group is a subfolder of the theme. Its `mode` sets how it plays:
 | `merry_go_round` | Merry-go-round (Background section) | A continuous bed: each file crossfades into the next, picked at random. `crossfade` sets the overlap. |
 | `ebb_flow` | Ebb & Flow group (Ebb & Flow section) | Every file plays at once, each rising and falling on its own. |
 
-Intrusion groups are retired: themes are converted once when 1.7.0 loads them, and the API no longer accepts `"intrusion"`.
+Intrusion groups are retired: themes are converted once when 1.6.1 loads them, and the API no longer accepts `"intrusion"`.
 
 Mode and crossfade are theme settings; presets never save them.
 

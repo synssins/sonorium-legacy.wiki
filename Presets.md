@@ -164,7 +164,7 @@ When you export a theme as a zip file, all presets and sequences are included (i
 ### Work vs. Relaxation
 Create two presets for the same nature theme:
 - **Work Mode:** Mute occasional distracting sounds (bird calls, thunder), keep steady background (rain, wind) quieter
-- **Relaxation:** Enable all sounds for a full immersive experience
+- **Relaxation:** Every track on
 
 ### Time of Day
 For a forest theme:

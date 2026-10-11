@@ -2,7 +2,7 @@
 
 Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundscape mixer available as a **Home Assistant addon**, a **Docker** image and a **standalone Windows application**.
 
-**Home Assistant Addon Version: 1.7.0**
+**Home Assistant Addon Version: 1.6.1**
 **Standalone App Version: 0.2.48-dev (Beta)**
 
 ## Quick Links
@@ -63,9 +63,9 @@ Ambient soundscapes are more than background noise—they can help with focus, r
 
 ## What's New
 
-### Home Assistant Addon v1.7.0: Sequences, Playlists and a new Channels page
+### Home Assistant Addon v1.6.1: Refinements
 
-A channel can now **change over time**. A **sequence** walks through a theme's presets, gliding from one to the next (a mild summer storm that becomes a heavy one), and a **playlist** plays themes one after another. **Ebb & Flow** sounds now rise and fall instead of coming and going. The **Theme Editor** sorts tracks into sections by how they play, and the **Channels** page is rebuilt: every channel is a block of the same size, with **Next**, **Recent changes**, a speaker **mute**, and a **headphones** button to listen in your browser.
+Refinements across Sonorium, with the **Theme Editor** and **Channels** page restructured. A channel can now **change over time**. A **sequence** walks through a theme's presets, gliding from one to the next (a mild summer storm that becomes a heavy one), and a **playlist** plays themes one after another. **Ebb & Flow** sounds now rise and fall instead of coming and going. The Theme Editor sorts tracks into sections by how they play, and the Channels page is rebuilt: every channel is a block of the same size, with **Next**, **Recent changes**, a speaker **mute**, and a **headphones** button to listen in your browser.
 
 Your themes are converted the first time this version starts: Auto tracks and Intrusion groups are retired, and each theme keeps backups of its old settings files (`*.pre-auto.bak`, `*.pre-links.bak`, `*.pre-duration.bak`).
 
@@ -112,8 +112,8 @@ See the [full release notes](https://github.com/synssins/sonorium/blob/main/sono
 
 ### Home Assistant Addon v1.6.0: Merry-go-round
 
-- **Merry-go-round** turns a few recordings of the same scene into one continuous bed that crossfades from file to file and never repeats the same way. In 1.7.0, every Background group is a Merry-go-round.
-- **Files from another theme** could be linked into a theme without copying them. (1.6.0 put them in Intrusion groups, which 1.7.0 retired.)
+- **Merry-go-round** turns a few recordings of the same scene into one continuous bed that crossfades from file to file and never repeats the same way. In 1.6.1, every Background group is a Merry-go-round.
+- **Files from another theme** could be linked into a theme without copying them. (1.6.0 put them in Intrusion groups, which 1.6.1 retired.)
 - **Preset marks:** ★ marks the default preset; ⚭ marks a preset that turns on a file from another theme.
 - Tracks fade in and out over 3 seconds when a preset turns them on or off.
 
@@ -205,7 +205,7 @@ Your themes are converted automatically the first time 1.5.0 starts. Each theme'
 
 ### Understanding Playback Modes
 
-Each track has a **mode**, a **volume** and an **interval**. Tracks sit in sections by how they play:
+Each track has a **mode** and a **volume**; the rest depends on its section. Tracks sit in sections by how they play:
 
 - **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
 - **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.

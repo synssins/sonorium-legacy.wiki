@@ -46,8 +46,6 @@ A file added while the theme is playing joins the mix at once. A removed file le
 
 ### Sections
 
-These are the same words as the **?** help in the Theme Editor.
-
 - **Sections:** tracks sit in sections by how they play: Background, Intermittent and Ebb & Flow. Every section is always there, even empty. Change a track's Mode, or drag it to another section or into a group in one, and it moves there and plays that way. A track in a group plays its group's way: drag it out to change it.
 - **Unassigned:** uploads and files added from another theme start here. Nothing here plays. Pick each file's Mode, or drag it into a section or a group.
 - **Groups:** a group belongs to its section and plays that section's way: Background groups are Merry-go-round, Intermittent groups take turns, Ebb & Flow groups play every file at once. Make one with the section's New group.
@@ -91,7 +89,7 @@ Make a preset that turns them on (and turns off what they replace), then click *
 - If the other theme or the file is gone, the track shows **Missing** and doesn't play. Its settings are kept.
 - **Remove link** in the track's ⋯ menu removes the file from this theme. The file in the other theme stays.
 - Exporting a theme copies its linked files into the zip, so a shared theme is complete.
-- Intrusion groups are retired in 1.7.0. Their linked files became ordinary files of the theme.
+- Intrusion groups are retired in 1.6.1. Their linked files became ordinary files of the theme.
 
 ### Sequences
 
@@ -170,7 +168,7 @@ Each theme has a `metadata.json` file that stores:
 - Favorite status
 - Track and group settings (mode, volume, interval or duration, fades)
 
-Presets and sequences are kept next to it in `presets.json`. Both files follow the theme's files: a new file gets an entry with the default settings, and entries for removed files and group folders are deleted. Themes from before 1.5.0 are converted the first time 1.5.0 starts; the old file is kept as `metadata.json.pre-presets.bak`. The first time 1.7.0 starts, Auto tracks and Intrusion groups are retired and Ebb & Flow's Interval becomes Duration; each theme keeps backups of its old settings files (`*.pre-auto.bak`, `*.pre-links.bak`, `*.pre-duration.bak`).
+Presets and sequences are kept next to it in `presets.json`. Both files follow the theme's files: a new file gets an entry with the default settings, and entries for removed files and group folders are deleted. Themes from before 1.5.0 are converted the first time 1.5.0 starts; the old file is kept as `metadata.json.pre-presets.bak`. The first time 1.6.1 starts, Auto tracks and Intrusion groups are retired and Ebb & Flow's Interval becomes Duration; each theme keeps backups of its old settings files (`*.pre-auto.bak`, `*.pre-links.bak`, `*.pre-duration.bak`).
 
 ### Renaming Themes
 

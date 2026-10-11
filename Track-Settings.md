@@ -10,15 +10,13 @@ The Theme Editor lets you customize how each audio file plays within a theme. Th
 2. Find your theme and click **Edit**
 3. Tracks sit in sections by how they play: **Unassigned**, **Background**, **Intermittent** and **Ebb & Flow**
 
-A theme is a set of tracks (sound files) mixed together. Each track has a **mode**, a **volume** and an **interval**. The **?** button in the editor explains sections, modes, groups, sequences and saving.
+A theme is a set of tracks (sound files) mixed together. Each track has a **mode** and a **volume**; the rest depends on its section. The **?** button in the editor explains sections, modes, groups, sequences and saving.
 
 ![Theme Editor help](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Theme_Editor_Help.png)
 
 ---
 
 ## Sections
-
-These are the same words as the **?** help in the Theme Editor.
 
 - **Sections:** tracks sit in sections by how they play: Background, Intermittent and Ebb & Flow. Every section is always there, even empty. Change a track's Mode, or drag it to another section or into a group in one, and it moves there and plays that way. A track in a group plays its group's way: drag it out to change it.
 - **Unassigned:** uploads and files added from another theme start here. Nothing here plays. Pick each file's Mode, or drag it into a section or a group.
@@ -39,7 +37,7 @@ Each section has its own column headings and its own **New group**.
 - **Pause:** how long it stays quiet, in seconds, picked at random between the two numbers each time (600 is 10 minutes). It also staggers when tracks first start, so they don't all begin together.
 - **Fade in / Fade out:** for a file that starts or ends abruptly. In the track's ⋯ menu, set how many seconds it fades in each time it starts, and fades out each time it ends, including each loop. Empty is off. Sequences and advanced transitions use them too.
 
-Before 1.5.0, Background was called Continuous, Intermittent was Sparse, and Ebb & Flow was Presence. **Auto** is retired in 1.7.0: each Auto track became the mode it was playing as.
+Before 1.5.0, Background was called Continuous, Intermittent was Sparse, and Ebb & Flow was Presence. **Auto** is retired in 1.6.1: each Auto track became the mode it was playing as.
 
 ![Ebb & Flow](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Ebb_Flow.png)
 
@@ -70,7 +68,7 @@ The second slider means different things in different sections:
 | **Ebb & Flow** | Duration | How long each rise and fall takes, from shorter to longer |
 | **In an Intermittent group** | Interval | How fast the track's weight wears off (see [Groups](#groups)) |
 
-Before 1.7.0, Ebb & Flow's slider was called Interval and meant the opposite (higher was quicker). Your themes are converted the first time 1.7.0 starts.
+Before 1.6.1, Ebb & Flow's slider was called Interval and meant the opposite (higher was quicker). Your themes are converted the first time 1.6.1 starts.
 
 ### Intermittent timing
 
@@ -167,7 +165,7 @@ And sounds outside the group:
 - **Linked file:** plays here but stays in its own theme. Add one with Add from another theme above the list; it starts in Unassigned. If the file is gone, it shows Missing.
 - **Presets:** turn linked files on and other tracks off, like rain that mutes the crickets. A preset that turns a linked file on shows ⚭.
 
-Intrusion groups are retired in 1.7.0: a linked file is an ordinary file that can sit in any section or group. See [Themes](Themes#files-from-another-theme) for an example.
+Intrusion groups are retired in 1.6.1: a linked file is an ordinary file that can sit in any section or group. See [Themes](Themes#files-from-another-theme) for an example.
 
 ---
 

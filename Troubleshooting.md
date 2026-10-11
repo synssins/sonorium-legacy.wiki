@@ -156,7 +156,7 @@ The speaker button left of a channel's Volume slider mutes the speakers: the sou
 
 ## Playback Mode Issues
 
-Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Intermittent**, Presence is **Ebb & Flow**, and the "How often" slider is **Interval**. In 1.7.0 **Auto** and **Intrusion groups** are retired, and Ebb & Flow's slider is **Duration**.
+Mode names changed in 1.5.0: Continuous is now **Background**, Sparse is **Intermittent**, Presence is **Ebb & Flow**, and the "How often" slider is **Interval**. In 1.6.1 **Auto** and **Intrusion groups** are retired, and Ebb & Flow's slider is **Duration**.
 
 ### A Track Doesn't Play
 
