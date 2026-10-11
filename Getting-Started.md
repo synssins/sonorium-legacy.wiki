@@ -1,18 +1,10 @@
-# Getting Started
+# Getting Started with Sonorium
 
-This guide will help you install Sonorium and play your first ambient soundscape.
-
-## What is Sonorium?
-
-Sonorium is a Home Assistant addon (also available for Docker and as a Windows app) that creates immersive ambient audio environments. Instead of playing a single audio file on repeat, Sonorium blends multiple sounds together and varies them over time—creating soundscapes that feel alive and natural.
-
-**Examples of what you can create:**
-- A rainstorm where thunder rumbles occasionally and rain intensity changes
-- A forest where bird songs fade in and out like a real dawn chorus
-- A coffee shop where conversations drift in and out of earshot
-- A medieval tavern with crackling fire and occasional lute music
+Sonorium plays ambient sound, such as rain, wind, a forest or a busy tavern, on the speakers in your home. Instead of one recording on repeat, it mixes several recordings together and keeps changing how they play, so the sound doesn't loop noticeably.
 
 ## Installation
+
+This section covers the Home Assistant add-on. For Docker, see [Docker](https://github.com/synssins/sonorium#docker) in the README; for the Windows app, see [Standalone App](Standalone-App).
 
 ### One-Click Install (Recommended)
 
@@ -36,157 +28,127 @@ Then:
 4. Click **Add** → **Close**
 5. Refresh the page, find "Sonorium", and click **Install**
 
-## First Run
+## Before you start
 
-When you first start Sonorium, three starter themes are installed:
-- **Sleigh Ride** - Winter ambience with sleigh bells and horses
-- **Tavern** - Medieval inn with fireplace and pub atmosphere
-- **A Rainy Day... Or is it?**
+This guide takes you from a fresh install to sound playing on a speaker. It has four parts:
 
-### Playing Your First Theme
+1. [Enabling speakers](#enabling-speakers): tell Sonorium which speakers it may use.
+2. [Creating a channel](#creating-a-channel): a channel is one stream of sound, played on one or more speakers.
+3. [Assigning speakers to the channel](#assigning-speakers-to-the-channel): choose where the channel plays.
+4. [Loading a theme](#loading-a-theme): choose what the channel plays, and start it.
 
-1. Open Sonorium from your Home Assistant sidebar
-2. Click **Settings** in the left menu
-3. Select **Speakers**
-4. Enable the speakers you want to use with Sonorium
-5. Click **Channels** in the menu
-6. Click **New Channel**
-7. Pick a theme, for example "Tavern" or "Sleigh Ride"
-8. Pick speakers by floor, area or one at a time, and save
-9. Click the **Play** button on the channel's card
+Sonorium opens on the **Channels** page, so every part starts there. The theme used in this guide, **A Rainy Day... Or is it?**, comes with Sonorium.
 
-You should hear ambient audio playing through your selected speakers!
+---
 
-### The Channels Page
+## Enabling speakers
 
-![Channels](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Channels.png)
+Sonorium finds the speakers in your home (from Home Assistant, and on your network in the Docker version), but it only uses the ones you turn on. A speaker that is turned off never shows up when you build a channel, so this is the first thing to set up.
 
-Every channel is a block of the same size: its theme's icon, name and speakers at the top, with Edit (✎) and ⋯ (Delete and more).
+![Open Settings, then Speakers](images/getting-started-speakers-1.png)
 
-- **Theme or playlist:** the two buttons right of the fields. The palette plays a theme (Theme and Preset); the playlist icon plays a playlist (Playlist and Playing).
-- **Now and Next:** the line under the fields shows the sequence step or playlist entry playing and when the next one starts. **Next** skips ahead.
-- **Speaker button:** left of the Volume slider. Mutes the speakers: the sound sent to them goes silent, on any kind of speaker. It turns red while muted.
-- **Headphones button:** plays the channel on the device you're using, with its own volume slider, even while the speakers are stopped. Start on headphones, add speakers, then press Play: the speakers join the same stream without a break.
-- **Play / Stop:** starts or stops the channel on its speakers. Stop is red. Stop stops the speakers only.
-- **Recent changes:** the channel's latest changes with their times: started, stopped, muted, theme, preset, sequence step, playlist entry.
+**1:** On the **Channels** page, click **Settings** in the menu on the left. The menu opens to show the settings pages.
 
-Channels fade in when they start and fade out when they stop.
+**2:** Click **Speakers**.
 
-### Understanding What You Hear
+![Find the speaker and turn it on](images/getting-started-speakers-2.png)
 
-When playing the Tavern theme, notice:
-- The fireplace and pub chatter play all the time (Background)
-- The lute songs are in a group, so they take turns and never overlap
-- Glass clinking and door sounds appear now and then (Intermittent)
+The **Speakers** page lists every speaker Sonorium knows about, grouped by floor and area (for example "Ground Level · Office"). The number next to the page title is how many speakers are turned on, out of how many were found. Each row shows:
 
-This variation is what makes Sonorium different from a simple audio loop.
+- **The dot** on the left: filled in when the speaker is online and can be reached.
+- **Name:** the speaker's name. Click it to rename the speaker in Sonorium.
+- **Source:** where the speaker came from. **HA** means Home Assistant, **Discovered** means Sonorium found it on your network, **Manual** means it was added by hand. A second badge shows how Sonorium talks to it, such as **Cast** (Google Cast) or **LinkPlay**.
+- **Address:** the speaker's network address or Home Assistant name.
+- **Area:** the room the speaker is in. Channels can pick speakers by area.
+- **Offset:** makes this speaker louder or quieter than the channel's volume, for a speaker that plays louder or softer than the rest.
+- **Test:** plays a short, quiet chime on the speaker, so you can check you have the right one.
+- **Use:** the switch that turns the speaker on for Sonorium.
 
-## Adding Your Own Audio
+**3:** Click the **Search speakers** box and type part of the speaker's name. This guide uses a speaker called **Office_C97A**, so "Office" finds it. You can also narrow the list with **All**, **Home Assistant**, **Discovered** and **Manual**, or hide speakers that are offline.
 
-### Creating a Theme in the UI
+**4:** Click the **Use** switch on the speaker's row to turn it on.
 
-1. Go to the **Themes** page
-2. Click **Create theme**
-3. Enter a name for your theme (for example "Rain Storm")
-4. The new theme opens in the Theme Editor
-5. Add a description and categories at the top if you want them
+![The speaker is turned on](images/getting-started-speakers-3.png)
 
-### Adding Audio Files to a Theme
+The switch is now on, and the count at the top of the area (here "3 of 4 on") goes up by one. The speaker is saved straight away; there is no Save button on this page.
 
-1. Open the theme in the Theme Editor
-2. Use the upload button above the track list
-3. Select one or more audio files (MP3, WAV, FLAC, or OGG)
-4. Files upload and land in **Unassigned**. Nothing there plays yet
-5. Pick each file's Mode, or drag it into a section: **Background**, **Intermittent** or **Ebb & Flow**
-6. Adjust each track's volume and its Interval or Duration
-7. Click **Save Theme**
+If a speaker you expect isn't listed, click **Rescan network** to search again, or **Add speaker** to add it by its address.
 
-All files in a theme can play together, blending into a single soundscape. A file added while the theme is playing joins the mix at once.
+---
 
-### Groups
+## Creating a channel
 
-- **Groups:** a group belongs to its section and plays that section's way: Background groups are Merry-go-round, Intermittent groups take turns, Ebb & Flow groups play every file at once. Make one with the section's New group.
+A channel is one stream of sound. It plays one theme (or one playlist) on the speakers you give it. You can have several channels at once, for example one for the office and one for the living room, each playing something different.
 
-Then drag tracks onto it. See [Track Settings](Track-Settings#groups) for details, and [Themes](Themes#files-from-another-theme) for adding files from another theme.
+![Click New Channel](images/getting-started-channel-1.png)
 
-### Alternative: File System Access
+**1:** On the **Channels** page, click **New Channel** in the top right. The **New Channel** window opens.
 
-You can also add themes directly via the file system at `/media/sonorium/`:
+![Name the channel](images/getting-started-channel-2.png)
 
-```
-/media/sonorium/
-├── Rain Storm/
-│   ├── rain_heavy.mp3
-│   ├── thunder_distant.mp3
-│   └── wind_howling.mp3
-└── Forest/
-    ├── birds_morning.mp3
-    └── stream.mp3
-```
+The window has two halves. On the left: the channel's name, what it plays, and its volume. On the right: the speakers it plays on.
 
-After adding folders manually, click **Refresh** on the Themes page to detect them.
+**2:** Click the **Channel name** box and type a name, for example "Office". If you leave it empty, Sonorium names the channel after its theme and speakers.
 
-## Configuration
+Under **Plays**, **Theme** is already selected. Leave it there for this guide. (**Playlist** plays several themes one after another; see [Sequences and Playlists](Sequences-and-Playlists).)
 
-### Stream URL
+Keep the window open for the next part.
 
-The default is `auto`: Sonorium finds the address speakers use to reach it. If a speaker can't connect, set it by hand:
+---
 
-1. Go to **Settings** → **Add-ons** → **Sonorium** → **Configuration**
-2. Set `sonorium__stream_url` to `http://YOUR_HA_IP:8008`, for example `http://192.168.1.100:8008`
-3. Save and restart the add-on
+## Assigning speakers to the channel
 
-### Other Settings
+The right half of the **New Channel** window lists the speakers you turned on in [Enabling speakers](#enabling-speakers), grouped by floor and area.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `sonorium__stream_url` | `auto` | Address speakers use to reach Sonorium; set your IP address if a speaker can't connect |
-| `sonorium__path_audio` | `/media/sonorium` | Where theme folders are stored |
-| `sonorium__max_channels` | `6` | Maximum simultaneous audio channels |
+![Find and tick the speaker](images/getting-started-assign-1.png)
 
-## Understanding Playback Modes
+**3:** Click the **Search speakers** box and type part of the speaker's name, for example "Office".
 
-Each track has a **mode** and a **volume**; the rest depends on its section. Tracks sit in sections by how they play:
+**4:** Tick the box next to the speaker.
 
-- **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
-- **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
-- **Ebb & Flow:** always heard, but never at one level: it rises and falls between the two knobs of its Volume slider, gliding from one level to the next, never the same way twice. *Duration* sets how long each rise and fall takes, from shorter to longer. Wind, surf, rain that gusts.
-- **Unassigned:** uploads and files added from another theme start here. Nothing here plays. Pick each file's Mode, or drag it into a section or a group.
+The speaker now shows as a tag under the search box, and the bottom of the list reads "1 speaker selected". To play on more than one speaker, tick more boxes. Ticking a floor or an area selects every speaker in it. To remove a speaker, untick it, or click the **×** on its tag.
 
-### Why This Matters
+Keep the window open for the next part.
 
-A single rain recording playing on repeat sounds artificial. Real rain varies in intensity.
+---
 
-With Sonorium:
-- Set steady rain to **Background** as a base layer
-- Set heavy rain to **Ebb & Flow**: it swells and eases off like real downpours
-- Put thunder cracks in a group so they take turns, with a gap of a few minutes
+## Loading a theme
 
-The result: A rainstorm that breathes and changes, feeling like weather rather than a loop.
+A theme is the sound itself: a set of recordings Sonorium mixes together, such as rain, wind and thunder.
 
-See [Track Settings](Track-Settings) for detailed explanations and examples.
+![Pick the theme](images/getting-started-theme-1.png)
 
-## Mobile Access
+**5:** In the list of themes on the left, click **A Rainy Day... Or is it?**. The theme's name appears above the list, and a **Theme preset** box appears below it.
 
-Sonorium works on phones and tablets:
-- A top bar with the menu button is always there
-- The menu opens downward and closes when you pick a page or tap the button again
-- Cards fill the screen width and nothing scrolls sideways
-- The **?** in the top bar explains the page you're on
+![Choose no preset, or the default preset](images/getting-started-theme-2.png)
 
-## Next Steps
+A preset is a saved version of the theme's mix: for example, the same storm with the thunder turned off, or with the rain louder. A theme can have several presets.
 
-- Learn about [Track Settings](Track-Settings) to customize how each sound plays
-- Create [Presets](Presets) to save your favorite configurations
-- Let a channel change over time with [Sequences and Playlists](Sequences-and-Playlists)
-- Set up [Speaker Groups](Speakers) for multi-room audio
-- Check out the [Themes](Themes) guide for organization and building tips
+**6:** Click the **Theme preset** box. A list of the theme's presets opens.
 
-## Quick Tips
+**7:** Choose how the theme plays:
+- **7a: Default settings** plays the theme as it is, with no preset.
+- **7b:** the preset marked with a **★** is the theme's default preset. Sonorium picks it for you when you choose the theme, so you only need to change this if you want something else.
 
-- **Single-file themes work great!** A folder with just `rain.mp3` will loop with smooth crossfading
-- **Use Ebb & Flow for variation**: sounds that rise and fall feel more natural
-- **Listen before you play**: the headphones button on a channel plays it on your device
-- **Star your favorites** for quick access from the Themes page
-- **Presets travel with themes**—they're included when you export
-- **Gapless means no crossfade**: only use it for audio files specifically designed to loop perfectly
+Presets marked with the sequence icon (a square, a triangle and a circle), such as **Storm builds**, are sequences: they play several presets one after another. See [Sequences and Playlists](Sequences-and-Playlists).
+
+![Create the channel](images/getting-started-theme-3.png)
+
+**8:** Click **Create Channel**. The window closes and the new channel appears on the **Channels** page.
+
+![Play the channel](images/getting-started-theme-4.png)
+
+**9:** Click **Play**. Sonorium starts the theme on the channel's speakers. It fades in over a few seconds rather than starting at full volume.
+
+To stop, click the same button again; it now reads **Stop**.
+
+You can change the theme or preset at any time from the boxes on the channel, while it plays. The slider under them is the speakers' volume.
+
+---
+
+## Next steps
+
+- [Themes](Themes): make your own themes and upload sound files.
+- [Track Settings](Track-Settings): control how each sound in a theme plays.
+- [Presets](Presets): save different versions of a theme's mix.
+- [Sequences and Playlists](Sequences-and-Playlists): let a channel change over time.

@@ -8,7 +8,7 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 ## Quick Links
 
 ### Getting Started
-- **[Getting Started](Getting-Started)** - Installation and first steps (Home Assistant)
+- **[Getting Started](Getting-Started)** - Install Sonorium, turn on a speaker, make a channel and play a theme
 - **[Standalone Windows App](Standalone-App)** - Download and run without Home Assistant
 - **[Requirements](Requirements)** - System requirements and compatibility
 
