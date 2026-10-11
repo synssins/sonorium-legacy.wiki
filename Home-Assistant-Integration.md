@@ -4,7 +4,7 @@ Sonorium integrates with Home Assistant through MQTT Discovery, automatically cr
 
 ## Overview
 
-When running as a Home Assistant addon, Sonorium publishes MQTT entities for each session (channel) you create. These entities allow you to:
+When running as a Home Assistant addon, Sonorium publishes MQTT entities for each channel you create. These entities allow you to:
 
 - Control playback from HA dashboards
 - Create automations (morning alarms, scheduled soundscapes)
@@ -15,19 +15,19 @@ When running as a Home Assistant addon, Sonorium publishes MQTT entities for eac
 
 - Home Assistant with MQTT integration configured
 - Sonorium addon installed and running
-- At least one session/channel created in Sonorium
+- At least one channel created in Sonorium
 
 ## How It Works
 
-1. **Create Sessions in Sonorium** - Use the Sonorium web UI to create sessions (channels) with names like "Bedroom", "Office", or "Living Room"
+1. **Create channels in Sonorium** - Use the Sonorium web UI to create channels with names like "Bedroom", "Office", or "Living Room"
 2. **Entities Auto-Created** - Sonorium publishes MQTT discovery configs, and HA automatically creates entities
 3. **Control from HA** - Use the entities in dashboards and automations
 
 ## Entity Naming
 
-Entity IDs are based on your session names:
+Entity IDs are based on your channel names:
 
-| Session Name | Entity Pattern |
+| Channel Name | Entity Pattern |
 |--------------|----------------|
 | Bedroom | `*.sonorium_bedroom_*` |
 | Living Room | `*.sonorium_living_room_*` |

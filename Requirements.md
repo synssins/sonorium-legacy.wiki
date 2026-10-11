@@ -38,8 +38,6 @@ The addon crashes immediately on startup with no other error message.
 3. Change **Type** from `qemux86-64` (or similar) to **`host`**
 4. **Start** the VM
 
-![Proxmox CPU Settings](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/proxmox-cpu-host.png)
-
 #### Why This Matters
 
 | CPU Type | What It Does | Numpy Works? |
@@ -56,6 +54,16 @@ The addon crashes immediately on startup with no other error message.
 - **VMware**: Use "Host" CPU passthrough
 - **Hyper-V**: Enable nested virtualization and use default processor
 - **VirtualBox**: Enable PAE/NX and use host CPU features
+
+---
+
+## Docker Requirements
+
+- A Docker host on **amd64** (x86-64). The image is `ghcr.io/synssins/sonorium:latest`.
+- The container on the host's network (`network_mode: host`), so it can find speakers on your network and speakers can reach it on port 8008.
+- Home Assistant and MQTT are optional: without them, Sonorium uses the speakers it finds on the network.
+
+See [Docker](https://github.com/synssins/sonorium#docker) in the README for the compose file.
 
 ---
 
