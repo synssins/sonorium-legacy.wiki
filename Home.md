@@ -31,7 +31,7 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 
 ## What is Sonorium?
 
-Sonorium lets you create immersive ambient audio environments throughout your home. Stream layered soundscapes—from distant thunder and rainfall to forest ambiance and ocean waves—to any combination of speakers.
+Sonorium plays ambient soundscapes, such as rain, a forest or a busy tavern, on the speakers in your home. Instead of one recording on repeat, it layers several recordings and keeps changing how each one plays, so the sound doesn't loop noticeably.
 
 ### Three Ways to Run Sonorium
 
@@ -44,11 +44,11 @@ Sonorium lets you create immersive ambient audio environments throughout your ho
 
 ### Why Ambient Sound?
 
-Ambient soundscapes are more than background noise—they can help with focus, relaxation, sleep, and sensory comfort. Sonorium lets you craft dynamic audio environments that feel alive and natural, not repetitive or artificial.
+Ambient sound can help with focus, relaxation, sleep and sensory comfort: it masks distracting noises without demanding attention. That only works if it doesn't sound like a loop, which is what Sonorium's playback modes are for.
 
 ### Key Features
 
-- **Multi-Zone Audio** - Run up to 6 independent channels, each streaming to different speakers
+- **Multi-Zone Audio** - Several channels at once (6 by default, up to 10), each playing its own theme on its own speakers
 - **Theme-Based Organization** - Group audio files into themes (Thunder, Forest, Ocean, etc.)
 - **Track Mixer** - Tracks in sections by how they play (Background, Intermittent, Ebb & Flow), each with its own volume and interval or duration
 - **Groups** - Folders inside a theme that play their section's way: a continuous bed (Background), tracks that take turns (Intermittent), or every file at once (Ebb & Flow)
@@ -205,33 +205,9 @@ Your themes are converted automatically the first time 1.5.0 starts. Each theme'
 4. **Presets** save your track configurations for quick recall
 5. **Sequences** play a theme's presets in turn; **playlists** play themes one after another
 
-### Understanding Playback Modes
+A theme's tracks play in one of three modes: **Background** (all the time), **Intermittent** (now and then) or **Ebb & Flow** (all the time, moving between a minimum and maximum volume). New files wait in **Unassigned** until you give them a mode. See [Track Settings](Track-Settings).
 
-Each track has a **mode** and a **volume**; the rest depends on its section. Tracks sit in sections by how they play:
-
-- **Background:** plays all the time, looping smoothly. Rain, wind, a fire.
-- **Intermittent:** plays once, then goes quiet before playing again. *Interval* sets the wait. In a group, the group decides when it plays. Bird calls, a thunder crack, a door.
-- **Ebb & Flow:** Tracks can be configured with a minimum and maximum volume, and will automatically move to any value between those two limits randomly for a period of time. This interval is controlled by the Duration and Rise sliders. Duration increases or decreases the amount of time the track is at a value, while the Rise increases or decreases the speed at which the track reaches that value. Wind, surf, rain that gusts.
-- **Unassigned:** uploads and files added from another theme start here. Nothing here plays. Pick each file's Mode, or drag it into a section or a group.
-
-- **Groups:** a group belongs to its section and plays that section's way: Background groups are Merry-go-round, Intermittent groups take turns, Ebb & Flow groups play every file at once. Make one with the section's New group.
-
-See [Track Settings](Track-Settings) for detailed explanations with examples.
-
-### About Presets
-
-Presets are saved snapshots of a theme's track settings. Each preset stores:
-- Which tracks are enabled or muted
-- Volume and interval (or duration) for each track
-- Playback modes (Background, Intermittent, Ebb & Flow)
-- Gapless flags and group settings, including an Intermittent group's Gap
-
-This lets you create multiple versions of the same theme. For example, a "Thunderstorm" theme might have:
-- **Light Rain** preset: Thunder muted, rain quiet
-- **Heavy Storm** preset: All tracks enabled, thunder at a high Interval
-- **Sleep Mode** preset: Only soft rain, everything else muted
-
-Switch between presets from the channel card or Theme Editor. Each channel keeps its own preset, so two channels on one theme can use different presets. Picking a preset glides the mix to it over 3 seconds. A [sequence](Sequences-and-Playlists) plays presets in turn, like a storm that rolls in and passes over.
+A **preset** is a saved version of a theme's mix: the same storm with the thunder off, or the rain louder. Each channel keeps its own preset. See [Presets](Presets).
 
 ## Creating Realistic Soundscapes
 
@@ -245,7 +221,7 @@ Instead of rain that plays at constant volume forever:
 - Set wind to **Ebb & Flow** with **Rise** toward Sudden - gusts that jump up and ease back down
 - Set rain on a tin roof to **Ebb & Flow** with **Pause between plays** - it comes and goes
 
-The result: A soundscape that breathes and changes, feeling more like an open window than a loop.
+The result sounds like weather outside an open window rather than a recording on repeat.
 
 ## Getting Help
 
