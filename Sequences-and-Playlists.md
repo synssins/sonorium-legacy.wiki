@@ -1,28 +1,28 @@
 # Sequences and Playlists
 
-New in 1.6.1. A channel can now change over time:
+Sequences and playlists let a channel change over time on its own, without anyone touching it.
 
-- A **sequence** walks through a theme's presets, gliding from one to the next. For example, a mild summer storm that becomes a heavy one.
-- A **playlist** plays themes one after another on a channel.
+- A **sequence** stays on one theme and moves through some of its presets, gliding from one to the next. The scene changes, but it's still the same place: light rain becomes a storm, and the storm passes.
+- A **playlist** moves through several themes: an hour in the tavern, then a forest, then rain.
 
 ---
 
 ## Sequences
 
-![Edit sequence](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Sequence_Editor.png)
+### What a sequence is
 
-A theme can have sequences: some of its presets in the order you choose. Each preset plays for a random time in a range, then the channel glides into the next one. At the end a sequence plays the list backwards, starts again or stops.
+A preset is a saved version of a theme's mix (see [Presets](Presets)). A sequence is a list of a theme's presets in the order you choose. The channel plays the first preset for a while, then glides into the second, and so on.
 
-- **Sequence:** plays presets of this theme in the order you choose, gliding from one to the next. Marked with the sequence icon (square, triangle, circle).
-- **Sequences menu:** lists this theme's sequences. Pick one to edit it, or Add sequence to make one.
-- **Time on each preset:** each preset plays for a random time in this range (minutes), drawn fresh each time.
-- **Ramp:** how long the glide to the next preset takes (seconds).
-- **At the end:** Reverse plays the list backwards, Start again goes back to the first preset, Stop stays on the last one.
-- **Theme defaults:** empty fields use the theme's time and ramp, set at the bottom of the Sequences menu.
-- **Order:** drag a preset, or use its ⋯ menu.
-- **Save:** saves the sequence at once. Every channel playing this theme can pick it.
-- **Picking one:** preset lists show the sequences after the presets. Picking a preset by hand stops a running sequence.
-- **Edit:** pick a sequence in the preset field below, then Edit.
+For example, the theme "A Rainy Day... Or is it?" has the presets "Were those sprinkles?", "Mild Summer Storm" and "Heavy Summer Storm". A sequence with those three, in that order, is a storm that builds.
+
+A sequence has four settings:
+
+- **Time on each preset:** each preset plays for a random number of minutes between the two values, picked fresh each time. A range instead of a fixed time keeps the changes from feeling scheduled.
+- **Ramp:** how many seconds the change from one preset to the next takes. During the ramp every track moves gradually to its level in the next preset, like several people slowly turning their own volume knobs at once. A long ramp is a change you barely notice; a short one is a storm that arrives quickly.
+- **At the end:** what happens after the last preset. **Reverse** plays the list backwards (the storm builds, then dies down again), **Start again** goes back to the first preset, and **Stop** stays on the last preset.
+- **Theme defaults:** if Time on each preset or Ramp is left empty, the sequence uses the theme's defaults, set at the bottom of the **Sequences** menu in the Theme Editor.
+
+A sequence belongs to its theme and is saved with it, so an exported theme keeps its sequences.
 
 ### How to make a sequence
 
@@ -67,26 +67,61 @@ To change the order, drag a preset by the handle on its left, or use the ⋯ but
 
 **8:** Click **Save**. The sequence is saved straight away; you don't need to click **Save theme** afterwards. It now appears in the **Preset** menu of every channel playing this theme, after the presets, marked with the sequence icon (a square, a triangle and a circle).
 
-### Play a sequence
+### How to play a sequence
 
-A theme's sequences are listed in the **Preset** menu on the channel card, after its presets, marked with the sequence icon. Pick one and the channel plays its presets in turn. The **Now** line under the fields shows the preset playing and when it changes; **Next** skips to the next step.
+![Steps 1 and 2](images/play-sequence-1.png)
 
-Picking a preset by hand stops the sequence. In Home Assistant, sequences are options of the channel's Preset select, as "*name* (sequence)" (see [MQTT Entities](MQTT-Entities#preset-select)).
+**1:** On the **Channels** page, click the channel's **Preset** box. The list shows the theme's presets, then its sequences, marked with the sequence icon (a square, a triangle and a circle).
 
-### In a sequence step: While playing
+**2:** Click the sequence.
 
-![A sequence step: While playing](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Step_While_Playing.png)
+![Step 3](images/play-sequence-2.png)
 
-In a sequence, a preset's **⋯ › Advanced…** has a **While playing** tab: the same controls as the Theme Editor, for that step only.
+The line under the boxes now shows which step of the sequence is playing, for example "Step 1 of 3: Were those sprinkles?". While the channel plays, it also counts down to the next step. **Next** skips to the next step straight away.
 
-- **While playing:** changes how tracks play while this step plays, for this sequence only. The same controls as the Theme Editor. A value you change shows in green; anything you don't change follows the preset.
-- **Revert changes:** puts back the settings as they were when Save was last pressed: for one track or group in its ⋯ menu, or for everything at the top of the list. A value set back to the preset's follows the preset again.
-- **Coming in / Leaving:** how tracks change as the step starts and ends (see Advanced transitions).
-- **Rise:** in an Ebb & Flow track's ⋯ menu. Duration increases or decreases the amount of time the track is at a value, while the Rise increases or decreases the speed at which the track reaches that value. A group can set the same Rise for every file.
+**3:** Click **Play** if the channel isn't playing yet.
+
+Picking a preset in the **Preset** box stops the sequence. In Home Assistant, sequences are options of the channel's Preset select, named "*sequence name* (sequence)" (see [MQTT Entities](MQTT-Entities#preset-select)).
+
+### Changing how a step plays: While playing
+
+Each step of a sequence normally plays its preset exactly as it was saved. **While playing** lets one sequence play a step differently, without changing the preset itself. Other sequences, and channels that pick the preset directly, still get the preset as saved.
+
+For example, "Heavy Summer Storm" might be used in two sequences. In one of them you want the wind quieter during that step. You change the wind's volume in that step's While playing view, and only that sequence is affected.
+
+![Step 1](images/make-sequence-1.png)
+
+**1:** On the **Channels** page, click **Themes** in the menu on the left.
+
+![Step 2](images/make-sequence-2.png)
+
+**2:** On the theme's card, click **Edit**.
+
+![Steps 3 and 4](images/while-playing-3.png)
+
+**3:** Click **Sequences**, above the list of tracks.
+
+**4:** In the menu, click the sequence. The **Edit sequence** window opens.
+
+![Steps 5 and 6](images/while-playing-4.png)
+
+**5:** On the step you want to change, click the **⋯** button at the right of its row.
+
+**6:** In the menu, click **Advanced…**.
+
+![Step 7](images/while-playing-5.png)
+
+**7:** The window that opens is titled with the step's preset and its place in the sequence. It has three tabs; **While playing** is the first, and is already selected.
+
+The While playing tab lists the theme's tracks exactly as the Theme Editor does, with the same controls. Every value starts as the preset's value. Change any of them, and the changed value is shown in green; anything you don't change keeps following the preset, even if the preset is edited later. The number on the tab counts how many values this step changes.
+
+- **Revert changes** (top right, and in each track's and group's ⋯ menu) puts back the values as they were when **Save** was last clicked.
+- Setting a value back to the preset's value counts as unchanged again.
+- Click **Save** to keep the changes. Channels playing this step follow them straight away.
 
 ### Advanced transitions
 
-The same dialog sets, track by track, how each track comes in and how it leaves, in any combination, with a pre-fade of up to 90 s before the step.
+The **Coming in** and **Leaving** tabs of the same window control how tracks change when the step starts and ends. Without them, every track simply moves to its new level over the sequence's Ramp. With them, a track can arrive in gusts, start far away and come closer, or finish what it's playing before it stops. Styles can be combined, and a change can start up to 90 seconds before the step.
 
 - **Advanced:** in a sequence, a preset's ⋯ › Advanced sets how each track comes in, and how it leaves.
 - **Coming in / Leaving:** tracks this step turns on or makes louder, and tracks the next step turns off or makes quieter.
@@ -108,48 +143,89 @@ The same dialog sets, track by track, how each track comes in and how it leaves,
   - **Thin out + Recede:** thunder comes less often and quieter as it drifts away.
   - **Smooth fade + Finish then stop:** fades out over the fade time; if the current play ends first, it stops there with a short fade.
 
-Sequences and their While playing changes are saved in the theme, so an exported theme plays the same elsewhere.
-
 ---
 
 ## Playlists
 
-![Playlists](https://raw.githubusercontent.com/synssins/sonorium/main/screenshots/Playlists.png)
+### What a playlist is
 
-The **Playlists** page holds themes that play one after another: each entry is a theme, with a preset or sequence if you want one, played in order or shuffled, for a random time in the playlist's range, once or on repeat.
+A playlist is a list of themes that play one after another on a channel. Each entry is a theme, and can also name one of that theme's presets or sequences. An entry without one plays the theme's default settings.
 
-- **Entry:** a theme, plus a preset or sequence of that theme if you want one. Without one, the theme plays its default settings.
-- **Play each:** every entry plays for a random time in this range (minutes), drawn fresh each time. Then the next entry starts.
-- **In order, Shuffle:** Shuffle mixes the order on every pass.
-- **Repeat:** starts over after the last entry. Without it the channel stops after the last entry.
-- **Green dot:** a channel is playing the playlist now.
-- **Sequence entry:** plays the whole sequence once, then the playlist moves on.
-- **Fit sequences into the playlist time:** a sequence entry plays for the playlist's time like any other entry, with its steps shortened or lengthened to fit.
-- **Reorder:** drag an entry, or use its ⋯ menu.
+A playlist has these settings:
 
-### Make a playlist
+- **Play each entry:** each entry plays for a random number of minutes between the two values, picked fresh each time.
+- **Order:** **In order** plays the entries as listed; **Shuffle** mixes the order on every pass, never playing the same theme twice in a row.
+- **Repeat:** on, the playlist starts over after the last entry. Off, the channel stops after the last entry.
+- **Fit sequences into the playlist time:** normally a sequence entry plays the whole sequence once, however long that takes, before the playlist moves on. With this on, a sequence entry gets the same time as any other entry, and its steps are shortened or lengthened to fit.
 
-1. Open **Playlists** in the menu and click **Add playlist**.
-2. Give it a name and add entries with **Add entry**: a theme, and a preset or sequence if you want one.
-3. Set **Play each**, the order and Repeat, then save.
+Each new entry crossfades in from the last. A channel remembers its playlist and where it is in it, so a stopped channel carries on from the entry it was on.
 
-### Play a playlist
+Playlists are not part of any theme. They are listed on the **Playlists** page, and any channel can play any playlist.
 
-On a channel's card, press the **playlist** button right of the fields and pick the playlist. The fields then show **Playlist** and **Playing** (the entry playing now). The **Now** line shows when the next entry starts, and **Next** skips to it. Press the palette button to go back to a single theme.
+### How to make a playlist
 
-Each new entry crossfades to its theme. A channel's playlist and its place in it are saved, so a stopped channel carries on with the entry it was on.
+![Step 1](images/make-playlist-1.png)
+
+**1:** On the **Channels** page, click **Playlists** in the menu on the left.
+
+![Step 2](images/make-playlist-2.png)
+
+**2:** Click **Add playlist** in the top right. The **Add playlist** window opens.
+
+![Steps 3 and 4](images/make-playlist-3.png)
+
+**3:** Click the **Name** box and type a name for the playlist, for example "Evening".
+
+The settings under the name are described in [What a playlist is](#what-a-playlist-is). You can change them now or later.
+
+**4:** Click **Add entry**. An empty entry is added to the list.
+
+![Steps 5 and 6](images/make-playlist-4.png)
+
+**5:** Click the entry's **Choose theme** box. A list of your themes opens.
+
+**6:** Click the theme for this entry.
+
+![Steps 7 and 8](images/make-playlist-5.png)
+
+**7:** To play one of the theme's presets or sequences instead of its default settings, click the **Preset or sequence** box.
+
+**8:** Click the preset or sequence. Sequences are marked with the sequence icon.
+
+Repeat steps 4 to 8 for each theme. To change the order, drag an entry by the handle on its left, or use the **⋯** button on its right.
+
+![Step 9](images/make-playlist-6.png)
+
+**9:** Click **Add playlist**. The bottom of the window shows how many entries the playlist has and how long one pass takes.
+
+### How to play a playlist
+
+![Step 1](images/play-playlist-1.png)
+
+**1:** On the **Channels** page, click the playlist button to the right of the channel's boxes (the lower of the two buttons). The boxes change to **Playlist** and **Playing**, and the list of playlists opens.
+
+![Step 2](images/play-playlist-2.png)
+
+**2:** Click the playlist.
+
+![Step 3](images/play-playlist-3.png)
+
+**3:** Click **Play** if the channel isn't playing yet.
+
+The **Playing** box shows the entry's theme and preset or sequence. The line under the boxes shows which entry is playing, for example "Entry 1 of 2". While the channel plays, it also counts down to the next entry. **Next** skips to the next entry straight away.
+
+To go back to playing a single theme, click the palette button (the upper of the two buttons) and choose a theme.
 
 In Home Assistant, each channel has a **Playlist** select, a **Next** button and a **Step** sensor (see [MQTT Entities](MQTT-Entities#playlist-select)).
 
-### Theme cycling became playlists
+### Theme cycling
 
-Older versions had theme cycling on each channel. The first time 1.6.1 starts, a channel's theme cycling is turned into a playlist, once.
+Versions before 1.6.1 could cycle a channel through themes. The first time 1.6.1 starts, each channel's theme cycling is turned into a playlist, once.
 
 ---
 
 ## See also
 
-- [Track Settings](Track-Settings) - modes, sections and groups
-- [Presets](Presets) - the steps of a sequence
-- [API Reference](API-Reference#sequences-and-playlists) - sequences and playlists over the REST API
-- [docs/PLAYBACK.md](https://github.com/synssins/sonorium/blob/main/docs/PLAYBACK.md) - the full detail
+- [Presets](Presets): the steps of a sequence.
+- [Track Settings](Track-Settings): the controls in the While playing view.
+- [API Reference](API-Reference#sequences-and-playlists): sequences and playlists over the REST API.
