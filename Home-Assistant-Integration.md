@@ -35,8 +35,13 @@ Entity IDs are based on your channel names:
 
 Spaces and special characters are converted to underscores, and names are lowercased.
 
+## Dashboard Cards
+
+The next release adds Sonorium's dashboard cards, installed automatically when Home Assistant and MQTT are linked. See [Dashboard Cards](Dashboard-Cards).
+
 ## Next Steps
 
 - [MQTT Entities Reference](MQTT-Entities) - Complete list of all entities
+- [Dashboard Cards](Dashboard-Cards) - Sonorium's cards (next release)
 - [Dashboard Examples](Dashboard-Examples) - Lovelace card configurations
 - [Automation Examples](Automation-Examples) - Wake-up alarms and schedules

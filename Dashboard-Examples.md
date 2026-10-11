@@ -2,6 +2,8 @@
 
 Lovelace card configurations for controlling Sonorium from your Home Assistant dashboard.
 
+These examples use Home Assistant's standard cards. The next release adds Sonorium's cards, which install themselves: see [Dashboard Cards](Dashboard-Cards).
+
 ## Basic Channel Control Card
 
 A simple card to control a single channel. Replace `bedroom` with your channel name.

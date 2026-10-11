@@ -2,6 +2,10 @@
 
 Sonorium provides a REST API for automation and integration. All endpoints are accessible at `http://YOUR_HA_IP:8008/api/`.
 
+## Authentication (next release)
+
+From the next release, once **Require login** is on, an API call from a script or device needs a key, sent as `Authorization: Bearer <key>` or `X-Sonorium-Token: <key>`. Keys are made on **Settings → Keys** and allow only the items checked on them. Audio streams (`/stream/...`) stay open. See [Keys](Sign-in-and-Users#keys) and [docs/AUTH.md](https://github.com/synssins/sonorium/blob/main/docs/AUTH.md).
+
 ## Streams
 
 ### Get Theme Stream

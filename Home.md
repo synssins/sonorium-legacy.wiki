@@ -18,15 +18,20 @@ Welcome to the Sonorium documentation! Sonorium is a multi-zone ambient soundsca
 - **[Presets](Presets)** - Save and load track configurations
 - **[Sequences and Playlists](Sequences-and-Playlists)** - Let a channel change over time
 - **[Speakers](Speakers)** - Setting up your audio destinations
+- **[Plugins](Plugins)** - Install, update, switch off and remove plugins
+- **[Advanced Settings](Advanced-Settings)** - The playback values every theme uses
+- **[Sign-in and Users](Sign-in-and-Users)** - Accounts, roles, keys and Link App
 
 ### Home Assistant Integration
 - **[HA Integration](Home-Assistant-Integration)** - How Sonorium integrates with Home Assistant
 - **[MQTT Entities](MQTT-Entities)** - Control Sonorium from your HA dashboard
+- **[Dashboard Cards](Dashboard-Cards)** - Sonorium's cards for Home Assistant dashboards
 - **[Dashboard Examples](Dashboard-Examples)** - Sample dashboard cards and configurations
 - **[Automation Examples](Automation-Examples)** - Morning alarms, schedules, and triggers
 
 ### Reference
 - **[API Reference](API-Reference)** - REST API for automation
+- **[Plugin Development](Plugin-Development)** - Writing plugins
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ## What is Sonorium?
@@ -62,6 +67,19 @@ Ambient sound can help with focus, relaxation, sleep and sensory comfort: it mas
 - **Local Playback** - Standalone app plays directly through your computer's speakers
 
 ## What's New
+
+### Coming in the next release
+
+These are on the development branch and will be in the next release. The pages linked below describe them already.
+
+- **Sign-in.** Accounts with two roles, Admin and User. A new install asks for an admin account on the first visit; an update changes nothing until you create one and turn on **Require login**. **Settings → Users & devices** lists each person's browsers and phones. See [Sign-in and Users](Sign-in-and-Users).
+- **Keys.** **Settings → Keys** makes keys for devices and programs, each allowed only the items checked on it. See [Keys](Sign-in-and-Users#keys).
+- **Link App.** A QR code on the **Channels** page links a phone to your account. See [Link App](Sign-in-and-Users#link-app).
+- **HTTPS and sonorium.local.** Port 8808 serves the web UI and API over HTTPS. The Docker version announces itself as `sonorium.local`.
+- **Plugins.** Built-in plugins can be uninstalled like any other, and each plugin's settings show under its form on **Settings → Plugins**. Theme Merge 2.0 merges into a new theme or into either theme, with groups, linked files and presets. See [Plugins](Plugins).
+- **Plugin framework.** Plugins can follow events, control channels, run on a schedule, answer webhook triggers and send notifications. See [Plugin Development](Plugin-Development).
+- **Settings → Advanced.** The playback values every theme uses, such as the wait between Intermittent plays and the fade times. See [Advanced Settings](Advanced-Settings).
+- **Dashboard cards.** Sonorium's Home Assistant cards, installed automatically when Home Assistant and MQTT are linked, in four layouts. See [Dashboard Cards](Dashboard-Cards).
 
 ### Home Assistant Addon v1.6.1: Refinements
 

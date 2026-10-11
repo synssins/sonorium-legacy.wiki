@@ -13,10 +13,16 @@
 - [Track Settings](Track-Settings)
 - [Presets](Presets)
 - [Sequences and Playlists](Sequences-and-Playlists)
+- [Plugins](Plugins)
+- [Advanced Settings](Advanced-Settings)
+
+### Access
+- [Sign-in and Users](Sign-in-and-Users)
 
 ### Home Assistant
 - [HA Integration](Home-Assistant-Integration)
 - [MQTT Entities](MQTT-Entities)
+- [Dashboard Cards](Dashboard-Cards)
 - [Dashboard Examples](Dashboard-Examples)
 - [Automation Examples](Automation-Examples)
 

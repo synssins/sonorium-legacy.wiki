@@ -227,6 +227,18 @@ These show when the browser can't play a theme's preview.
 - Clear browser cache (Ctrl+Shift+R or Cmd+Shift+R)
 - Try a different browser
 
+### Forgotten Password (next release)
+
+Sign-in is coming in the next release. If you can't sign in:
+- With a phone linked to your account, click **Forgot password?** on the sign-in screen and sign in with a code from the phone.
+- Without one, set `BYPASS_LOGIN=true` (Docker) or `bypass_login: true` (Home Assistant app), restart Sonorium, reset your password under **Settings → Users & devices**, then set it back to false and restart.
+
+See [Sign-in and Users](Sign-in-and-Users#forgotten-password).
+
+### Browser Warns About the Certificate on Port 8808 (next release)
+
+Port 8808 uses a certificate Sonorium makes itself, which browsers don't know. The warning is expected; use port 8008 in a browser. See [Addresses and ports](Sign-in-and-Users#addresses-and-ports).
+
 ### UI Loads But Buttons Don't Work
 
 **Check:**
