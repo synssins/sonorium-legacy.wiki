@@ -24,12 +24,48 @@ A theme can have sequences: some of its presets in the order you choose. Each pr
 - **Picking one:** preset lists show the sequences after the presets. Picking a preset by hand stops a running sequence.
 - **Edit:** pick a sequence in the preset field below, then Edit.
 
-### Make a sequence
+### How to make a sequence
 
-1. Make the presets first (see [Presets](Presets)), for example "Light rain", "Rain" and "Heavy storm".
-2. In the Theme Editor, open **Sequences** above the track list and pick **Add sequence…**.
-3. Add the presets in the order you want, and set the time on each preset, the ramp and what happens at the end.
-4. Click **Save**.
+**Before you start:** a sequence plays presets you've already saved, so the theme needs at least two presets. If it doesn't have them yet, see [Presets](Presets). This example uses the theme "A Rainy Day... Or is it?" and its presets "Were those sprinkles?", "Mild Summer Storm" and "Heavy Summer Storm", to make a storm that builds.
+
+![Step 1](images/make-sequence-1.png)
+
+**1:** Start on the **Channels** page, the page Sonorium opens on. Click **Themes** in the menu on the left.
+
+The Themes page lists every theme as a card. Each card shows the theme's icon, name, how many tracks it has, and its categories.
+
+![Step 2](images/make-sequence-2.png)
+
+**2:** On the card of the theme you want, click **Edit**. The Theme Editor opens over the page.
+
+![Steps 3 and 4](images/make-sequence-3.png)
+
+**3:** Click **Sequences**, above the list of tracks. A menu opens. Its top part lists the theme's sequences, if it has any (the number on the button is how many). Its bottom part, **Theme defaults**, holds the times a new sequence starts with.
+
+**4:** In the menu, click **Add sequence…**. The **Add sequence** window opens.
+
+![Steps 5, 6 and 7](images/make-sequence-4.png)
+
+The window has three parts:
+- At the top: the sequence's **Name**, **Time on each preset** (each preset plays for a random number of minutes between the two values), **Ramp** (how many seconds the glide from one preset to the next takes), and **At the end** (what happens after the last preset: play the list backwards, start again from the first, or stop on the last).
+- In the middle: **Presets**, the list of presets the sequence plays, in order. It starts empty.
+- At the bottom: a summary of the sequence, and the **Save** and **Cancel** buttons. Until the list holds at least two presets, the summary reads "Add at least 2 presets" and there is nothing to save.
+
+**5:** Click the **Name** box and type a name for the sequence, for example "Storm rolls in".
+
+**6:** Click **Add preset**. A menu lists the theme's presets. The ★ marks the theme's default preset.
+
+**7:** Click the preset that should play first. It is added to the list.
+
+Repeat steps 6 and 7 for each preset, in the order they should play. You can also change **Time on each preset**, **Ramp** and **At the end** now, or leave the values from the theme's defaults.
+
+![Step 8](images/make-sequence-5.png)
+
+As presets are added, the bar above the list shows the order they play in, with an arrow between each. With **At the end** set to **Reverse**, a **reverse** mark at the end shows that the sequence plays the list backwards after the last preset. The summary at the bottom now reads, for example, "3 presets · 5–15 min each · 30 s ramp".
+
+To change the order, drag a preset by the handle on its left, or use the ⋯ button on its right.
+
+**8:** Click **Save**. The sequence is saved straight away; you don't need to click **Save theme** afterwards. It now appears in the **Preset** menu of every channel playing this theme, after the presets, marked with the sequence icon (a square, a triangle and a circle).
 
 ### Play a sequence
 

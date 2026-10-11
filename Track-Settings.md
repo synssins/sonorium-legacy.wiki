@@ -47,7 +47,7 @@ To change how a track plays, change its **Mode**, or drag it into another sectio
 
 ### Merry-go-round groups
 
-**What it does:** a Background group plays one file at a time and crossfades into another file from the group, picked at random. It never picks the same file twice in a row. Like a DJ blending one record into the next, the sound never stops, but it never repeats the same way.
+**What it does:** a Background group plays one file at a time and crossfades into another file from the group, picked at random. It never picks the same file twice in a row. It works like a DJ's segue, blending one record into the next: the sound never stops, but it never repeats the same way.
 
 **Use it for:** several recordings of the same scene (three different recordings of a forest, for example). Together they make one long bed of sound that doesn't loop noticeably. A single file in the group crossfades into itself.
 
